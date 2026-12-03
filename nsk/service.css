@@ -304,6 +304,9 @@ a.sv-read.svc:hover { color: #fff; }
 .sv-toc a.is-on::before { width: 16px; background: var(--red); }
 .sv-toc a:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
 @media (min-width: 1280px) { .sv-toc { display: flex; } }
+/* Оглавление прибито к правому краю окна (полоса ~50 px от right: 12px), а список вопросов доходит до края сетки:
+   значки «+/×» и линии вопросов ложились под риски оглавления (03.12.2026). Пока оглавление видно, список отступает от него. */
+@media (min-width: 1280px) { body:has(.sv-toc) .sv-qa { margin-right: 64px; } }
 
 /* ═══ Скрытые начальные состояния: только до старта service.js (html.sv-pre), потом их держит GSAP ═══ */
 /* Крошки, H1, лид, факты и кнопки первого экрана сюда не входят: они видны сразу, без ожидания GSAP (см. service.js, introOn) */
