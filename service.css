@@ -291,6 +291,22 @@ a.sv-read.svc:hover { color: #fff; }
 .sv-cta p { max-width: 520px; margin: 24px 0 0; font-size: 18px; line-height: 1.55; color: var(--gray-light); }
 .sv-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 36px; }
 .sv-cta-phone { font-family: var(--font-display); font-size: 26px; text-decoration: none; }
+/* Финальный призыв, вариант C (03.12.2026): слева крупный заголовок, справа текст с красной чертой, кнопки двумя равными колонками и крупный телефон.
+   Раньше всё стояло слева, а справа было только затемнённое фото. Планшет и телефон — прежний столбик. */
+@media (min-width: 1101px) {
+  .sv-cta { padding: 104px 0; }
+  .sv-cta-bg::after { background: linear-gradient(90deg, var(--bg) 0%, rgba(22,19,16,.86) 55%, rgba(22,19,16,.7)); }
+  /* строки 1fr / auto / auto / 1fr: правая колонка держится плотной группой по центру высоты, даже когда заголовок в четыре строки */
+  .sv-cta .wrapper { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 72px; align-items: center; }
+  .sv-cta h2 { grid-column: 1; grid-row: 1 / 5; font-size: clamp(48px, 5.6vw, 88px); }
+  .sv-cta p { grid-column: 2; grid-row: 2; margin: 0; padding-left: 40px; border-left: 3px solid var(--red); }
+  .sv-cta-row { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; padding-left: 43px; }
+  .sv-cta-row .btn { justify-content: center; }
+  .sv-cta-phone { grid-column: 1 / -1; margin-top: 16px; font-size: 34px; }
+  .sv-cta .wrapper:not(:has(p)) .sv-cta-row { grid-row: 2 / 4; margin-top: 0; }
+}
+/* правая колонка не заходит под боковое оглавление (как список вопросов) */
+@media (min-width: 1280px) { body:has(.sv-toc) .sv-cta p, body:has(.sv-toc) .sv-cta-row { margin-right: 64px; } }
 
 /* Навигация по разделам: от 1280 px, подписи при наведении и фокусе */
 .sv-toc { position: fixed; right: 12px; top: 34%; z-index: 30; display: none; flex-direction: column; align-items: flex-end; gap: 0; padding: 8px 6px; border-radius: var(--radius-md); transform: translateY(-50%); /* выше быстрого виджета справа */ transition: background .3s ease; }
