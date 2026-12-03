@@ -733,9 +733,6 @@ html.ck-anim { transition: --cookie-h .3s cubic-bezier(.4, 0, .2, 1), --ck .3s c
   display: flex; justify-content: space-between; align-items: center;
   font-size: 12px; color: var(--gray); flex-wrap: wrap; gap: 8px;
 }
-/* строка «не является публичной офертой» под нижней строкой подвала (03.12.2026) */
-.footer-offer { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--gray); }
-@media (max-width: 768px) { .footer-offer { text-align: center; } }
 .footer-dev-credit {
   display: inline-flex;
   align-items: center;
@@ -1046,3 +1043,26 @@ a.nvx-card:hover img { transform: scale(1.04); }
 .header-phone a { position: relative; }
 .header-phone a::before { content: ""; position: absolute; inset: -14px -4px; }
 .cookie-banner__btn { min-height: 44px; }
+
+/* ═══ Нижняя строка подвала по колонкам меню (вариант A, 03.12.2026) ═══
+   У подвала нижний отступ 0 (подпись-логотип), поэтому снизу свой отступ 32 px. Три блока (.fb-col) в той же сетке, что меню над ними: копирайт и оферта на две первые колонки, ссылки под «Компанией», город и разработчик под «Связаться».
+   Текст ярче прежнего --gray (#9A928A): #CFC8C1 на #0A0A0A — 12:1, ссылки и «Разработка сайта» тем же цветом, при наведении белые. 769–1100 px — две колонки, до 768 — столбик по центру. */
+.footer-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 8px 40px; align-items: start; justify-content: stretch; padding-bottom: 32px; font-size: 13px; line-height: 1.5; color: #CFC8C1; }
+.fb-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fb-copy { grid-column: 1 / 3; }
+.footer-bottom .footer-legal { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+.footer-bottom .footer-legal a, .footer-bottom .footer-dev-credit-text { color: #CFC8C1; }
+.footer-bottom .footer-legal a:hover { color: #fff; }
+.footer-bottom .footer-dev-credit-text { font-size: 13px; }
+/* мышь: строки плотно, без зоны 44 px (она нужна только на тач-экранах) */
+@media (pointer: fine) { .footer-bottom .footer-legal a, .footer-bottom .footer-dev-credit { min-height: 0; } }
+@media (max-width: 1100px) {
+  .footer-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .fb-copy { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .footer-bottom { grid-template-columns: minmax(0, 1fr); row-gap: 12px; text-align: center; }
+  .fb-col, .fb-copy { grid-column: 1; align-items: center; }
+  .footer-bottom .footer-legal { gap: 0; }
+}
+@media (max-width: 480px) { .footer-bottom { font-size: 12px; } .footer-dev-credit { order: 0; margin-top: 0; } }
