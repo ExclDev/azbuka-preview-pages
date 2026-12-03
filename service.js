@@ -344,10 +344,17 @@
         var ranges = [[0, 2], [4, 10], [22, 28], [40, 46], [58, 64], [76, 82], [94, 100]];
         stepEls.forEach(function (st, i) {
           var r = ranges[i] || ranges[ranges.length - 1];
+          var ring = $('.sv-step-n', st);
+          // первый шаг загорается ещё на подъезде секции (верх секции от 60 % высоты окна до верха): к моменту закрепления он уже красный и читается (03.12.2026)
+          if (i === 0) {
+            var t0 = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pinEl, start: 'top 60%', end: 'top top', scrub: true, invalidateOnRefresh: true } });
+            t0.fromTo(st, { opacity: .28, '--p': 0 }, { opacity: 1, '--p': 1 }, 0);
+            if (ring) t0.fromTo(ring, { backgroundColor: '#f5f5f7', color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff' }, 0);
+            return;
+          }
           tl.fromTo(st, { opacity: .28 }, { opacity: 1, duration: r[1] - r[0] }, r[0]);
           tl.fromTo(st, { '--p': 0 }, { '--p': 1, duration: r[1] - r[0] }, r[0]);
           // кольцо шага заливается красным в том же отрезке: пройденные залиты, будущие только контур
-          var ring = $('.sv-step-n', st);
           if (ring) tl.fromTo(ring, { backgroundColor: '#f5f5f7', color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff', duration: r[1] - r[0] }, r[0]);
         });
         return function () { root.classList.remove('sv-pinned'); pinST = null; };

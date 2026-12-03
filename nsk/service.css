@@ -891,7 +891,7 @@ html.sv-motion { scroll-behavior: auto !important; }
     .vn-hzsec .sv-step { flex: none; width: 400px; padding: 0 56px 0 0; animation: vnStepOn linear both; animation-timeline: --t-steps; }
     .vn-hzsec .sv-step::before { animation: vnScale linear both; animation-timeline: --t-steps; }
     .vn-hzsec .sv-step-n { width: 72px; height: 72px; margin-top: -37px; font-size: 30px; animation: vnNodeOn linear both; animation-timeline: --t-steps; }
-    .vn-hzsec .sv-step:nth-child(1) .sv-step-n, .vn-hzsec .sv-step:nth-child(1), .vn-hzsec .sv-step:nth-child(1)::before { animation-range: contain 0% contain 2%; }
+    .vn-hzsec .sv-step:nth-child(1) .sv-step-n, .vn-hzsec .sv-step:nth-child(1), .vn-hzsec .sv-step:nth-child(1)::before { animation-range: cover 14% contain 0%; }   /* первый шаг горит уже к закреплению кадра (03.12.2026) */
     .vn-hzsec .sv-step:nth-child(2) .sv-step-n, .vn-hzsec .sv-step:nth-child(2), .vn-hzsec .sv-step:nth-child(2)::before { animation-range: contain 4% contain 10%; }
     .vn-hzsec .sv-step:nth-child(3) .sv-step-n, .vn-hzsec .sv-step:nth-child(3), .vn-hzsec .sv-step:nth-child(3)::before { animation-range: contain 22% contain 28%; }
     .vn-hzsec .sv-step:nth-child(4) .sv-step-n, .vn-hzsec .sv-step:nth-child(4), .vn-hzsec .sv-step:nth-child(4)::before { animation-range: contain 40% contain 46%; }
