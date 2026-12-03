@@ -64,3 +64,6 @@
 /* кнопка всегда яркая (как в системе); готовность — свечение shadow-red-hover */
 .v-prog:not(.is-ready) .form-submit { opacity: 1; }
 .v-prog.is-ready .form-submit { box-shadow: 0 10px 28px rgba(232,32,26,0.45); }
+
+/* вторая строка под часами работы: идёт сразу за ней, без прежнего отступа в 10 px */
+.consult-form .form-hours-note { margin-top: 2px; }
