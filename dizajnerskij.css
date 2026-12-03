@@ -15,7 +15,7 @@
 .dr-txt{display:flex;flex-direction:column;gap:24px}
 .dr-txt .sv-crumbs,.dr-txt .sv-crumbs li,.dr-txt .sv-crumbs a{margin:0;color:var(--sm)}
 .dr-txt .sv-crumbs li::before{color:var(--sm)}
-.dr-h1{margin:0;font:700 clamp(48px,min(6.6vw,12svh),128px)/.86 var(--font-display);text-transform:uppercase;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.dr-h1{margin:0;font:700 clamp(48px,min(6.6vw,12svh),128px)/.98 var(--font-display);text-transform:uppercase;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
 .dr-h1 span{display:block;color:#ffffff}
 .dr-h2{margin:0;font:700 clamp(46px,min(6vw,11svh),116px)/.86 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;color:var(--fg)}
 .dr-k{margin:0;font:600 14px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--smf);opacity:calc(.62 + .38 * var(--rs))}
@@ -88,3 +88,19 @@ html[data-drc="red"] { --rs: 1; }
 .qw-toggle { background: linear-gradient(135deg, var(--qa) 0%, var(--qb) 55%, var(--qc) 100%); background-size: 160% 160%; background-position: 0% 50%; box-shadow: 0 12px 32px rgba(232, 32, 26, calc(.35 * (1 - var(--rs)))), 0 12px 32px rgba(0, 0, 0, calc(.35 * var(--rs))); }
 .float-cta-btn { background: var(--qb); }
 @media (prefers-reduced-motion: reduce) { html { transition: none; } }
+
+/* ═══ Первый экран: мелкий текст читается на красном (03.12.2026, вариант A, скриншоты brand/dizajnerskij-nsk-hero-tekst-varianty-2026-12-03) ═══
+   Белый на #e8201a — 4.51:1, тонкий мелкий текст читался плохо. Крупнее и плотнее, плюс лёгкая тёмная тень, которая есть только в красной сцене (--rs).
+   Заголовок: межстрочный .86 → .98 (хвост «Д» в «ДИЗАЙНЕРСКИЙ» налезал на «РЕМОНТ»). */
+#top .dr-txt { --dr-sh: 0 1px 2px rgba(70, 0, 0, calc(.45 * var(--rs))); }
+#top .dr-lead { font-size: clamp(18px, 1.45vw, 22px); font-weight: 500; line-height: 1.5; text-shadow: var(--dr-sh); }
+#top .dr-facts { font-size: 16px; font-weight: 500; text-shadow: var(--dr-sh); }
+#top .dr-txt .sv-crumbs, #top .dr-txt .sv-crumbs li, #top .dr-txt .sv-crumbs a { font-size: 15px; font-weight: 500; text-shadow: var(--dr-sh); }
+#top .dr-cap { max-width: 36ch; font-size: 15px; font-weight: 500; text-shadow: 0 1px 2px rgba(70, 0, 0, calc(.45 * var(--rs))); }
+/* «Проект и что построили»: общий hover ссылок (.sv a:hover в service.css) красил её в фирменный красный — на красном фоне она пропадала. Цвет остаётся, при наведении отъезжает подчёркивание */
+.dr-link { text-shadow: var(--dr-sh); transition: text-underline-offset .3s cubic-bezier(.2, .7, .2, 1), text-decoration-thickness .3s ease; }
+.sv .dr-link:hover, .sv .dr-link:focus-visible { color: var(--sm); text-underline-offset: 10px; text-decoration-thickness: 3px; }
+.dr-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .dr-link { transition: none; } }
+/* та же беда у «Главная» в крошках первого экрана: при наведении остаётся своего цвета и подчёркивается */
+.sv .dr-txt .sv-crumbs a:hover { color: var(--sm); text-decoration: underline; text-underline-offset: 4px; }
