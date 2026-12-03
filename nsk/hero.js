@@ -29,7 +29,9 @@
   strip.appendChild(sin);
   hero.appendChild(strip);
   fetch('images/portfolio/portfolio.json').then(function (r) { return r.json(); }).then(function (list) {
-    var pick = [0, 2, 5, 10, 18, 22, 43, 1, 7, 19, 25, 24, 3, 20];
+    /* набор фото города из данных (window.AZ_HOME.worksPick, два ряда «Наших работ» подряд); без данных прежний томский */
+    var wp = window.AZ_HOME && window.AZ_HOME.worksPick;
+    var pick = wp && wp.length ? [].concat.apply([], wp) : [0, 2, 5, 10, 18, 22, 43, 1, 7, 19, 25, 24, 3, 20];
     var html = '';
     for (var rep = 0; rep < 2; rep++) {
       pick.forEach(function (i) {
