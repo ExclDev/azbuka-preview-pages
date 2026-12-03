@@ -827,6 +827,7 @@ html.ck-anim { transition: --cookie-h .3s cubic-bezier(.4, 0, .2, 1), --ck .3s c
 .popup-note { margin: -14px 0 20px; font-size: 14px; color: var(--gray); line-height: 1.5; }
 /* Строка про время звонка под кнопкой отправки (попап и форма консультации): мелко, без акцента */
 .form-hours { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--gray); text-align: center; text-wrap: balance; }
+.form-hours-note { margin-top: 2px; }   /* «Никаких колл-центров…» сразу под строкой о времени звонка (попап и форма консультации, 03.12.2026) */
 .popup-success-call { margin-top: 14px; font-size: 14px; color: var(--gray); }
 .popup-success-call a { color: #fff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .popup-success-call[hidden] { display: none; }
