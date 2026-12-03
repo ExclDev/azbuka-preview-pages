@@ -511,8 +511,9 @@
       .then(function (list) {
         var cnt = document.querySelector('.ed-works-count');
         if (cnt) cnt.textContent = '· ' + list.length + ' фото';
-        /* 14 разных помещений без повторов: кухни, ванные, спальни, гостиные, прихожая */
-        var pick = [[0, 2, 5, 10, 18, 22, 43], [1, 7, 19, 25, 24, 3, 20]];
+        /* 14 разных помещений без повторов: кухни, ванные, спальни, гостиные, прихожая.
+           Набор свой у каждого города (worksPick в данных города), чтобы ленты на двух сайтах не совпадали. */
+        var pick = [[0,2,5,10,18,22,43],[1,7,19,25,24,3,20]];
         rows.forEach(function (row, ri) {
           pick[ri].forEach(function (idx) {
             if (idx >= list.length) return;
