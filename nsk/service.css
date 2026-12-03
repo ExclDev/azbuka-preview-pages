@@ -204,6 +204,18 @@ html.sv-motion .sv-plan path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .sv-price ul { flex: 1; margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; align-content: start; }
 .sv-price li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.5; color: var(--gray-light); }
 .sv-price li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 2px; background: var(--red); }
+/* Одна карточка (prices.variant "one", «Электромонтажные работы», 03.12.2026): слева название и цена, справа весь список работ в две колонки; до 900 px список под ценой в одну колонку */
+.sv-prices--one { grid-template-columns: minmax(0, 1fr); }
+.sv-prices--one .sv-price { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: 56px; }
+.sv-prices--one .sv-price > :not(ul) { grid-column: 1; }
+.sv-prices--one .sv-price ul { grid-column: 2; grid-row: 1 / 4; display: block; margin: 0; columns: 2; column-gap: 32px; }   /* колонки, а не сетка: список читается сверху вниз */
+.sv-prices--one .sv-price li { break-inside: avoid; margin-bottom: 12px; }
+.sv-prices--one .sv-price-v { font-size: 30px; line-height: 1.15; }
+.sv-prices--one .sv-price-v small { display: block; margin-top: 8px; font-family: var(--font-body); font-size: 15px; line-height: 1.45; color: var(--gray-light); }
+@media (max-width: 900px) {
+  .sv-prices--one .sv-price { display: flex; }
+  .sv-prices--one .sv-price ul { margin-top: 24px; columns: 1; }
+}
 .sv-note { margin: 28px 0 0; font-size: 15px; line-height: 1.5; color: var(--gray); }
 
 /* Этапы: без JS и на узких экранах обычная сетка из шести шагов */

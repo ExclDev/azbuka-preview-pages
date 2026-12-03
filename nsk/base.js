@@ -695,3 +695,16 @@ document.querySelectorAll('.anim').forEach(el => animObserver.observe(el));
     Array.prototype.forEach.call(document.querySelectorAll('.sv-frame .sale-right'), function (el) { io.observe(el); });
   });
 })();
+
+/* «Частые вопросы»: открыт только один вопрос (03.12.2026). Группу задаёт name="faq" у details (faq.njk);
+   браузерам без поддержки name помогаем сами: при открытии вопроса закрываем остальные в том же блоке. */
+(function () {
+  if ('name' in HTMLDetailsElement.prototype) return;
+  document.querySelectorAll('.sv-qa').forEach(function (box) {
+    box.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d.open) return;
+      box.querySelectorAll('details[open]').forEach(function (o) { if (o !== d) o.open = false; });
+    }, true);
+  });
+})();

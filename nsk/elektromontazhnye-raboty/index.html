@@ -93,7 +93,7 @@
       "name": "Где пойдут кабели?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Трассы задаём в проекте. На кадрах выше видно, как это выглядит на объекте: кабели в гофре по потолку и стенам, к каждой точке своя линия."
+        "text": "Трассы задаём в проекте. На кадрах выше видно, как это выглядит на объекте: кабели по потолку и стенам, к каждой розетке, выключателю и светильнику своя линия."
       }
     },
     {
@@ -101,7 +101,7 @@
       "name": "Можно заказать только электрику, без ремонта?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Приедем на замер, пришлём предварительную смету за 24 часа и сделаем только электромонтаж. Для отдельных работ проект не нужен."
+        "text": "Да. Приедем на замер, пришлём предварительную смету за 24 часа и сделаем только электромонтаж. Для отдельных работ весь состав проекта не нужен, сделаем только усечённую версию."
       }
     },
     {
@@ -109,7 +109,7 @@
       "name": "Как я узнаю, что кабель проложен правильно?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "До штукатурки присылаем фото и видео каждой трассы. На сдаче проверяем розетки, выключатели и свет вместе с вами."
+        "text": "Когда электромонтаж закончен, все кабели ещё видны: отправим фото и видеоотчёт каждой трассы. На сдаче проверяем розетки, выключатели и свет вместе с вами."
       }
     },
     {
@@ -133,7 +133,7 @@
       "name": "У меня уже есть проект. Возьмёте?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да, работаем по проекту другой студии или дизайнера."
+        "text": "Да, будем работать по вашему проекту после проверки наших специалистов."
       }
     },
     {
@@ -149,7 +149,7 @@
       "name": "Сколько длятся работы?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Зависит от числа точек. Квартиру делаем от [СРОК] дней, точный срок пишем в договоре."
+        "text": "От 3 недель. Срок зависит от числа розеток, выключателей и светильников, точный пишем в договоре."
       }
     },
     {
@@ -168,7 +168,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-cyrillic-400.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="../base.css?v=f936445e8b" />
-<link rel="stylesheet" href="../service.css?v=8fb2ab03e9" />
+<link rel="stylesheet" href="../service.css?v=26db9aa422" />
 <link rel="stylesheet" href="../santehnika.css?v=197eea0f77" />
 <link rel="stylesheet" href="../elektromontazh.css?v=2497e8f9fb" />
 </head>
@@ -392,7 +392,7 @@
       <p class="sv-sub">Кабели прокладываем по проекту, пока стены открыты. Розетки, выключатели и светильники ставим после отделки.</p>
     </div>
     <ul class="wk-list">
-      <li class="sv-rv"><b>Разводка кабеля</b><span>Линии к каждой розетке, выключателю и светильнику: по потолку в гофре, по стенам к подрозетникам.</span></li>
+      <li class="sv-rv"><b>Разводка кабеля</b><span>Линии к каждой розетке, выключателю и светильнику: по потолку и по стенам к подрозетникам.</span></li>
       <li class="sv-rv"><b>Щит и автоматы</b><span>Собираем щит в боксе в стене, на каждую группу линий свой автомат.</span></li>
       <li class="sv-rv"><b>Подрозетники и коробки</b><span>Ставим по разметке из проекта, на высоте, которая указана на плане.</span></li>
       <li class="sv-rv"><b>Розетки, выключатели, светильники</b><span>Устанавливаем после чистовой отделки и проверяем работу вместе с вами.</span></li>
@@ -410,41 +410,21 @@
   <div class="wrapper">
     <div class="sv-head">
       <div><p class="section-tag">Цены</p>
-<h2 class="section-title" id="prices-title"><span class="mo-line"><span class="mo-in">Два <span class="sv-acc">формата</span></span></span></h2>
+<h2 class="section-title" id="prices-title"><span class="mo-line"><span class="mo-in">Сколько стоит <span class="sv-acc">электрика</span></span></span></h2>
 <div class="divider sv-div"><span></span><span></span></div></div>
-      <p class="sv-sub">Цену за точку фиксируем в смете. Точка — это розетка, выключатель или светильник.</p>
+      <p class="sv-sub">Считаем, сколько у вас розеток, выключателей и светильников. Цену каждого фиксируем в смете.</p>
     </div>
-    <div class="sv-prices">
-      <article class="sv-price sv-rv"><p class="sv-price-k">Ремонт не нужен</p>
-        <h3>Только электрика</h3><p class="sv-price-v">от <i class="sv-ph">[ЦЕНА]</i> ₽ за точку</p>
-        <ul><li>Замена кабеля и щита</li><li>Новые линии и точки</li><li>Установка розеток, выключателей и светильников</li></ul>
+    <div class="sv-prices sv-prices--one">
+      <article class="sv-price sv-rv hit"><p class="sv-price-k">Отдельно или в составе ремонта</p>
+        <h3>Электромонтаж</h3><p class="sv-price-v">от <i class="sv-ph">[ЦЕНА]</i> ₽<small>за одну розетку, выключатель или светильник</small></p>
+        <ul><li>Замер и предварительная смета за 24 часа</li><li>Замена старого кабеля и щита</li><li>Разводка кабеля к каждой розетке, выключателю и светильнику</li><li>Сборка щита: автомат на каждую группу линий</li><li>Подрозетники и распаечные коробки по разметке</li><li>Фото и видеоотчёт каждой трассы</li><li>Установка розеток, выключателей и светильников после отделки</li><li>Проверка работы вместе с вами на сдаче</li><li>Гарантия 24 месяца</li></ul>
       </article>
-      <article class="sv-price sv-rv hit"><p class="sv-price-k">Пока стены открыты</p>
-        <h3>В составе ремонта</h3><p class="sv-price-v">от <i class="sv-ph">[ЦЕНА]</i> ₽ за точку</p>
-        <ul><li>Разводка по проекту</li><li>Сборка щита</li><li>Фото и видео трасс до штукатурки</li><li>Розетки и светильники после отделки</li></ul>
-      </article>
-    </div>
-    <div class="sv-dp sv-rv">
-      <div class="sv-dp-head"><p class="sv-price-k">Если электрика — часть ремонта</p>
-        <h3>Ремонт ведём по проекту</h3><p>Отдельные работы — добавить розетку, перенести выключатель, заменить щит — делаем без проекта. Если делаем всю электрику вместе с ремонтом, работаем по проекту: нашему или вашему.</p>
-      </div>
-      <div class="sv-dp-opt">
-        <span class="sv-dp-n">1</span>
-        <h4>Проект уже есть</h4>
-        <p>Работаем по проекту другой студии или дизайнера.</p>
-      </div>
-      <div class="sv-dp-opt is-hit">
-        <span class="sv-dp-n">2</span>
-        <h4>Проекта нет</h4>
-        <p>Сделаем сами. Скидка при заказе ремонта у нас:</p>
-        <p class="sv-dp-price">750 ₽/м² <s class="sv-old">1 500 ₽/м²</s></p>
-      </div>
     </div>
     <p class="sv-note">Точную сумму считаем после бесплатного замера. Каждая работа и материал в смете отдельной строкой.</p>
   </div>
 </section>
 
-<section class="sv-light sv-sec sv-steps-sec vn-hzsec vn-hzsec--ov" id="steps" aria-labelledby="steps-title">
+<section class="sv-light sv-sec sv-steps-sec vn-hzsec vn-hzsec--ov vn-hzsec--one" id="steps" aria-labelledby="steps-title">
   <div class="sv-pin"><div class="wrapper">
     <p class="section-tag">Как идёт ремонт</p>
 <h2 class="section-title" id="steps-title"><span class="mo-line"><span class="mo-in">От замера <span class="sv-acc">до новоселья</span></span></span></h2>
@@ -459,7 +439,7 @@
       <li class="sv-step sv-step-fin" aria-hidden="true"><span class="sv-step-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><h3>Новоселье</h3><p>Можно заезжать.</p></li>
     </ol>
   </div>
-  </div><span class="vn-tl1" aria-hidden="true"></span><span class="vn-tl2" aria-hidden="true" data-spy="14,59"></span>
+  </div><span class="vn-tl1" aria-hidden="true"></span><span class="vn-tl2" aria-hidden="true" data-spy="35" data-at="85"></span>
   <div class="vn-hz"><div class="vn-hz-track">
     <div class="vn-panel" data-dir="rtl"><section class="sv-light sv-sec" id="reviews" aria-labelledby="reviews-title">
   <div class="wrapper">
@@ -476,29 +456,29 @@
   </div>
 </section>
 </div>
-    <div class="vn-panel" data-dir="rtl"><section class="sv-light sv-sec sv-sec--flush" id="faq" aria-labelledby="faq-title">
+  </div></div>
+</section>
+
+
+
+<section class="sv-light sv-sec" id="faq" aria-labelledby="faq-title">
   <div class="wrapper sv-faq">
     <div><p class="section-tag">Вопросы</p>
 <h2 class="section-title" id="faq-title"><span class="mo-line"><span class="mo-in">Частые <span class="sv-acc">вопросы</span></span></span></h2>
 <div class="divider sv-div"><span></span><span></span></div></div>
     <div class="sv-qa">
-      <details open><summary>Где пойдут кабели?</summary><p>Трассы задаём в проекте. На кадрах выше видно, как это выглядит на объекте: кабели в гофре по потолку и стенам, к каждой точке своя линия.</p></details>
-      <details><summary>Можно заказать только электрику, без ремонта?</summary><p>Да. Приедем на замер, пришлём предварительную смету за 24 часа и сделаем только электромонтаж. Для отдельных работ проект не нужен.</p></details>
-      <details><summary>Как я узнаю, что кабель проложен правильно?</summary><p>До штукатурки присылаем фото и видео каждой трассы. На сдаче проверяем розетки, выключатели и свет вместе с вами.</p></details>
-      <details><summary>Сколько стоит смета?</summary><p>Бесплатно. Приезжаем на замер и присылаем предварительную смету за 24 часа. Точную считаем по проекту и фиксируем в договоре.</p></details>
-      <details><summary>Как можно оплатить?</summary><p>Работаем официально, по договору. Частные заказчики платят картой, наличными или по QR-коду, компании и ИП — безналичным расчётом. На каждый платёж выдаём чек, а по итогам работ — закрывающие документы.</p></details>
-      <details><summary>У меня уже есть проект. Возьмёте?</summary><p>Да, работаем по проекту другой студии или дизайнера.</p></details>
-      <details><summary>Можно не приезжать на объект?</summary><p>Да. Присылаем фото и видео скрытых работ до штукатурки, на связи менеджер и прораб.</p></details>
-      <details><summary>Сколько длятся работы?</summary><p>Зависит от числа точек. Квартиру делаем от <i class="sv-ph">[СРОК]</i> дней, точный срок пишем в договоре.</p></details>
-      <details><summary>Какая гарантия?</summary><p>24 месяца на все работы. Гарантию прописываем в договоре.</p></details>
+      <details name="faq" open><summary>Где пойдут кабели?</summary><p>Трассы задаём в проекте. На кадрах выше видно, как это выглядит на объекте: кабели по потолку и стенам, к каждой розетке, выключателю и светильнику своя линия.</p></details>
+      <details name="faq"><summary>Можно заказать только электрику, без ремонта?</summary><p>Да. Приедем на замер, пришлём предварительную смету за 24 часа и сделаем только электромонтаж. Для отдельных работ весь состав проекта не нужен, сделаем только усечённую версию.</p></details>
+      <details name="faq"><summary>Как я узнаю, что кабель проложен правильно?</summary><p>Когда электромонтаж закончен, все кабели ещё видны: отправим фото и видеоотчёт каждой трассы. На сдаче проверяем розетки, выключатели и свет вместе с вами.</p></details>
+      <details name="faq"><summary>Сколько стоит смета?</summary><p>Бесплатно. Приезжаем на замер и присылаем предварительную смету за 24 часа. Точную считаем по проекту и фиксируем в договоре.</p></details>
+      <details name="faq"><summary>Как можно оплатить?</summary><p>Работаем официально, по договору. Частные заказчики платят картой, наличными или по QR-коду, компании и ИП — безналичным расчётом. На каждый платёж выдаём чек, а по итогам работ — закрывающие документы.</p></details>
+      <details name="faq"><summary>У меня уже есть проект. Возьмёте?</summary><p>Да, будем работать по вашему проекту после проверки наших специалистов.</p></details>
+      <details name="faq"><summary>Можно не приезжать на объект?</summary><p>Да. Присылаем фото и видео скрытых работ до штукатурки, на связи менеджер и прораб.</p></details>
+      <details name="faq"><summary>Сколько длятся работы?</summary><p>От 3 недель. Срок зависит от числа розеток, выключателей и светильников, точный пишем в договоре.</p></details>
+      <details name="faq"><summary>Какая гарантия?</summary><p>24 месяца на все работы. Гарантию прописываем в договоре.</p></details>
     </div>
   </div>
 </section>
-</div>
-  </div></div>
-</section>
-
-
 
 <section class="sv-light sv-sec sv-sec--flush" id="reads" aria-labelledby="reads-title">
   <div class="wrapper">
@@ -684,7 +664,7 @@
 /* Город этого сайта: объект нужен base.js (заявки, сообщение об ошибке) и home.js (заголовок первого экрана) */
 window.AZ_CITY = {"key":"novosibirsk","name":"Новосибирск","phone":"8 (923) 141-01-54","phoneHref":"tel:+79231410154","heroLine2":"ремонт в Новосибирске"};
 </script>
-<script src="../base.js?v=113be192e9"></script>
+<script src="../base.js?v=1c8d5eb456"></script>
 <script src="../vendor/gsap.min.js?v=2d26f4c060"></script>
 <script src="../vendor/ScrollTrigger.min.js?v=489bcf6d9c"></script>
 <script src="../vendor/lenis.min.js?v=44dcd10f2a"></script>
