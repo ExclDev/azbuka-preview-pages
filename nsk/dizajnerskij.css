@@ -104,3 +104,19 @@ html[data-drc="red"] { --rs: 1; }
 @media (prefers-reduced-motion: reduce) { .dr-link { transition: none; } }
 /* та же беда у «Главная» в крошках первого экрана: при наведении остаётся своего цвета и подчёркивается */
 .sv .dr-txt .sv-crumbs a:hover { color: var(--sm); text-decoration: underline; text-underline-offset: 4px; }
+/* Первый экран в высоту окна (03.12.2026): после межстрочного .98, новой длинной подводки и крупного мелкого текста факты и подпись под фото уходили за низ
+   на окнах ≤ 800 px. Размеры привязаны к высоте (svh): H1 до 10.6svh, подводка шире (50ch, 4 строки) и до 2.3svh, промежутки и кадр чуть меньше.
+   Проверено: 1100×700, 1280×720, 1366×768, 1536×730, 1440×800, 1440×900, 1920×1080 — факты и подпись внутри экрана. До 980 px не действует (там колонка). */
+@media (min-width: 981px) {
+  #top .dr-txt { gap: clamp(14px, 2.4svh, 24px); }
+  #top .dr-h1 { font-size: clamp(48px, min(6.6vw, 10.6svh), 128px); }
+  #top .dr-lead { max-width: 50ch; font-size: clamp(16px, min(1.45vw, 2.3svh), 22px); }
+  #top .dr-facts { margin-top: 0; padding-top: clamp(12px, 1.8svh, 18px); }
+  #top .dr-frame { height: min(68svh, 760px); }
+}
+/* Один межстрочный у всех больших заголовков страницы, как у H1 первого экрана (03.12.2026, просьба маркетолога: было .86 у комнат, .88 у «Проект на листе»,
+   1.1 у заголовков секций и 1.12 у финального блока). Компьютер .98, до 980 px 1 — как у .dr-h1. Карточки (h3) не трогаем. */
+main.sv .dr-h2, main.sv .vz-h2, main.sv h2.section-title, main.sv .sv-cta h2 { line-height: .98; }
+@media (max-width: 980px) {
+  main.sv .dr-h2, main.sv .vz-h2, main.sv h2.section-title, main.sv .sv-cta h2 { line-height: 1; }
+}
