@@ -733,6 +733,9 @@ html.ck-anim { transition: --cookie-h .3s cubic-bezier(.4, 0, .2, 1), --ck .3s c
   display: flex; justify-content: space-between; align-items: center;
   font-size: 12px; color: var(--gray); flex-wrap: wrap; gap: 8px;
 }
+/* строка «не является публичной офертой» под нижней строкой подвала (03.12.2026) */
+.footer-offer { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--gray); }
+@media (max-width: 768px) { .footer-offer { text-align: center; } }
 .footer-dev-credit {
   display: inline-flex;
   align-items: center;
