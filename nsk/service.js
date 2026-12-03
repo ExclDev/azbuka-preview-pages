@@ -430,15 +430,21 @@
           return;
         }
         var tl2 = $('.vn-tl2');
-        var hzMode = tl2 && getComputedStyle(tl2).display !== 'none' && (id === 'steps' || id === 'reviews' || id === 'faq');
+        var hzMode = tl2 && getComputedStyle(tl2).display !== 'none' && (id === 'steps' || id === 'reviews' || id === 'faq') && sec.closest('.vn-hzsec');
         if (hzMode) {
           var T2 = function () { return tl2.getBoundingClientRect().top + window.pageYOffset; };
           var R2 = function () { return tl2.offsetHeight - H(); };
           var at = function (p) { return function () { return T2() + p * R2(); }; };
           // режим «наезд» (steps.panelDirs): границы разделов берутся из data-spy шкалы (середина въезда «Отзывов» и «Вопросов»), по умолчанию 14 % и 69 %
           var spy = (tl2.getAttribute('data-spy') || '14,69').split(',').map(function (x) { return Number(x) / 100; });
-          var from = { steps: function () { return $('#steps').getBoundingClientRect().top + window.pageYOffset - H() * .55; }, reviews: at(spy[0]), faq: at(spy[1]) }[id];
-          var to = { steps: at(spy[0]), reviews: at(spy[1]), faq: function () { return $('#steps').getBoundingClientRect().bottom + window.pageYOffset - H() * .55; } }[id];
+          // этапы въезжают слева (steps.stepsIn, видна .vn-tl0): секция поднята на экран, раздел начинается с середины въезда
+          var tl0 = $('.vn-tl0');
+          var inMode = tl0 && getComputedStyle(tl0).display !== 'none';
+          var stepsFrom = function () { return $('#steps').getBoundingClientRect().top + window.pageYOffset + (inMode ? H() * .5 : -H() * .55); };
+          var from = { steps: stepsFrom, reviews: at(spy[0]), faq: at(spy[1]) }[id];
+          // одна панель (steps.faqOut, data-spy из одного числа): «Отзывы» длятся до конца секции, «Вопросы» подсвечиваются обычным триггером ниже
+          var secEnd = function () { return $('#steps').getBoundingClientRect().bottom + window.pageYOffset - H() * .55; };
+          var to = { steps: at(spy[0]), reviews: spy.length > 1 ? at(spy[1]) : secEnd, faq: secEnd }[id];
           ScrollTrigger.create({ start: from, end: to, invalidateOnRefresh: true, onToggle: function (self) { a.classList.toggle('is-on', self.isActive); } });
           return;
         }

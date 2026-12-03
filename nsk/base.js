@@ -172,10 +172,18 @@ document.addEventListener('keydown', (e) => {
     }
     // «Ванная под ключ»: отзывы и вопросы выезжают справа налево в прилипшем слое, сами панели при прокрутке стоят на месте, поэтому ведём не к ним, а к моменту шкалы выезда
     // (.vn-tl2), когда нужная панель полностью видна: «Отзывы» 28–55 % шкалы (берём 41 %), «Вопросы» 83–100 % (берём 92 %). Режим выезда виден по опорному элементу: без view() и на узких экранах он скрыт.
-    var tl2 = (hash === '#reviews' || hash === '#faq') ? document.querySelector('.vn-tl2') : null;
+    // Панель считается выезжающей, только если она внутри секции этапов: при steps.faqOut «Вопросы» — обычный блок после неё. data-at шкалы задаёт момент для «Отзывов» (при одной панели 85 %).
+    var tl2 = (hash === '#reviews' || hash === '#faq') && target.closest('.vn-hzsec') ? document.querySelector('.vn-tl2') : null;
     if (tl2 && getComputedStyle(tl2).display !== 'none') {
-      var p = hash === '#reviews' ? 0.41 : 0.92;
+      var p = hash === '#reviews' ? Number(tl2.getAttribute('data-at') || 41) / 100 : 0.92;
       window.scrollTo({ top: tl2.getBoundingClientRect().top + window.pageYOffset + p * (tl2.offsetHeight - window.innerHeight), behavior: 'smooth' });
+      return true;
+    }
+    // этапы, въезжающие на цены слева (steps.stepsIn): секция поднята на экран, её верх — это ещё цены; ведём к моменту, когда кадр ленты въехал (верх шкалы ленты .vn-tl1 у верха окна)
+    var tl0 = hash === '#steps' ? target.querySelector('.vn-tl0') : null;
+    if (tl0 && getComputedStyle(tl0).display !== 'none') {
+      var tl1 = target.querySelector('.vn-tl1');
+      window.scrollTo({ top: tl1.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' });
       return true;
     }
     // секции стопки «Приёмки» на компьютере прилипают под шапку: отступ берётся из scroll-margin-top (--header-h), без запаса +12 px
