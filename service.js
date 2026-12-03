@@ -22,6 +22,7 @@
     var tabs = $$('.sv-tab', tabsBox);
     var drum = $('#svDrum'), total = $('#svTotal'), check = $('#svCheck'), checkWrap = $('#svCheckWrap');
     var sr = $('#svSr'), label = $('#svSumLabel');
+    var term = $('#svSumTerm'), price = $('#svSumPrice');  // срок и цена своего состояния, если у вкладки есть data-term / data-price
     var cur = 0;
     // подписи статусов берём из разметки первой строки: их задают данные страницы
     var first = rows[0];
@@ -50,6 +51,8 @@
         b.setAttribute('aria-pressed', String(k === i));
       });
       if (label) label.textContent = tabs[i].getAttribute('data-label');
+      if (term && tabs[i].hasAttribute('data-term')) term.textContent = tabs[i].getAttribute('data-term');
+      if (price && tabs[i].hasAttribute('data-price')) price.textContent = tabs[i].getAttribute('data-price');
       if (drum) { drum.style.setProperty('--n', done); drum.style.setProperty('--d', String(done).length); }  // ширина барабана по числу цифр
       if (total) total.textContent = shown;
       if (check) check.textContent = chk;

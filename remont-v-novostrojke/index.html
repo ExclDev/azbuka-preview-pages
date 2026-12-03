@@ -384,9 +384,9 @@
     </div>
     <div class="sv-tabs" id="svTabs" role="group" aria-label="Состояние квартиры" style="--i: 0">
       <span class="sv-tab-ind" aria-hidden="true"></span>
-      <button type="button" class="sv-tab on" aria-pressed="true" data-i="0" data-label="Квартира без отделки">Без отделки</button>
-      <button type="button" class="sv-tab" aria-pressed="false" data-i="1" data-label="Предчистовая отделка">Предчистовая</button>
-      <button type="button" class="sv-tab" aria-pressed="false" data-i="2" data-label="Отделка застройщика">Отделка от застройщика</button>
+      <button type="button" class="sv-tab on" aria-pressed="true" data-i="0" data-label="Квартира без отделки" data-term="от 4 месяцев" data-price="от 25 000 ₽ за м², точно после замера">Без отделки</button>
+      <button type="button" class="sv-tab" aria-pressed="false" data-i="1" data-label="Предчистовая отделка" data-term="от 4 месяцев" data-price="от 20 000 ₽ за м², точно после замера">Предчистовая</button>
+      <button type="button" class="sv-tab" aria-pressed="false" data-i="2" data-label="Отделка застройщика" data-term="от 2 месяцев" data-price="от 15 000 ₽ за м², точно после замера">Отделка от застройщика</button>
     </div>
     <div class="sv-scope">
       <ol class="sv-list" id="svRows">
@@ -517,9 +517,9 @@
         <p class="sv-sum-t">работ делаем полностью<span id="svCheckWrap" hidden>, ещё <span id="svCheck">0</span> проверяем и доводим</span></p>
         <hr>
         <p class="sv-sum-k">Срок</p>
-        <p class="sv-sum-t">от <i class="sv-ph">[СРОК]</i> недель на квартиру 40 м²</p>
+        <p class="sv-sum-t" id="svSumTerm">от 4 месяцев</p>
         <p class="sv-sum-k" style="margin-top: 16px">Цена</p>
-        <p class="sv-sum-t">от <i class="sv-ph">[ЦЕНА]</i> ₽ за м², точно после замера</p>
+        <p class="sv-sum-t" id="svSumPrice">от 25 000 ₽ за м², точно после замера</p>
         <button class="btn btn-red" type="button" onclick="openPopup('Ремонт в новостройке — Что входит — Получить смету', null, 'page')">Получить смету</button>
       </aside>
     </div>
@@ -832,6 +832,6 @@ window.AZ_CITY = {"key":"tomsk","name":"Томск","phone":"8 (3822) 97-99-49",
 <script src="../vendor/gsap.min.js?v=2d26f4c060"></script>
 <script src="../vendor/ScrollTrigger.min.js?v=489bcf6d9c"></script>
 <script src="../vendor/lenis.min.js?v=44dcd10f2a"></script>
-<script src="../service.js?v=2ce69e0552"></script>
+<script src="../service.js?v=76af191fe0"></script>
 </body>
 </html>
