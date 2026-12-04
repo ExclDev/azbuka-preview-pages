@@ -1253,6 +1253,16 @@ a.nvx-c:hover { transform: translateY(-4px); }
 }
 .nvx-c.is-revealed .nvx-top-img { clip-path: inset(0 0 0 100%); transition-duration: .9s; }
 .nvx-c.is-revealed .nvx-seam { left: 0; transition-duration: .9s; }
+/* Слой «scan» (приёмка, 04.12.2026): после шторки по комнате ходит полоса тепловизора (маска по картинке ir), лазер и подписи лежат сверху отдельным прозрачным слоем.
+   Полоса идёт только при наведении, фокусе или раскрытии на тач-экране; при reduced-motion её нет. */
+.nvx-ir { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); -webkit-mask-size: 36% 100%; mask-size: 36% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: -70% 0; mask-position: -70% 0; }
+@keyframes nvxIr { from { -webkit-mask-position: -70% 0; mask-position: -70% 0; } to { -webkit-mask-position: 170% 0; mask-position: 170% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nvx-c.is-revealed .nvx-ir { animation: nvxIr 3.2s .8s ease-in-out infinite alternate; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nvx-c:hover .nvx-ir, .nvx-c:focus-visible .nvx-ir { animation: nvxIr 3.2s .55s ease-in-out infinite alternate; }
+}
 .nvx-tag { position: absolute; left: 16px; bottom: 16px; z-index: 2; padding: 7px 12px; border-radius: var(--radius-pill); background: rgba(22,19,16,.8); font: 600 13px/1.2 var(--font-body); color: #fff; }
 .nvx-c-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 24px 24px 26px; }
 .nvx-c-body h3 { margin: 0; font: 600 30px/1.05 var(--font-display); text-transform: uppercase; color: #fff; text-wrap: balance; }
