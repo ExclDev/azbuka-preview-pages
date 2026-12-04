@@ -120,3 +120,13 @@ main.sv .dr-h2, main.sv .vz-h2, main.sv h2.section-title, main.sv .sv-cta h2 { l
 @media (max-width: 980px) {
   main.sv .dr-h2, main.sv .vz-h2, main.sv h2.section-title, main.sv .sv-cta h2 { line-height: 1; }
 }
+
+/* ═══ Красная сцена приглушена: «кирпич с глубиной» (04.12.2026, вариант C, brand/dizajnerskij-nsk-hero-fon-varianty-2026-12-04) ═══
+   Ярко-алый #e8201a на весь экран резал глаза. Теперь кирпичный фон: светлее слева сверху (#cc3a2d, под заголовком и текстом), к правому нижнему углу темнее (#9a2a23).
+   Градиент лежит на первый экран (100svh), ниже — его конечный цвет. Цвета градиента умножены на --rs, поэтому при переходе в графит и светлую сцену он гаснет
+   за те же .9 с, что и фон (background-image сам не анимируется, а --rs — да). Белый текст на этом фоне 5,0–7,5:1, тёмная часть H1 в светлой зоне ~3,6:1 (крупный текст). */
+.dr { --dr-glow: radial-gradient(120% 100% at 18% 10%, rgba(204, 58, 45, var(--rs)) 0%, rgba(181, 51, 42, var(--rs)) 55%, rgba(154, 42, 35, var(--rs)) 100%); background-color: #9a2a23; }
+/* шорткат background в [data-c] выше сбросил бы картинку, поэтому градиент задаём для всех сцен */
+.dr, .dr[data-c] { background-image: var(--dr-glow); background-size: 100% max(100svh, 720px); background-repeat: no-repeat; }
+.dr[data-c="dark"] { background-color: #1d1e20; }
+.dr[data-c="light"] { background-color: #efebe6; }
