@@ -203,6 +203,12 @@ document.addEventListener('keydown', (e) => {
       e.preventDefault();
       scrollToAnchor(hash);
       if (typeof closeMobileMenu === 'function') closeMobileMenu();
+      // «Перейти к содержанию»: фокус уходит в <main>, следующий Tab — первая ссылка содержимого, а не шапки
+      if (link.classList.contains('skip-link')) {
+        var main = document.querySelector(hash);
+        if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+      }
     }
   });
 })();

@@ -55,3 +55,9 @@
 .tx-list .tech-actions { margin-top: 28px; }
 .tech-more { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; text-decoration: none; }
 @media (max-width: 480px) { .tech-more { align-self: stretch; } }
+
+/* При сокращении движения состояния те же (tx-on ставит tech.js), но без переходов, упругого «выскакивания» значка и пульса вокруг него */
+@media (prefers-reduced-motion: reduce) {
+  .tx-list .tx-chk path, .tx-list .tech-features li, .tx-alert .tech-alert::before, .tx-alert .tech-alert-icon { transition: none; }
+  .tx-alert .tech-alert.tx-on .tech-alert-icon img { animation: none; }
+}

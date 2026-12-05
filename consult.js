@@ -11,7 +11,7 @@
   var bg = document.createElement('div');
   bg.className = 'ed-cbg';
   bg.setAttribute('aria-hidden', 'true');
-  bg.innerHTML = '<img src="images/portfolio/portfolio-02.webp" alt="" loading="lazy" />';
+  bg.innerHTML = '<img src="images/portfolio/portfolio-02.webp" alt="" width="950" height="1267" loading="lazy" />';
   inner.insertBefore(bg, inner.firstChild);
 
   /* карточка формы (А, Г): подзаголовок + форма */

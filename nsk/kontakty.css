@@ -1,7 +1,7 @@
 /* ═══ «О компании и контакты» (/kontakty/, оба города). Подключается после service.css, только на этой странице.
    Макет: brand/maket-o-kompanii-2026-11-18 (ok.css). Префикс ok- (ar- занят отзывами в bundle.css, pk- «Приёмкой», sa- статьями).
    Движение без скрипта на прокрутке: CSS view-timeline. Скрытых состояний под html.sv-pre здесь нет, service.js на странице не подключается.
-   На прилипшем слое нет filter, backdrop-filter и размытых теней: подписи кадров сплошные (#161310). ═══ */
+   На прилипшем слое нет filter, backdrop-filter и размытых теней: подписи кадров сплошные (var(--bg)). ═══ */
 
 /* именованные шкалы разделов читает оглавление, которое лежит вне <main>: общий предок — body */
 body { timeline-scope: --t-team, --t-how, --t-kont; }
@@ -29,15 +29,15 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 .ok-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 0; font-size: 15px; line-height: 1.4; color: var(--gray); }
 .ok-ph { font: 600 28px/1 var(--font-display); color: #fff; text-decoration: none; font-variant-numeric: tabular-nums; }
 .ok-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.ok-card { position: relative; isolation: isolate; height: min(calc(var(--eh) - 56px), 740px); aspect-ratio: 3 / 4; border-radius: 24px; overflow: hidden; background: #1f1b17; box-shadow: 0 40px 90px -30px rgba(0,0,0,.85); }
-.ok-card figure { position: absolute; inset: 0; margin: 0; background: #1f1b17; }
+.ok-card { position: relative; isolation: isolate; height: min(calc(var(--eh) - 56px), 740px); aspect-ratio: 3 / 4; border-radius: 24px; overflow: hidden; background: var(--bg2); box-shadow: 0 40px 90px -30px rgba(0,0,0,.85); }
+.ok-card figure { position: absolute; inset: 0; margin: 0; background: var(--bg2); }
 .ok-card img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 22%; }
 .ok-f1 { z-index: 1; }
 .ok-f2, .ok-f3 { display: none; border-top: 3px solid var(--red); }
 .ok-f2 { z-index: 2; }
 .ok-f3 { z-index: 3; }
 /* плашка подписи сплошная: без прозрачности и размытия, иначе на прилипшем слое прокрутка «тугая» */
-.ok-cap { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; padding: 12px 14px; border-radius: 14px; background: #161310; font-size: 14px; line-height: 1.4; color: #d9d3cd; }
+.ok-cap { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 14px; line-height: 1.4; color: #d9d3cd; }
 .ok-cap b { display: block; margin-bottom: 3px; font: 600 17px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
 
 /* Компьютер, без reduced-motion, с поддержкой view(): секция 300svh, карточка прилипает, кадры 2 и 3 наезжают снизу, факты горят по очереди.
@@ -86,7 +86,7 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 .ok-team-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: end; margin-top: 44px; }
 .ok-team-ph { position: relative; margin: 0; border-radius: 20px; overflow: hidden; background: #e7e5e1; }
 .ok-team-ph img { display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 4 / 3; object-fit: cover; }
-.ok-team-ph figcaption, .ok-team-side figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px; background: #161310; font-size: 13px; color: #e6e0da; }
+.ok-team-ph figcaption, .ok-team-side figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px; background: var(--bg); font-size: 13px; color: #e6e0da; }
 .ok-team-txt { display: flex; flex-direction: column; gap: 18px; }
 .ok-team-txt > p { margin: 0; max-width: 44ch; font-size: 19px; line-height: 1.55; color: var(--light-ink); }
 .ok-team-txt .ok-muted { font-size: 16px; color: var(--gray-ink); }
@@ -104,7 +104,7 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 /* ═══ «Как работаем» ═══ */
 .ok-how-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
 .ok-how-side { position: sticky; top: calc(var(--sv-top) + 24px); display: flex; flex-direction: column; gap: 32px; }
-.ok-how-ph { margin: 0; border-radius: 20px; overflow: hidden; background: #1f1b17; }
+.ok-how-ph { margin: 0; border-radius: 20px; overflow: hidden; background: var(--bg2); }
 .ok-how-ph img { display: block; width: 100%; height: auto; max-width: none; max-height: calc(100svh - var(--sv-top) - 190px); min-height: 240px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
 .ok-how-list { margin: 0; padding: 0; list-style: none; }
 .ok-how-list > li { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 32px 0; border-top: 1px solid rgba(255,255,255,.12); }
@@ -148,7 +148,7 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 .ok-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* щит поверх карты: пока на него не нажали, карта не перехватывает прокрутку и масштаб колесом */
 .ok-shield { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; }
-.ok-shield span { position: absolute; left: 14px; bottom: 14px;   /* слева: справа плавают кнопки «наверх» и чата */ padding: 12px 16px; border-radius: 999px; background: #161310; font: 600 13px/1 var(--font-body); color: #fff; }
+.ok-shield span { position: absolute; left: 14px; bottom: 14px;   /* слева: справа плавают кнопки «наверх» и чата */ padding: 12px 16px; border-radius: 999px; background: var(--bg); font: 600 13px/1 var(--font-body); color: #fff; }
 .ok-shield:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 .ok-shield[hidden] { display: none; }
 @media (max-width: 960px) {

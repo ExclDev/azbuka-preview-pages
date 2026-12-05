@@ -37,7 +37,7 @@
       pick.forEach(function (i) {
         if (!list[i]) return;
         html += '<button type="button" data-i="' + i + '" aria-label="Открыть фото работы ' + (i + 1) + '"' + (rep ? ' tabindex="-1" aria-hidden="true"' : '') +
-          '><img src="' + list[i].src + '" alt="" loading="lazy" /></button>';
+          '><img src="' + list[i].src + '" alt="" width="950" height="1267" loading="lazy" /></button>';
       });
     }
     sin.innerHTML = html;

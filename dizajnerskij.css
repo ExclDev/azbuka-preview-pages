@@ -4,9 +4,9 @@
    Наезд отзывов и вопросов — общий режим steps.panelDirs в service.css, здесь его нет. */
 
 /* ═══ Цвет комнат: страница перекрашивается под комнату (красный → графит → светлый) ═══ */
-.dr{--ink:#161310;--fg:#161310;background:#e8201a;color:var(--fg);transition:background-color .9s cubic-bezier(.16,1,.3,1),color .9s cubic-bezier(.16,1,.3,1)}
+.dr{--ink:var(--bg);--fg:var(--bg);background:var(--red);color:var(--fg);transition:background-color .9s cubic-bezier(.16,1,.3,1),color .9s cubic-bezier(.16,1,.3,1)}
 .dr[data-c="dark"]{background:#1d1e20;--fg:#ffffff}
-.dr[data-c="light"]{background:#efebe6;--fg:#161310}
+.dr[data-c="light"]{background:#efebe6;--fg:var(--bg)}
 #top.dr-room,.dr-room{height:auto;display:block;padding:clamp(28px,5svh,64px) 0 clamp(64px,10svh,120px);background:transparent}
 #top.dr-room{padding-top:calc(var(--sv-top) + clamp(28px,5svh,64px));scroll-margin-top:0}
 #top>.wrapper.dr-grid,.dr-room>.wrapper.dr-grid{display:grid;flex:none;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,96px);align-items:center;min-height:calc(100svh - var(--sv-top) - clamp(92px,15svh,184px))}
@@ -21,35 +21,35 @@
 .dr-k{margin:0;font:600 14px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--smf);opacity:calc(.62 + .38 * var(--rs))}
 .dr-lead{margin:0;max-width:42ch;font-size:clamp(16px,1.25vw,20px);line-height:1.55;color:var(--smf)}
 .dr-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.dr-btn-ink{background:#161310;color:#fff;border:0}
+.dr-btn-ink{background:var(--bg);color:#fff;border:0}
 .dr-btn-ink:hover{background:#000;color:#fff}
 .dr-link{font:600 15px/1.2 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--sm);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .dr-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:6px 0 0;padding:18px 0 0;list-style:none;border-top:1px solid color-mix(in srgb,rgba(255,255,255,.45) calc(var(--rs) * 100%),rgba(22,19,16,.25));font-size:14px;line-height:1.4;color:var(--sm)}
 .dr-facts b{display:block;margin-bottom:4px;font:600 24px/1 var(--font-display);text-transform:uppercase}
 
 .dr-pic{position:relative;margin:0;justify-self:center;display:flex;flex-direction:column;gap:14px}
-.dr-frame{height:min(72svh,760px);aspect-ratio:9/16;padding:10px;background:#161310;border-radius:4px}
+.dr-frame{height:min(72svh,760px);aspect-ratio:9/16;padding:10px;background:var(--bg);border-radius:4px}
 .dr-frame video{width:100%;height:100%;object-fit:cover}
-.dr-det{position:absolute;left:-22%;bottom:18%;width:40%;height:auto;aspect-ratio:3/4;object-fit:cover;border:8px solid #161310;border-radius:4px}
+.dr-det{position:absolute;left:-22%;bottom:18%;width:40%;height:auto;aspect-ratio:3/4;object-fit:cover;border:8px solid var(--bg);border-radius:4px}
 .dr-room.rev .dr-det{left:auto;right:-22%}
 .dr-cap{max-width:34ch;font-size:13px;line-height:1.45;color:var(--smf)}
 .dr-cap b{display:block;margin-bottom:2px;font:600 13px/1.2 var(--font-display);letter-spacing:.12em;text-transform:uppercase}
 
 /* ═══ Проект на листе и на стене ═══ */
-.vz{background:#161310;color:#fff;padding:var(--section-pad) 0}
+.vz{background:var(--bg);color:#fff;padding:var(--section-pad) 0}
 .vz-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px 56px;align-items:end}
 .vz-h2{margin:0;font:700 clamp(44px,5.4vw,100px)/.88 var(--font-display);text-transform:uppercase;letter-spacing:-.01em}
-.vz-h2 span{display:block;color:#e8201a}
+.vz-h2 span{display:block;color:var(--red)}
 .vz-sub{margin:0;max-width:40ch;font-size:18px;line-height:1.55;color:#d9d3cd}
 .vz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;gap:clamp(16px,2vw,32px);margin-top:56px}
 .vz-card{margin:0}
-.vz-frame{aspect-ratio:9/16;max-height:72svh;padding:8px;background:#28231e;border-radius:4px}
+.vz-frame{aspect-ratio:9/16;max-height:72svh;padding:8px;background:var(--bg3);border-radius:4px}
 .vz-frame video{width:100%;height:100%;object-fit:cover}
 .vz-card figcaption{margin-top:14px;font-size:15px;line-height:1.45;color:#cfc8c1}
 .vz-card b{display:block;margin-bottom:4px;font:600 14px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:#fff}
 .vz-aside{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(8px,1.5vw,24px) 0 0 clamp(8px,2vw,32px);border-left:1px solid rgba(255,255,255,.12)}
 .vz-q{margin:0}
-.vz-q::before{content:attr(data-num);display:block;margin-bottom:18px;font:700 clamp(96px,10vw,180px)/.8 var(--font-display);color:#e8201a;letter-spacing:-.02em}
+.vz-q::before{content:attr(data-num);display:block;margin-bottom:18px;font:700 clamp(96px,10vw,180px)/.8 var(--font-display);color:var(--red);letter-spacing:-.02em}
 .vz-act{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .vz-act p{margin:0;max-width:34ch;font-size:17px;line-height:1.5;color:#d9d3cd}
 .vz-q p{margin:0;font:600 clamp(22px,2vw,32px)/1.18 var(--font-display);text-transform:uppercase}
@@ -69,13 +69,16 @@
 @media (prefers-reduced-motion:reduce){.dr{transition:none}}
 
 /* ═══ Красная сцена: мелкий текст и шапка (16.11.2026) ═══
-   Тёмный #161310 на красном #E8201A даёт 4,1:1, белый на нём 4,51:1. Пока активна красная сцена (data-c="red" на .dr, скрипт зеркалит его в html[data-drc]),
+   Тёмный var(--bg) на красном var(--red) даёт 4,1:1, белый на нём 4,51:1. Пока активна красная сцена (data-c="red" на .dr, скрипт зеркалит его в html[data-drc]),
    мелкий текст (крошки, лид, факты, подписи, .dr-k без прозрачности) белый, а шапка и кнопка чата уходят в графит.
    --rs (0…1) — «насколько красная сцена»: объявлена числом, поэтому переходит за те же .9 с и с той же кривой, что и фон, и все цвета ниже считаются от неё
    (в том числе в шапке и виджете, которые лежат вне .dr: --rs наследуется от html). H1 и крупные заголовки (3:1 хватает) остаются как были. */
 @property --rs { syntax: '<number>'; inherits: true; initial-value: 0; }
 html { --rs: 0; transition: --rs .9s cubic-bezier(.16, 1, .3, 1); }
 html[data-drc="red"] { --rs: 1; }
+/* Красная сцена с первой отрисовки, ещё до скрипта и без него: у .dr в разметке уже стоит data-c первой комнаты. Иначе до старта dizajnerskij.js
+   --rs = 0, и тёмный H1 и мелкий текст стоят на #9a2a23 (2,4:1), а потом за .9 с перекрашиваются. Начальный стиль переход не запускает */
+html:has(.dr[data-c="red"]) { --rs: 1; }
 .dr { --sm: color-mix(in srgb, #ffffff calc(var(--rs) * 100%), var(--ink)); --smf: color-mix(in srgb, #ffffff calc(var(--rs) * 100%), var(--fg)); }
 /* шапка */
 .header { --nvx-soon: color-mix(in srgb, #ffffff calc(var(--rs) * 100%), #cfc8c1); }
@@ -90,7 +93,7 @@ html[data-drc="red"] { --rs: 1; }
 @media (prefers-reduced-motion: reduce) { html { transition: none; } }
 
 /* ═══ Первый экран: мелкий текст читается на красном (03.12.2026, вариант A, скриншоты brand/dizajnerskij-nsk-hero-tekst-varianty-2026-12-03) ═══
-   Белый на #e8201a — 4.51:1, тонкий мелкий текст читался плохо. Крупнее и плотнее, плюс лёгкая тёмная тень, которая есть только в красной сцене (--rs).
+   Белый на var(--red) — 4.51:1, тонкий мелкий текст читался плохо. Крупнее и плотнее, плюс лёгкая тёмная тень, которая есть только в красной сцене (--rs).
    Заголовок: межстрочный .86 → .98 (хвост «Д» в «ДИЗАЙНЕРСКИЙ» налезал на «РЕМОНТ»). */
 #top .dr-txt { --dr-sh: 0 1px 2px rgba(70, 0, 0, calc(.45 * var(--rs))); }
 #top .dr-lead { font-size: clamp(18px, 1.45vw, 22px); font-weight: 500; line-height: 1.5; text-shadow: var(--dr-sh); }
@@ -122,7 +125,7 @@ main.sv .dr-h2, main.sv .vz-h2, main.sv h2.section-title, main.sv .sv-cta h2 { l
 }
 
 /* ═══ Красная сцена приглушена: «кирпич с глубиной» (04.12.2026, вариант C, brand/dizajnerskij-nsk-hero-fon-varianty-2026-12-04) ═══
-   Ярко-алый #e8201a на весь экран резал глаза. Теперь кирпичный фон: светлее слева сверху (#cc3a2d, под заголовком и текстом), к правому нижнему углу темнее (#9a2a23).
+   Ярко-алый var(--red) на весь экран резал глаза. Теперь кирпичный фон: светлее слева сверху (#cc3a2d, под заголовком и текстом), к правому нижнему углу темнее (#9a2a23).
    Градиент лежит на первый экран (100svh), ниже — его конечный цвет. Цвета градиента умножены на --rs, поэтому при переходе в графит и светлую сцену он гаснет
    за те же .9 с, что и фон (background-image сам не анимируется, а --rs — да). Белый текст на этом фоне 5,0–7,5:1, тёмная часть H1 в светлой зоне ~3,6:1 (крупный текст). */
 .dr { --dr-glow: radial-gradient(120% 100% at 18% 10%, rgba(204, 58, 45, var(--rs)) 0%, rgba(181, 51, 42, var(--rs)) 55%, rgba(154, 42, 35, var(--rs)) 100%); background-color: #9a2a23; }

@@ -137,7 +137,7 @@
   --white:      #FFFFFF;
   --gray:       #9A928A;   /* было #888: на --bg3 4,39:1, теперь 5,08:1 (WCAG AA) */
   --gray-ink:   #6B655F;   /* серый для светлых подложек (#f5f5f7, #fff): 5,3:1 */
-  --red-text:   #FF4A43;   /* красный для МЕЛКОГО текста на тёмном (4,7–5,6:1); #E8201A оставлен для крупных заголовков и заливок */
+  --red-text:   #FF4A43;   /* красный для МЕЛКОГО текста на тёмном (4,7–5,6:1); var(--red) оставлен для крупных заголовков и заливок */
   --red-ink:    #C41A15;   /* красный для мелкого текста на светлом (5,3:1) */
   --gray-light: #CCCCCC;   
   --border:     rgba(255,255,255,0.08);
@@ -172,6 +172,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .wrapper { max-width: var(--max); margin: 0 auto; padding: 0 var(--px); }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .btn:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+/* Ссылка «Перейти к содержанию»: не видна, пока на ней нет фокуса; с фокусом встаёт поверх полосы города и шапки */
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 10001;
+  padding: 12px 18px; border-radius: var(--radius-sm);
+  background: var(--red); color: #fff; font: 600 15px/1.2 var(--font-body); text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform: none; outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .skip-link { transition: transform .2s ease-out; } }
+main:focus { outline: none; }
 .btn {
   position: relative;
   display: inline-flex;
@@ -283,7 +293,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   -webkit-appearance: none;
   appearance: none;
 }
-.form-input::placeholder { color: var(--gray); }   /* #555 давал 2,1:1; var(--gray) на #28231e — 5,08:1 */
+.form-input::placeholder { color: var(--gray); }   /* #555 давал 2,1:1; var(--gray) на var(--bg3) — 5,08:1 */
 .form-input:focus, .form-select:focus { border-color: var(--red); }
 .form-select { cursor: pointer; }
 .form-submit { width: 100%; padding: 16px; margin-top: 8px; font-size: 15px; letter-spacing: 1.5px; }
@@ -452,8 +462,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   z-index: 3; pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn-cta.is-live { animation: cta-glow 2.6s ease-in-out infinite; }
-  .btn-cta.is-live::after { animation: cta-shine 2.6s ease-in-out infinite; }
+  /* три цикла, когда кнопка появляется на экране, потом кнопка стоит (аудит 05.12.2026, P3); при новом появлении на экране цикл повторяется */
+  .btn-cta.is-live { animation: cta-glow 2.6s ease-in-out 3; }
+  .btn-cta.is-live::after { animation: cta-shine 2.6s ease-in-out 3; }
 }
 @keyframes cta-glow {
   0%, 100% { box-shadow: 0 6px 20px rgba(232,32,26,.35); }
@@ -628,7 +639,7 @@ body.city-bar-visible .mobile-menu { transform: translateY(var(--city-bar-h, 36p
   50%      { transform: scale(1.15); }
 }
 .qw-widget.qw-visible:not(.qw-expanded) .qw-toggle svg {
-  animation: qw-icon-pulse 1.6s ease-in-out infinite;
+  animation: qw-icon-pulse 1.6s ease-in-out 4;   /* конечное число раз: виджет всегда на экране */
 }
 @keyframes qw-pulse {
   0%, 100% { transform: scale(1); }
@@ -636,7 +647,7 @@ body.city-bar-visible .mobile-menu { transform: translateY(var(--city-bar-h, 36p
 }
 /* тень кнопки теперь статичная (как в середине прежнего цикла): анимировать box-shadow виджета, который всегда на экране, дорого */
 .qw-widget.qw-visible:not(.qw-expanded) .qw-toggle {
-  animation: qw-pulse 3.8s ease-in-out infinite;
+  animation: qw-pulse 3.8s ease-in-out 2;
 }
 .qw-close::before, .qw-btn-el::before {
   content: attr(data-tooltip);
@@ -901,7 +912,7 @@ html.ck-anim { transition: --cookie-h .3s cubic-bezier(.4, 0, .2, 1), --ck .3s c
 }
 .header-nav .nvx-top:hover { background: rgba(255,255,255,.07); color: #fff; }
 .header-nav .nvx-top.is-current, .header-nav .nvx-top.is-current:hover { color: var(--red-text); }
-.header-nav .nvx-top.is-on, .header-nav .nvx-top.is-on:hover { background: #fff; color: #161310; }
+.header-nav .nvx-top.is-on, .header-nav .nvx-top.is-on:hover { background: #fff; color: var(--bg); }
 .header-nav .nvx-top svg { transition: transform .32s var(--nvx-ease); }
 .header-nav .nvx-top.is-on svg { transform: rotate(180deg); }
 .header-nav .nvx-top.is-soon { cursor: default; color: var(--nvx-soon); }
@@ -1067,3 +1078,31 @@ a.nvx-card:hover img { transform: scale(1.04); }
   .footer-bottom .footer-legal { gap: 0; }
 }
 @media (max-width: 480px) { .footer-bottom { font-size: 12px; } .footer-dev-credit { order: 0; margin-top: 0; } }
+
+/* ═══ Подвал: надпись «Азбука Ремонта» во всю ширину ═══
+   Одна копия для всех страниц (05.12.2026; раньше одинаковые правила лежали в editorial.css, service.css и legal.css). Класс ed стоит у <html> в base.njk.
+   Заливка по шкале самой надписи: основная часть «entry 2svh → entry 66 %», хвост «Ремонта» «entry 33 % → entry 100 %», белая проходит раньше красной.
+   Без animation-timeline заливку ведут motion.js (главная) и service.js (страницы услуг) через --wm / --wm2; без них и при prefers-reduced-motion надпись залита целиком (--wm 0 %). */
+.ed .footer { overflow: clip; }   /* clip, не hidden: hidden делает подвал контейнером прокрутки, и view() надписи считался бы внутри него */
+.ed-wordmark {
+  display: inline-block; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: 12vw; line-height: 1; white-space: nowrap; margin: clamp(8px, 2vw, 40px) 0 0;
+  padding-bottom: .16em;      /* заливка background-clip: text занимает высоту строки: без отступа хвост «У» остаётся без заливки */
+  color: transparent; -webkit-text-stroke: 1px var(--border);
+  background: linear-gradient(90deg, var(--white) 0 50%, transparent 50% 100%) no-repeat;
+  background-size: 200% 100%; background-position: var(--wm, 0%) 0;
+  -webkit-background-clip: text; background-clip: text; user-select: none;
+}
+.ed-wordmark span:last-child {
+  background: linear-gradient(90deg, var(--red) 0 50%, transparent 50% 100%) no-repeat;
+  background-size: 200% 100%; background-position: var(--wm2, 0%) 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-stroke-color: rgba(232,32,26,0.35);
+}
+@keyframes edWm { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* свою шкалу элемент не видит: сам идёт по анонимной view(), хвост (потомок) по именованной */
+    .ed-wordmark { view-timeline-name: --edwm; animation: edWm linear both; animation-timeline: view(); animation-range: entry 2svh entry 66%; }
+    .ed-wordmark span:last-child { animation: edWm linear both; animation-timeline: --edwm; animation-range: entry 33% entry 100%; }
+  }
+}

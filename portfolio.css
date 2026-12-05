@@ -48,14 +48,14 @@
 .gl-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,.16); background: transparent; color: #ccc; font: 600 14px/1 var(--font-body); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .gl-chip i { font-style: normal; font-weight: 400; color: #9A928A; font-variant-numeric: tabular-nums; }
 .gl-chip:hover { border-color: #fff; color: #fff; }
-.gl-chip.on { background: #fff; border-color: #fff; color: #161310; }
+.gl-chip.on { background: #fff; border-color: #fff; color: var(--bg); }
 .gl-chip.on i { color: #6b645d; }
 .gl-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 /* запас снизу и минимальная высота: сдвинутая колонка не заходит на следующую секцию, а при фильтре на 2 кадра страница не схлопывается */
 .gl-wall { display: flex; align-items: flex-start; gap: 14px; margin-top: 40px; padding: 0 var(--px) 100px; min-height: min(900px, 100svh); view-timeline: --glw block; }
 .gl-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.gl-t { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: #1f1b17; color: #fff; text-align: left; cursor: zoom-in; }
+.gl-t { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg2); color: #fff; text-align: left; cursor: zoom-in; }
 .gl-t[hidden] { display: none; }
 .gl-m { position: relative; display: block; aspect-ratio: 3 / 4; }
 .gl-l .gl-m { aspect-ratio: 4 / 3; }
@@ -87,7 +87,7 @@
 .gl-reels .section-title { color: var(--light-ink); }
 .gl-reels .section-tag { color: var(--red-ink); }
 .gl-rail { display: flex; gap: 18px; margin-top: 40px; padding: 4px var(--px) 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--px); scrollbar-width: thin; scrollbar-color: #ccc transparent; }
-.gl-reel { position: relative; flex: 0 0 auto; width: auto; height: min(520px, 62svh); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: #1f1b17; color: #fff; scroll-snap-align: start; cursor: pointer; text-align: left; }
+.gl-reel { position: relative; flex: 0 0 auto; width: auto; height: min(520px, 62svh); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg2); color: #fff; scroll-snap-align: start; cursor: pointer; text-align: left; }
 .gl-reel-l { aspect-ratio: 16 / 9; }
 .gl-reel .av-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gl-reel .av-play-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--bg); color: #fff; transition: transform .3s cubic-bezier(.16,1,.3,1), background .2s; }
@@ -117,7 +117,7 @@
 .gl-lb-close { position: absolute; top: 16px; right: 16px; z-index: 2; }
 .gl-lb-close:hover { transform: rotate(90deg); }
 .gl-lb-thumbs { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 8px; justify-content: safe center; overflow-x: auto; padding: 16px 4px 2px; scrollbar-width: none; }
-.gl-lb-thumbs button { flex: 0 0 auto; width: 56px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #1f1b17; opacity: .5; cursor: pointer; transition: opacity .2s, border-color .2s; }
+.gl-lb-thumbs button { flex: 0 0 auto; width: 56px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--bg2); opacity: .5; cursor: pointer; transition: opacity .2s, border-color .2s; }
 .gl-lb-thumbs button:hover { opacity: .85; }
 .gl-lb-thumbs button.on { opacity: 1; border-color: var(--red); }
 .gl-lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -200,7 +200,7 @@
 .kt-b-loop:nth-child(2) { margin-top: 48px; }
 .kt-b-loop:nth-child(3) { margin-top: 24px; }
 .kt-b-loop video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.kt-b-loop figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: #161310; font: 500 12px/1.2 var(--font-display); text-transform: uppercase; }
+.kt-b-loop figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: var(--bg); font: 500 12px/1.2 var(--font-display); text-transform: uppercase; }
 @media (max-width: 1100px) {
   .kt-b-row, .kt-b-row.rev { grid-template-columns: 1fr; }
   .kt-b-row.rev .kt-b-text { order: 0; }

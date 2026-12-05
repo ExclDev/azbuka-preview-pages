@@ -5,16 +5,16 @@
    prefers-reduced-motion: no-preference; без него и без JS всё стоит в конечном состоянии. */
 
 /* ═══ Первый экран «Лазерный уровень» ═══ */
-.pkB-stage { position: relative; margin-top: 24px; height: min(62svh, 560px); min-height: 420px; border-radius: 20px; overflow: hidden; background: #1f1b17; }
+.pkB-stage { position: relative; margin-top: 24px; height: min(62svh, 560px); min-height: 420px; border-radius: 20px; overflow: hidden; background: var(--bg2); }
 .pkB-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 40%); filter: grayscale(.35) brightness(.62) contrast(1.08); transform: scale(var(--z, 1)); }
 .pkB-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,19,16,0) 35%, rgba(22,19,16,.88) 100%); pointer-events: none; }
 .pkB-ruler { position: absolute; left: 0; right: 0; top: 0; height: 22px; z-index: 2; background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 1px, transparent 1px 120px); background-size: auto 9px, auto 18px; background-repeat: repeat-x; }
 /* лучи и точка стоят на (--cx, --cy); --drop опускает горизонтальный луч и точку при прокрутке. Все три переменные ставит priemka.js */
-.pkB-lh { position: absolute; left: 0; right: 0; top: calc(var(--cy, 46%) + var(--drop, 0%)); height: 2px; background: #e8201a; box-shadow: 0 0 14px 3px rgba(232,32,26,.65); z-index: 2; transform-origin: 0 50%; }
-.pkB-lv { position: absolute; top: 0; bottom: 0; left: var(--cx, 72%); width: 2px; background: #e8201a; box-shadow: 0 0 14px 3px rgba(232,32,26,.65); z-index: 2; transform-origin: 50% 0; }
+.pkB-lh { position: absolute; left: 0; right: 0; top: calc(var(--cy, 46%) + var(--drop, 0%)); height: 2px; background: var(--red); box-shadow: 0 0 14px 3px rgba(232,32,26,.65); z-index: 2; transform-origin: 0 50%; }
+.pkB-lv { position: absolute; top: 0; bottom: 0; left: var(--cx, 72%); width: 2px; background: var(--red); box-shadow: 0 0 14px 3px rgba(232,32,26,.65); z-index: 2; transform-origin: 50% 0; }
 .pkB-dot { position: absolute; left: var(--cx, 72%); top: calc(var(--cy, 46%) + var(--drop, 0%)); width: 14px; height: 14px; margin: -7px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(232,32,26,.6); z-index: 3; }
 .pkB-m { position: absolute; display: flex; align-items: center; gap: 10px; z-index: 3; }
-.pkB-m i { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #e8201a; background: rgba(232,32,26,.35); }
+.pkB-m i { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--red); background: rgba(232,32,26,.35); }
 .pkB-m > span { padding: 7px 12px; border-radius: 999px; background: rgba(22,19,16,.8); font-size: 13px; white-space: nowrap; color: #ccc; }
 .pkB-m b { margin-right: 6px; color: #fff; font-weight: 600; }
 .pkB-m--r { flex-direction: row-reverse; transform: translateX(-100%); }
@@ -31,12 +31,12 @@
 /* Факты шкалой: линейка с делениями, по ней один раз проходит красный луч; у каждого факта красная засечка и линейная иконка */
 .pkF { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 44px; padding-top: 30px; background: none; border-radius: 0; overflow: visible; }
 .pkF .pkF-rule { position: absolute; left: 0; right: 0; top: 0; height: 18px; padding: 0; background: repeating-linear-gradient(90deg, rgba(245,245,247,.28) 0 1px, transparent 1px 12px) 0 100% / auto 7px repeat-x, repeating-linear-gradient(90deg, rgba(245,245,247,.55) 0 1px, transparent 1px 120px) 0 100% / auto 14px repeat-x; border-bottom: 1px solid rgba(245,245,247,.18); }
-.pkF-beam { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #e8201a; box-shadow: 0 0 12px 2px rgba(232,32,26,.55); transform-origin: 0 50%; }
+.pkF-beam { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); box-shadow: 0 0 12px 2px rgba(232,32,26,.55); transform-origin: 0 50%; }
 .pkF .pkF-i { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 6px 32px 0 0; background: none; }
-.pkF .pkF-i::before { content: ""; position: absolute; left: 0; top: -30px; width: 2px; height: 18px; background: #e8201a; transform-origin: 50% 0; }
+.pkF .pkF-i::before { content: ""; position: absolute; left: 0; top: -30px; width: 2px; height: 18px; background: var(--red); transform-origin: 50% 0; }
 .pkF .pkF-i + .pkF-i { padding-left: 32px; border-left: 1px solid rgba(245,245,247,.1); }
 .pkF .pkF-i + .pkF-i::before { left: -1px; }
-.pkF-ic { grid-row: 1 / 3; width: 44px; height: 44px; max-width: none; fill: none; stroke: #e8201a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pkF-ic { grid-row: 1 / 3; width: 44px; height: 44px; max-width: none; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pkF b { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: .01em; text-transform: uppercase; }
 .pkF .pkF-i > span { margin-top: 4px; font-size: 15px; color: #a8a29c; }
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -102,17 +102,17 @@
 /* ═══ «Обход квартиры»: радиокнопки и :has, без скриптов ═══
    Базовые правила показывают все четыре списка (без :has выбор недоступен, кнопки скрыты); выбор комнаты — внутри @supports selector(:has(a)). */
 .pk-board { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; margin-top: 40px; align-items: start; }
-.pk-plan { position: sticky; top: 96px; margin: 0; aspect-ratio: 640 / 520; border-radius: 20px; overflow: hidden; background: #161310; color: #fff; }
+.pk-plan { position: sticky; top: 96px; margin: 0; aspect-ratio: 640 / 520; border-radius: 20px; overflow: hidden; background: var(--bg); color: #fff; }
 .pk-svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.pk-zone { fill: #e8201a; fill-opacity: 0; transition: fill-opacity .5s ease; }
+.pk-zone { fill: var(--red); fill-opacity: 0; transition: fill-opacity .5s ease; }
 .pk-thin { opacity: .5; }
 .pk-names text { opacity: .45; transition: opacity .4s ease, fill .4s ease; }
-.pk-p circle { fill: #e8201a; } .pk-p text { fill: #fff; }
+.pk-p circle { fill: var(--red); } .pk-p text { fill: #fff; }
 .pk-pinsvg > g { display: none; }
 .pk-p circle, .pk-p text { transform-box: fill-box; transform-origin: center; }
 .pk-hit { position: absolute; cursor: pointer; border-radius: 4px; }
 .pk-hit:hover { background: rgba(255,255,255,.05); }
-.pk-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #e8201a; box-shadow: 0 0 18px 4px rgba(232,32,26,.55); opacity: 0; pointer-events: none; }
+.pk-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--red); box-shadow: 0 0 18px 4px rgba(232,32,26,.55); opacity: 0; pointer-events: none; }
 .pk-cap { position: absolute; left: 20px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(22,19,16,.72); font-size: 12px; color: var(--gray-light); }
 .pk-chips { display: none; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; border: 0; min-width: 0; }
 .pk-chip { position: relative; padding: 10px 16px; border: 1px solid rgba(0,0,0,.14); border-radius: 999px; font: 500 15px/1.2 var(--font-body); color: #555; cursor: pointer; transition: background .3s ease, color .3s ease, border-color .3s ease; }
@@ -122,7 +122,7 @@
 .pk-room h3 { margin: 0 0 12px; font: 500 30px/1.1 var(--font-display); text-transform: uppercase; color: #1a1a1a; }
 .pk-room ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(0,0,0,.1); }
 .pk-room li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
-.pk-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e8201a; font: 600 14px/1 var(--font-display); color: #fff; transform: translateY(5px); }
+.pk-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--red); font: 600 14px/1 var(--font-display); color: #fff; transform: translateY(5px); }
 .pk-room b { display: block; font-size: 16px; color: #1a1a1a; }
 .pk-room li div span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: #666; }
 .pk-room em { font-style: normal; font-size: 13px; white-space: nowrap; color: var(--gray-ink); }
@@ -134,10 +134,10 @@
   .pk-room { display: none; }
   .pk-room + .pk-room { margin-top: 0; }
   .pk-chip:has(input:checked) { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
-  .pk-chip:has(input:focus-visible) { outline: 2px solid #e8201a; outline-offset: 3px; }
+  .pk-chip:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
   .pk-board:has(#rm1:checked) .pr-1, .pk-board:has(#rm2:checked) .pr-2, .pk-board:has(#rm3:checked) .pr-3, .pk-board:has(#rm4:checked) .pr-4 { display: block; }
   .pk-board:has(#rm1:checked) .pz-1, .pk-board:has(#rm2:checked) .pz-2, .pk-board:has(#rm3:checked) .pz-3, .pk-board:has(#rm4:checked) .pz-4 { fill-opacity: .14; }
-  .pk-board:has(#rm1:checked) .pn-1, .pk-board:has(#rm2:checked) .pn-2, .pk-board:has(#rm3:checked) .pn-3, .pk-board:has(#rm4:checked) .pn-4 { opacity: 1; fill: #e8201a; }
+  .pk-board:has(#rm1:checked) .pn-1, .pk-board:has(#rm2:checked) .pn-2, .pk-board:has(#rm3:checked) .pn-3, .pk-board:has(#rm4:checked) .pn-4 { opacity: 1; fill: var(--red); }
   .pk-board:has(#rm1:checked) .pk-pins-1, .pk-board:has(#rm2:checked) .pk-pins-2, .pk-board:has(#rm3:checked) .pk-pins-3, .pk-board:has(#rm4:checked) .pk-pins-4 { display: inline; }
 }
 @media (max-width: 1100px) {
@@ -184,9 +184,9 @@
 .pk-sheet table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
 .pk-sheet th { padding: 8px 8px 8px 0; border-bottom: 2px solid #1a1a1a; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #555; }
 .pk-sheet td { padding: 12px 8px 12px 0; border-bottom: 1px solid rgba(0,0,0,.12); vertical-align: top; }
-.pk-sheet td:first-child { font-weight: 600; color: var(--red-ink); }   /* светлый лист: #e8201a давал 4,15:1 */
+.pk-sheet td:first-child { font-weight: 600; color: var(--red-ink); }   /* светлый лист: var(--red) давал 4,15:1 */
 .pk-photo-ic { display: inline-block; width: 34px; height: 26px; border-radius: 4px; background: #d9d6d2 linear-gradient(135deg, transparent 55%, #bdb8b2 55%); }
-.pk-stamp { position: absolute; right: 26px; bottom: -22px; padding: 10px 18px; border: 3px solid #e8201a; border-radius: 8px; font: 600 20px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); background: rgba(245,245,247,.9); rotate: -8deg; }
+.pk-stamp { position: absolute; right: 26px; bottom: -22px; padding: 10px 18px; border: 3px solid var(--red); border-radius: 8px; font: 600 20px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); background: rgba(245,245,247,.9); rotate: -8deg; }
 @media (max-width: 1100px) { .pk-act { grid-template-columns: minmax(0, 1fr); gap: 40px; } }   /* minmax(0, …): иначе таблица образца раздвигает колонку шире экрана на 320 px */
 @media (max-width: 640px) {
   .pk-sheet { padding: 28px 18px 36px; rotate: 0deg; }
@@ -197,7 +197,7 @@
 
 /* ═══ Видео на приёмке (блок «Видео», blocks/video.njk; плеер — priemka.js) ═══
    Перенесено из макета (комментарий «Видео на приёмке»). Оглавление страницы здесь на ScrollTrigger, поэтому правила .t-video из макета не нужны. */
-.pv-sec{background:#1f1b17}
+.pv-sec{background:var(--bg2)}
 .pv-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:72px;align-items:center}
 .pv-player{position:relative;height:min(78svh,720px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0e0c0a;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
 .pv-v{display:block;width:100%;height:100%;object-fit:cover}
@@ -207,20 +207,20 @@
 .pv-player{container-type:inline-size}
 .pv-play .pv-long{display:inline}
 @container (max-width:300px){.pv-play .pv-long{display:none}}
-.pv-play:hover{background:#e8201a}
+.pv-play:hover{background:var(--red)}
 .pv-play:focus-visible{outline:2px solid #ffffff;outline-offset:3px}
-.pv-ico{position:relative;width:40px;height:40px;border-radius:50%;background:#e8201a}
+.pv-ico{position:relative;width:40px;height:40px;border-radius:50%;background:var(--red)}
 .pv-play:hover .pv-ico{background:#ffffff}
 .pv-ico::after{content:"";position:absolute;left:15px;top:12px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #ffffff}
-.pv-play:hover .pv-ico::after{border-left-color:#e8201a}
+.pv-play:hover .pv-ico::after{border-left-color:var(--red)}
 .pv-sub{margin-top:20px}
 .pv-chs{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.1)}
 .pv-ch{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:baseline;width:100%;padding:14px 0;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .pv-t{font:600 16px/1 var(--font-display);color:var(--red-text)}
 .pv-ch b{display:block;font:500 20px/1.2 var(--font-display);text-transform:uppercase;color:#ffffff;transition:color .3s ease}
 .pv-ch small{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--gray)}
-.pv-ch:hover b,.pv-ch.on b{color:#e8201a}
-.pv-ch:focus-visible{outline:2px solid #e8201a;outline-offset:2px}
+.pv-ch:hover b,.pv-ch.on b{color:var(--red)}
+.pv-ch:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .pv-ctas{margin-top:28px}
 @media (max-width:1100px){.pv-grid{grid-template-columns:1fr;gap:40px}.pv-player{height:auto;width:min(100%,420px);justify-self:center}}
 @media (max-width:640px){.pv-player{width:min(100%,340px)}.pv-ch b{font-size:18px}}
@@ -287,7 +287,7 @@
 .pkB + .pk-stack, .pk-stack2 { position: relative; z-index: 2; }
 .pk-stack > #video { position: relative; border-radius: 28px 28px 0 0; }
 #check { position: relative; z-index: 3; border-radius: 28px 28px 0 0; }
-#act { position: relative; z-index: 1; background: #161310; }
+#act { position: relative; z-index: 1; background: var(--bg); }
 .pk-stack2 #steps { position: relative; z-index: 2; border-radius: 28px 28px 0 0; }
 .pk-stack > #video::before, #check::before, .pk-stack2 #steps::before { content: ""; position: absolute; left: 0; right: 0; top: -36px; height: 36px; background: linear-gradient(to top, rgba(0,0,0,.32), transparent); pointer-events: none; z-index: -1; }
 .pv-play { backdrop-filter: none; background: rgba(22,19,16,.9); }
@@ -310,7 +310,7 @@
 .pk-stack--flow #check { border-radius: 0; }
 .pk-stack--flow #check::before { display: none; }
 .sv-prices-in-w.is-on { position: relative; z-index: 3; pointer-events: none; }   /* отступ и высоту ставит service.js */
-.sv-prices-in-w.is-on > #prices { position: sticky; top: 0; box-sizing: border-box; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; background: #161310; border-radius: 28px 0 0 28px; pointer-events: auto; }
+.sv-prices-in-w.is-on > #prices { position: sticky; top: 0; box-sizing: border-box; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; background: var(--bg); border-radius: 28px 0 0 28px; pointer-events: auto; }
 .sv-prices-in-w.is-on > #prices > .wrapper { width: 100%; }
 .sv-prices-in-w.is-on > #prices::before { content: ""; position: absolute; top: 0; bottom: 0; left: -36px; width: 36px; background: linear-gradient(to left, rgba(0,0,0,.16), transparent); pointer-events: none; }
 

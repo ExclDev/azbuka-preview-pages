@@ -274,6 +274,8 @@ function typeHeroTitle(redText, whiteText) {
   const badges   = document.getElementById('heroBadges');
   const ctas     = document.getElementById('heroCtas');
   if (!titleEl) return;
+  // Пока заголовок печатается по буквам, скринридер и роботы читали бы обрывок («Профессиональный рем»): полное название держим в aria-label
+  titleEl.setAttribute('aria-label', redText + ' ' + whiteText);
   const sp = whiteText.indexOf(' ');
   const word1 = sp === -1 ? whiteText : whiteText.slice(0, sp);  
   const rest  = sp === -1 ? ''        : whiteText.slice(sp);     
@@ -486,7 +488,7 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
         btn.type      = 'button';
         btn.className = 'portfolio-modal-thumb' + (idx === current ? ' is-active' : '');
         btn.setAttribute('aria-label', 'Перейти к фото ' + (idx + 1));
-        btn.innerHTML = '<img src="' + photo.src + '" alt="' + (photo.title || DEFAULT_ALT) + '" loading="lazy" />';
+        btn.innerHTML = '<img src="' + photo.src + '" alt="' + (photo.title || DEFAULT_ALT) + '" width="950" height="1267" loading="lazy" />';  // все фото портфолио 950×1267
         btn.addEventListener('click', function () { showPhoto(idx); });
         thumbsEl.appendChild(btn);
       })(offset);

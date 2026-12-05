@@ -11,47 +11,47 @@
 .ni-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--vo,0)}
 .ni-pins{position:absolute;inset:0;pointer-events:none}
 .ni-pin-i{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;transform:translate(var(--x),var(--y));opacity:var(--o,0);transition:opacity .35s}
-.ni-pin-i i{flex:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#e8201a;box-shadow:0 0 0 4px rgba(22,19,16,.9),0 0 0 6px #e8201a}
-.ni-pin-i span{padding:9px 13px;border-radius:6px;background:#161310;color:#fff;font:600 14px/1.15 var(--font-display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.ni-pin-i i{flex:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(22,19,16,.9),0 0 0 6px var(--red)}
+.ni-pin-i span{padding:9px 13px;border-radius:6px;background:var(--bg);color:#fff;font:600 14px/1.15 var(--font-display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .ni-pin-i.l{flex-direction:row-reverse;transform:translate(var(--x),var(--y)) translateX(-100%)}
 .ni-pin-i.l i{margin:-9px -9px 0 0}
-.ni-plate{position:absolute;left:var(--px,28px);bottom:calc(clamp(20px,4svh,44px) + 110px + var(--cookie-h,0px));z-index:3;display:flex;flex-direction:column;gap:18px;width:min(640px,calc(100% - 2*var(--px,28px)));padding:28px 30px;border-radius:14px;background:#161310;color:#fff;opacity:var(--po,1);transform:translateY(calc((1 - var(--po,1)) * 20px))}
+.ni-plate{position:absolute;left:var(--px,28px);bottom:calc(clamp(20px,4svh,44px) + 110px + var(--cookie-h,0px));z-index:3;display:flex;flex-direction:column;gap:18px;width:min(640px,calc(100% - 2*var(--px,28px)));padding:28px 30px;border-radius:14px;background:var(--bg);color:#fff;opacity:var(--po,1);transform:translateY(calc((1 - var(--po,1)) * 20px))}
 .ni-plate .sv-crumbs{margin:0}
 .ni-h1{margin:0;font:700 clamp(34px,min(3.5vw,6.8svh),64px)/.94 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;color:#fff;text-wrap:balance}
-.ni-h1 span{color:#e8201a}
+.ni-h1 span{color:var(--red)}
 .ni-lead{margin:0;max-width:46ch;font-size:17px;line-height:1.55;color:#ddd6cf}
-.ni-hint{position:absolute;right:var(--px,28px);bottom:calc(clamp(24px,4svh,48px) + 110px + var(--cookie-h,0px));z-index:3;margin:0;padding:10px 14px;border-radius:999px;background:#161310;color:#cfc8c1;font:600 13px/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;opacity:var(--po,1)}
-.ni-side{position:absolute;right:var(--px,28px);top:50%;z-index:3;width:min(380px,32vw);padding:26px 28px;border-radius:14px;background:#161310;color:#fff;transform:translateY(-50%) translateX(calc((1 - var(--so,0)) * 24px));opacity:var(--so,0)}
+.ni-hint{position:absolute;right:var(--px,28px);bottom:calc(clamp(24px,4svh,48px) + 110px + var(--cookie-h,0px));z-index:3;margin:0;padding:10px 14px;border-radius:999px;background:var(--bg);color:#cfc8c1;font:600 13px/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;opacity:var(--po,1)}
+.ni-side{position:absolute;right:var(--px,28px);top:50%;z-index:3;width:min(380px,32vw);padding:26px 28px;border-radius:14px;background:var(--bg);color:#fff;transform:translateY(-50%) translateX(calc((1 - var(--so,0)) * 24px));opacity:var(--so,0)}
 .ni-side h2{margin:0;font:700 clamp(26px,2.2vw,38px)/.95 var(--font-display);text-transform:uppercase}
 .ni-side ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-/* Неактивные шаги тише активных цветом, а не прозрачностью (16.11.2026): --lc (0 неактивный, 1 активный) смешивает серый #9A928A (6:1 на #161310) с цветом активного шага
+/* Неактивные шаги тише активных цветом, а не прозрачностью (16.11.2026): --lc (0 неактивный, 1 активный) смешивает серый #9A928A (6:1 на var(--bg)) с цветом активного шага
    (#cfc8c1 11:1, заголовок #fff 18:1, номер #ff4a43 5,6:1). Раньше opacity .35 давала 1,7–3,2:1. --lc зарегистрирована числом, поэтому переход плавный; её же пишут ключевые кадры santehnika.js */
 @property --lc{syntax:'<number>';inherits:true;initial-value:0}
 .ni-side li{--lc:0;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;line-height:1.4;color:color-mix(in srgb,#cfc8c1 calc(var(--lc) * 100%),#9a928a);transition:--lc .4s}
 .ni-side li.on{--lc:1}
 .ni-side li b{display:block;color:color-mix(in srgb,#fff calc(var(--lc) * 100%),#9a928a);font:600 16px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
 .ni-side li em{font:700 15px/1.3 var(--font-display);font-style:normal;color:color-mix(in srgb,#ff4a43 calc(var(--lc) * 100%),#9a928a)}
-.ni-end{position:absolute;left:var(--px,28px);bottom:calc(clamp(20px,4svh,44px) + var(--cookie-h,0px));z-index:3;display:flex;flex-direction:column;gap:16px;max-width:560px;padding:26px 28px;border-radius:14px;background:#161310;color:#fff;opacity:var(--eo,0);transform:translateY(calc((1 - var(--eo,0)) * 20px));pointer-events:none}
+.ni-end{position:absolute;left:var(--px,28px);bottom:calc(clamp(20px,4svh,44px) + var(--cookie-h,0px));z-index:3;display:flex;flex-direction:column;gap:16px;max-width:560px;padding:26px 28px;border-radius:14px;background:var(--bg);color:#fff;opacity:var(--eo,0);transform:translateY(calc((1 - var(--eo,0)) * 20px));pointer-events:none}
 .ni-end.live{pointer-events:auto}
 .ni-end h2{margin:0;font:700 clamp(30px,3vw,52px)/.92 var(--font-display);text-transform:uppercase}
 .ni-end p{margin:0;font-size:16px;line-height:1.5;color:#ddd6cf}
 .ni-prog{position:absolute;left:0;right:0;top:0;z-index:4;height:3px;background:rgba(255,255,255,.08)}
-.ni-prog i{display:block;height:100%;background:#e8201a;transform-origin:left;transform:scaleX(var(--p,0))}
+.ni-prog i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--p,0))}
 
 /* ═══ Что скроется за плиткой: карусель кадров ═══ */
-.za{background:radial-gradient(90% 70% at 50% 62%,#2a241f 0%,#161310 70%);overflow:hidden}
+.za{background:radial-gradient(90% 70% at 50% 62%,#2a241f 0%,var(--bg) 70%);overflow:hidden}
 .cr-scene{position:relative;perspective:1600px;perspective-origin:50% 42%;display:grid;place-items:center;min-height:min(62svh,620px);margin-top:clamp(16px,3svh,40px);cursor:grab;touch-action:pan-y;user-select:none;outline:none}
 .cr-scene:active{cursor:grabbing}
-.cr-scene:focus-visible figure.front .cr-f{outline:3px solid #e8201a;outline-offset:4px}
+.cr-scene:focus-visible figure.front .cr-f{outline:3px solid var(--red);outline-offset:4px}
 .cr-ring{position:relative;width:var(--w);height:calc(var(--w)*1.33);transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-3deg) rotateY(var(--a,0deg))}
 .cr-ring figure{position:absolute;inset:0;margin:0;transform-style:preserve-3d;backface-visibility:hidden;transform:rotateY(calc(var(--i)*var(--step))) translateZ(var(--r))}
-.cr-f{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#28231e;transform:scale(calc(1 - var(--d,1)*.2));opacity:calc(1 - var(--d,1)*.6)}
+.cr-f{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--bg3);transform:scale(calc(1 - var(--d,1)*.2));opacity:calc(1 - var(--d,1)*.6)}
 .cr-ring figure.front .cr-f{box-shadow:0 34px 70px -24px rgba(0,0,0,.75)}
 .cr-f img,.cr-f video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cr-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;width:min(760px,100%);margin:8px auto 0}
 .cr-prev,.cr-next{all:unset;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.32);cursor:pointer;transition:border-color .2s,background-color .2s}
 .cr-prev:hover,.cr-next:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.cr-prev:focus-visible,.cr-next:focus-visible{outline:2px solid #e8201a;outline-offset:3px}
+.cr-prev:focus-visible,.cr-next:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .cr-prev svg,.cr-next svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 .cr-cap{margin:0;text-align:center;min-height:4.8em;color:#fff}
 .cr-k{display:block;margin-bottom:8px;font:600 14px/1 var(--font-display);letter-spacing:.08em;color:#a59d95;font-variant-numeric:tabular-nums}.cr-k b{color:#fff}
@@ -59,16 +59,16 @@
 .cr-d{display:block;margin:8px auto 0;max-width:40ch;font-size:15px;line-height:1.45;color:#cfc8c1}
 .cr-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
 .cr-dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:background-color .3s,width .4s cubic-bezier(.16,1,.3,1)}
-.cr-dots i.on{width:34px;background:#e8201a}
+.cr-dots i.on{width:34px;background:var(--red)}
 
 /* ═══ Ночь. Протечка: видео кранов прилипает, три строки сменяют друг друга ═══ */
-.lk{position:relative;height:300svh;background:#f5f5f7;color:#161310}
+.lk{position:relative;height:300svh;background:#f5f5f7;color:var(--bg)}
 .lk-pin{position:sticky;top:var(--header-h);height:calc(100svh - var(--header-h));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
-.lk-media{position:relative;background:#161310}
+.lk-media{position:relative;background:var(--bg)}
 .lk-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lk-snd{position:absolute;left:20px;bottom:20px;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#161310;color:#fff;font:600 14px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background-color .2s}
-.lk-snd:hover{background:#e8201a}
-.lk-snd:focus-visible{outline:2px solid #e8201a;outline-offset:3px}
+.lk-snd{position:absolute;left:20px;bottom:20px;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--bg);color:#fff;font:600 14px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background-color .2s}
+.lk-snd:hover{background:var(--red)}
+.lk-snd:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .lk-snd svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lk-snd svg path:first-child{fill:#fff;stroke:none}
 .lk-snd .on{display:none}.lk-snd[aria-pressed="true"] .on{display:inline}.lk-snd[aria-pressed="true"] .off{display:none}
@@ -82,13 +82,13 @@
 .lk-steps li em{font-style:normal;color:#c41a15}
 .lk-dots{display:flex;gap:8px}
 .lk-dots i{width:34px;height:3px;border-radius:2px;background:#d6cfc8;transition:background-color .3s}
-.lk-dots i.on{background:#e8201a}
+.lk-dots i.on{background:var(--red)}
 
 /* ═══ Что делаем: пять работ крупными строками ═══ */
-.wk-list{margin:clamp(32px,5svh,56px) 0 0;padding:0;list-style:none;border-top:2px solid #161310}
+.wk-list{margin:clamp(32px,5svh,56px) 0 0;padding:0;list-style:none;border-top:2px solid var(--bg)}
 .za .section-tag{color:#ff4a43}
 .wk-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:baseline;padding:clamp(18px,3svh,28px) 0;border-bottom:1px solid #d6cfc8}
-.wk-list b{font:700 clamp(26px,2.8vw,46px)/1 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;color:#161310}
+.wk-list b{font:700 clamp(26px,2.8vw,46px)/1 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;color:var(--bg)}
 .wk-list span{font-size:17px;line-height:1.5;color:#3b352f}
 
 @media (max-width:899px){
@@ -111,7 +111,7 @@
 @keyframes lkD1{0%,33%{opacity:0}36%,100%{opacity:1}}
 @keyframes lkD2{0%,66%{opacity:0}69%,100%{opacity:1}}
 .lk-dots i{position:relative}
-.lk-dots i::after{content:"";position:absolute;inset:0;border-radius:2px;background:#e8201a;opacity:0}
+.lk-dots i::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--red);opacity:0}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:900px){
   .lk{view-timeline-name:--lk;view-timeline-axis:block}
   .lk-steps li,.lk-steps li.on{transition:none;opacity:0}
@@ -136,14 +136,14 @@
 /* ═══ Телефон (до 768 px): первый экран «Узел» / «Ниша» (16.11.2026) ═══
    Раньше на телефоне лид и подсказка были скрыты, а сцена шла 460svh (4,6 экрана): было не понять, что экран надо листать. Теперь лид и подсказка на месте,
    а прокрутка вдвое короче: все шаги те же (ключевые кадры считаются по долям шкалы), просто быстрее. «Пропустить ↓» уводит к следующей секции (как «Пропустить» в «До основания»).
-   Подсказка и «Пропустить» стоят на тёмной плашке #161310 (белый и #cfc8c1 на ней 18:1 и 10:1). При reduced-motion сцены нет, ничего этого не нужно. */
+   Подсказка и «Пропустить» стоят на тёмной плашке var(--bg) (белый и #cfc8c1 на ней 18:1 и 10:1). При reduced-motion сцены нет, ничего этого не нужно. */
 .ni-skip{display:none}
 @media (max-width:768px) and (prefers-reduced-motion:no-preference){
   #top.ni{height:240svh}
   .ni-lead{display:block;font-size:15px;line-height:1.45}
   .ni-plate{gap:10px}
   .ni-hint{display:block;right:16px;left:16px;margin:0 auto;bottom:calc(16px + var(--cookie-h,0px));width:max-content;max-width:calc(100% - 32px);padding:11px 16px;font-size:12px;line-height:1.2;white-space:nowrap}
-  .ni-skip{display:inline-flex;align-items:center;position:absolute;top:12px;right:16px;z-index:4;min-height:44px;padding:0 14px;border-radius:999px;background:#161310;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:var(--po,1)}
+  .ni-skip{display:inline-flex;align-items:center;position:absolute;top:12px;right:16px;z-index:4;min-height:44px;padding:0 14px;border-radius:999px;background:var(--bg);color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:var(--po,1)}
   .ni-skip:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 }
 /* низкий экран телефона (баннер cookie ещё может быть показан): плашка стоит от низа и с лидом не помещалась под шапку, заголовок уходил под неё; лид скрыт, плашка из заголовка и кнопки */
