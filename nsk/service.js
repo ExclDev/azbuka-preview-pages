@@ -326,10 +326,13 @@
         // секция закреплена, лента из шагов едет влево; каждый шаг загорается и тянет свою красную линию
         root.classList.add('sv-pinned');
         var pinEl = (hzSec || voSec) ? $('.sv-pin', stepsSec) : stepsSec;
+        // «Приёмка» (prices.inFrom: "rtl", 05.12.2026): после ленты этапы стоят ещё один экран, и на них справа выезжают цены.
+        // Обёртка цен поднята отрицательным отступом на высоту этапов + экран: её верх доходит до верха окна, когда лента кончилась; цены внутри прилипают (sticky) и едут из-за правого края.
+        var pIn = !(hzSec || voSec) && $('.sv-prices-in-w');
         var tl =gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
-            trigger: pinEl, start: 'top top', end: function () { return '+=' + Math.round(H() * 2.2); },
+            trigger: pinEl, start: 'top top', end: function () { return '+=' + Math.round(H() * (pIn ? 3.2 : 2.2)); },
             pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1
           }
         });
@@ -357,7 +360,25 @@
           // кольцо шага заливается красным в том же отрезке: пройденные залиты, будущие только контур
           if (ring) tl.fromTo(ring, { backgroundColor: '#f5f5f7', color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff', duration: r[1] - r[0] }, r[0]);
         });
-        return function () { root.classList.remove('sv-pinned'); pinST = null; };
+        if (pIn) {
+          tl.to({}, { duration: 100 / 2.2 }, 100);   // стоянка этапов: экран прокрутки после ленты (весь путь 3,2 экрана, лента — первые 2,2)
+          var pSec = $('#prices', pIn);
+          var pSize = function () {
+            pIn.style.marginTop = -(stepsSec.offsetHeight + H()) + 'px';
+            pIn.style.height = (2 * H()) + 'px';
+          };
+          pIn.classList.add('is-on');
+          pSize();
+          ScrollTrigger.addEventListener('refreshInit', pSize);
+          gsap.fromTo(pSec, { xPercent: 100 }, {
+            xPercent: 0, ease: 'none',
+            scrollTrigger: { trigger: pIn, start: 'top top', end: function () { return '+=' + H(); }, scrub: true, invalidateOnRefresh: true }
+          });
+        }
+        return function () {
+          root.classList.remove('sv-pinned'); pinST = null;
+          if (pIn) { ScrollTrigger.removeEventListener('refreshInit', pSize); pIn.classList.remove('is-on'); pIn.style.marginTop = ''; pIn.style.height = ''; }
+        };
       });
       // обычная сетка (телефон и планшет, где нет сцены «Ванной»): шаги появляются карточками; красную линию по шагам ведёт CSS (--svlist)
       var flat = function () {
