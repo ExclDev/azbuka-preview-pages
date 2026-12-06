@@ -414,9 +414,12 @@ html.sv-motion { scroll-behavior: auto !important; }
 }
 .hv-card-1 { --r: -9; --dx: -34; --fr: -7; --fx: -26; --hr: -3; --hx: -12; background: var(--bg2); color: #fff; }
 .hv-card-2 { --r: 4;  --dx: -4;  --fr: 0;  --fx: 0;   --hr: 0;  --hx: 0;   background: var(--light-bg); color: var(--light-ink); }
-.hv-card-3 { --r: 12; --dx: 30;  --fr: 6;  --fx: 26;  --hr: 2;  --hx: 12;  background: var(--light-bg); color: var(--light-ink); }
+.hv-card-3 { --r: 12; --dx: 30;  --fr: 6;  --fx: 26;  --hr: 2;  --hx: 12;  background: var(--bg); color: #fff; }   /* верхний лист «Освещение», как панель «Листов проекта» (06.12.2026) */
 .hv-c-svg { position: absolute; inset: 16% 8% 8%; width: 84%; height: 76%; max-width: none; }
-.hv-furn, .hv-sock { color: var(--red); }
+.hv-furn { color: var(--red); }
+.hv-l { color: rgba(255,255,255,.55); }   /* пройденные слои листа «Освещение» */
+.hv-light { color: var(--red-text); }
+.hv-cap { position: absolute; left: 7%; bottom: 5%; font-size: 13px; color: rgba(255,255,255,.82); }
 @media (hover: hover) { .hv-c-deck:hover { --h: 1; } }
 /* при загрузке листы раздаются по очереди; fill-mode backwards: после показа положением снова управляют переменные */
 @media (prefers-reduced-motion: no-preference) {
