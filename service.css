@@ -662,6 +662,9 @@ html.sv-motion { scroll-behavior: auto !important; }
 .dp-stack > #sheets, .dp-stack > #video { scroll-margin-top: var(--header-h); }
 .dp-stack > #video { position: relative; z-index: 2; border-radius: 28px 28px 0 0; }
 .dp-stack > #video::before { content: ""; position: absolute; left: 0; right: 0; top: -36px; height: 36px; background: linear-gradient(to top, rgba(0,0,0,.32), transparent); pointer-events: none; z-index: -1; }
+/* dpFlow («Проект», 06.12.2026): «Листы» не прилипают, «Видео» идёт за ними обычной прокруткой — без скругления и тени наезда */
+.dp-stack--flow > #video { border-radius: 0; }
+.dp-stack--flow > #video::before { display: none; }
 @media (min-width: 1101px) and (min-height: 700px) and (max-height: 1500px) {
   .dp-stack { --scr-pad: clamp(28px, 6.5svh, 88px); --scr-h: calc(100svh - var(--header-h)); }
   .dp-stack > #sheets, .dp-stack > #video { box-sizing: border-box; height: var(--scr-h); display: flex; flex-direction: column; justify-content: center; padding-top: var(--scr-pad); padding-bottom: var(--scr-pad); }
@@ -683,10 +686,10 @@ html.sv-motion { scroll-behavior: auto !important; }
 @keyframes dvPin { from { translate: 0 0; } to { translate: 0 min(100%, 100svh); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 1101px) and (min-height: 700px) and (max-height: 1500px) {
-    .dp-stack > #sheets { position: sticky; top: var(--header-h); z-index: 1; }
+    .dp-stack:not(.dp-stack--flow) > #sheets { position: sticky; top: var(--header-h); z-index: 1; }
   }
   @media (prefers-reduced-motion: no-preference) and (max-width: 1100px), (prefers-reduced-motion: no-preference) and (max-height: 699px), (prefers-reduced-motion: no-preference) and (min-height: 1501px) {
-    .dp-stack > #sheets { animation: dvPin linear both; animation-timeline: view(); animation-range: contain 100% exit 100%; }
+    .dp-stack:not(.dp-stack--flow) > #sheets { animation: dvPin linear both; animation-timeline: view(); animation-range: contain 100% exit 100%; }
   }
 }
 /* совсем невысокие окна (до 760 px, 1280×720): отступ секции 22 px и заголовки 48 px, как на «Приёмке» (не из макета: на сайте секция ниже макетной на высоту шапки) */
