@@ -279,10 +279,16 @@ function typeHeroTitle(redText, whiteText) {
   const sp = whiteText.indexOf(' ');
   const word1 = sp === -1 ? whiteText : whiteText.slice(0, sp);  
   const rest  = sp === -1 ? ''        : whiteText.slice(sp);     
+  // heroBreak (данные города): конец строки, который на телефоне идёт третьей строкой. Между частями стоит .hero-br — на компьютере пробел, на телефоне перенос
+  const brk  = (window.AZ_CITY && AZ_CITY.heroBreak) || '';
+  const brAt = brk ? rest.lastIndexOf(' ' + brk) : -1;
+  const restA = brAt > 0 ? rest.slice(0, brAt) : rest;
+  const restB = brAt > 0 ? rest.slice(brAt + 1) : '';
+  const restHtml = (a, b) => a + (brAt > 0 ? '<span class="hero-br"> </span>' + b : '');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) {
     titleEl.innerHTML = '<em>' + redText + '</em> <span class="white-line"><span class="word-white">' +
-      word1 + '</span><span class="rest-red">' + rest + '</span></span>';
+      word1 + '</span><span class="rest-red">' + restHtml(restA, restB) + '</span></span>';
     if (badges) badges.classList.add('show');
     if (ctas)   ctas.classList.add('show');
     return;
@@ -324,8 +330,8 @@ function typeHeroTitle(redText, whiteText) {
         phase = 2; i = 0;
       }
     } else {
-      if (i <= rest.length) {
-        restEl.textContent = rest.slice(0, i);
+      if (i <= restA.length + restB.length) {
+        restEl.innerHTML = i <= restA.length ? restA.slice(0, i) : restHtml(restA, restB.slice(0, i - restA.length));
         i++;
       } else {
         clearInterval(typeTimer);

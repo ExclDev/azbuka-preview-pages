@@ -677,7 +677,13 @@ body.city-bar-visible .hero { padding-top: calc(var(--city-bar-h, 36px) + var(--
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 700; text-transform: uppercase; line-height: 1.1; margin-bottom: 20px;
 }
+/* колонки акции не шире экрана, даже если в заголовке длинный неразрывный кусок (06.12.2026) */
+.sale-inner > * { min-width: 0; }
 .sale-text { font-size: 14px; color: var(--gray); line-height: 1.7; }
+/* Ссылка на «Проект» под текстом акции (SEO-аудит 06.12.2026): как «Все отзывы на 2ГИС», зона нажатия 44 px */
+.sale-more { position: relative; display: inline-block; margin-top: 14px; font-size: 14px; color: #fff; border-bottom: 1px solid rgba(255,255,255,.35); transition: color .2s, border-color .2s; }
+.sale-more::before { content: ""; position: absolute; inset: -13px -4px; }
+.sale-more:hover { color: var(--red); border-color: var(--red); }
 .sale-right { background: var(--bg3); padding: 40px; }
 .sale-prices { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
 .sale-price { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--red); }
