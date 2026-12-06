@@ -112,7 +112,7 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 .ok-how-list .n { font: 600 32px/1 var(--font-display); color: var(--red-text); }
 .ok-how-list h3 { margin: 0 0 12px; font: 600 clamp(24px, 2.2vw, 32px)/1.12 var(--font-display); text-transform: uppercase; color: #fff; }
 .ok-how-list p { margin: 0; max-width: 56ch; font-size: 17px; line-height: 1.6; color: #cfc8c1; }
-.ok-how-list .ok-q { margin-top: 20px; border-top-color: var(--red); }
+.ok-how-list .ok-q { margin-top: 20px; padding-top: 0; border-top: 0; }   /* без красной линии над цитатой: в списке и так есть разделители пунктов (06.12.2026) */
 .ok-how-list .ok-q p { color: #fff; font-size: 22px; }
 .ok-how-list .ok-q cite { color: #a39a91; }
 .ok-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px !important; }
