@@ -86,7 +86,7 @@
 
 /* ═══ Что делаем: пять работ крупными строками ═══ */
 .wk-list{margin:clamp(32px,5svh,56px) 0 0;padding:0;list-style:none;border-top:2px solid var(--bg)}
-.za .section-tag{color:#ff4a43}
+.za .section-tag{color:var(--gray)}
 .wk-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:baseline;padding:clamp(18px,3svh,28px) 0;border-bottom:1px solid #d6cfc8}
 .wk-list b{font:700 clamp(26px,2.8vw,46px)/1 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;color:var(--bg)}
 .wk-list span{font-size:17px;line-height:1.5;color:#3b352f}

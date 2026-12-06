@@ -244,7 +244,7 @@
 .vo-over { margin-top: var(--section-pad-mobile); color: #fff; background: var(--bg); }
 .vo-sec { padding-bottom: 0; }
 .vo-over .section-title, .vo-over .sv-work h3 { color: #fff; }
-.vo-over .section-tag { color: var(--red-text); }
+.vo-over .section-tag { color: var(--gray); }
 .vo-over { --gray: #9A928A; }
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {

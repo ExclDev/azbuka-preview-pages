@@ -178,16 +178,13 @@
       S(h1Lines, { yPercent: 105 });
       S(heroCopy, { y: 16 });
     }
-    if (photo) S(photo, { clipPath: 'inset(0% 0% 100% 0%)' });
+    if (photo && introOn) S(photo, { clipPath: 'inset(0% 0% 100% 0%)' });   // на медленной сети фото не ждёт скрипт
     if (colorImg && grayImg) S(colorImg, { clipPath: 'inset(0% 100% 0% 0%)' });
     if (plan) { S($$('.pl-txt', plan), { opacity: 0 }); }
     if (cap) S(cap, { opacity: 0, visibility: 'hidden' });
 
-    var titles = $$('.sv-sec .section-title .mo-in');
-    var ctaLines = $$('.sv-cta h2 .ln > span');
-    S(titles.concat(ctaLines), { yPercent: 105 });
-    var cards = $$('.sv-rv').filter(function (el) { return !el.classList.contains('sv-step'); });
-    S(cards, { opacity: 0, y: 48 });
+    /* Заголовки секций, строки призыва и карточки .sv-rv появляются по прокрутке на CSS (base.css, «Появление по прокрутке», 06.12.2026):
+       скрипт их не прячет и не ждёт. Без animation-timeline они просто стоят на месте. */
     var stepEls = $$('.sv-step');                                        // с финалом (он последний, только при закреплении)
     var stepCards = stepEls.filter(function (el) { return !el.classList.contains('sv-step-fin'); });
     var drumCol = $('.sv-facts .sv-drum-col');
@@ -204,7 +201,7 @@
       // y: 0 задан явно, чтобы GSAP не прочитал CSS-сдвиг -6em как начальное значение
       intro.fromTo(drumCol, { y: 0, yPercent: 0 }, { y: 0, yPercent: -600 / 7, duration: 1.4 }, .45);
     }
-    if (photo) intro.to(photo, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath' }, .15);
+    if (photo && introOn) intro.to(photo, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath' }, .15);
 
     /* Полоса прогресса, дрейф H1, зум фото первого экрана, зачёркивание старой цены, красные разделители, надпись в подвале, шторка и параллакс работ,
        красная линия шагов на узких экранах и зум фона призыва: где есть animation-timeline, их ведёт CSS (service.css, конец файла: scroll() / view()),
@@ -262,38 +259,6 @@
       if (cap) scrub(cap, { opacity: 0, visibility: 'hidden' }, { opacity: 1, visibility: 'visible' }, Object.assign({ start: vr(photo, 'cover', 62), end: vr(photo, 'cover', 72) }, d));
     });
 
-    /* ── Контент появляется один раз ── */
-    // Триггером служит неподвижная обёртка (маска строки): сам заголовок сдвинут вниз, и его положение не годится для расчёта
-    titles.forEach(function (el) {
-      ScrollTrigger.create({
-        trigger: el.parentNode, start: 'top 90%', once: true,
-        onEnter: function () { gsap.to(el, { yPercent: 0, duration: 1, ease: EXPO, clearProps: 'transform' }); }
-      });
-    });
-    // у заголовка призыва строки появляются по очереди: триггер один, цели две
-    $$('.sv-cta h2').forEach(function (h) {
-      $$('.ln > span', h).forEach(function (el, i) {
-        ScrollTrigger.create({
-          trigger: h, start: 'top 85%', once: true,
-          onEnter: function () { gsap.to(el, { yPercent: 0, duration: 1, delay: i * .1, ease: EXPO, clearProps: 'transform' }); }
-        });
-      });
-    });
-    cards.forEach(function (el, i) {
-      var parent = el.parentNode;
-      var col = $$('.sv-rv', parent).indexOf(el) % 3;
-      ScrollTrigger.create({
-        trigger: el, start: 'top 90%', once: true,
-        onEnter: function () {
-          el.style.transition = 'none';  // CSS-переход hover не должен спорить с GSAP, пока идёт появление
-          gsap.to(el, {
-            opacity: 1, y: 0, duration: .9, delay: col * .1, ease: EXPO,
-            onComplete: function () { gsap.set(el, { clearProps: 'transform,opacity' }); el.style.transition = ''; }
-          });
-        }
-      });
-    });
-
     if (!cssTl) {
       /* ── Красный разделитель: две черты прорисовываются слева ── */
       $$('.sv-div').forEach(function (d) {
@@ -345,6 +310,7 @@
         // загорание: прозрачность, линия (--p), заливка кольца. Шаг k+1 загорается за 6 % до того, как он дойдёт до левого края.
         // Шестой отрезок — финал «Новоселье» (только при закреплении).
         var ranges = [[0, 2], [4, 10], [22, 28], [40, 46], [58, 64], [76, 82], [94, 100]];
+        var ringBg = getComputedStyle(stepsSec).backgroundColor;   // пустое кольцо цветом фона секции: светлый или тёмный (steps.dark)
         stepEls.forEach(function (st, i) {
           var r = ranges[i] || ranges[ranges.length - 1];
           var ring = $('.sv-step-n', st);
@@ -352,13 +318,13 @@
           if (i === 0) {
             var t0 = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pinEl, start: 'top 60%', end: 'top top', scrub: true, invalidateOnRefresh: true } });
             t0.fromTo(st, { opacity: .28, '--p': 0 }, { opacity: 1, '--p': 1 }, 0);
-            if (ring) t0.fromTo(ring, { backgroundColor: '#f5f5f7', color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff' }, 0);
+            if (ring) t0.fromTo(ring, { backgroundColor: ringBg, color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff' }, 0);
             return;
           }
           tl.fromTo(st, { opacity: .28 }, { opacity: 1, duration: r[1] - r[0] }, r[0]);
           tl.fromTo(st, { '--p': 0 }, { '--p': 1, duration: r[1] - r[0] }, r[0]);
           // кольцо шага заливается красным в том же отрезке: пройденные залиты, будущие только контур
-          if (ring) tl.fromTo(ring, { backgroundColor: '#f5f5f7', color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff', duration: r[1] - r[0] }, r[0]);
+          if (ring) tl.fromTo(ring, { backgroundColor: ringBg, color: '#e8201a' }, { backgroundColor: '#e8201a', color: '#ffffff', duration: r[1] - r[0] }, r[0]);
         });
         if (pIn) {
           tl.to({}, { duration: 100 / 2.2 }, 100);   // стоянка этапов: экран прокрутки после ленты (весь путь 3,2 экрана, лента — первые 2,2)
@@ -385,12 +351,7 @@
         var list = $('.sv-steps', stepsSec);
         if (hzSec && viewCss) return;   // у «Ванной» с view() ленту и панели ведёт CSS
         stepCards.forEach(function (el, i) {
-          var col = i % 3;
-          gsap.set(el, { opacity: 0, y: 48 });
-          ScrollTrigger.create({
-            trigger: el, start: 'top 90%', once: true,
-            onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .9, delay: col * .1, ease: EXPO, clearProps: 'transform,opacity' }); }
-          });
+          // появление карточки шага ведёт CSS (base.css); здесь только красная линия там, где нет animation-timeline
           if (!cssTl) {   // без animation-timeline красную линию по шагам ведёт ScrollTrigger, как раньше
             var a = i === 0 ? vr(list, 'entry', 70) : vr(list, 'cover', 34 + (i - 1) * 6);
             var b = i === 0 ? vr(list, 'cover', 34) : vr(list, 'cover', 34 + i * 6);

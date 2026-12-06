@@ -12,13 +12,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* --- GSAP забирает анимации появления у оригинального CSS --- */
-.motion-on .anim,
-.motion-on .anim.visible { opacity: 1; animation: none !important; }
-.motion-on .about-photo { clip-path: none; transition: none; }
-.motion-on .about-content #about-title,
-.motion-on .about-content .about-text,
-.motion-on .about-content .about-btns { opacity: 1; transform: none; transition: none; }
+/* Появление блоков (.anim, текст «О компании») с 06.12.2026 ведёт CSS по view-timeline (base.css), GSAP его не трогает */
 
 /* до старта скрипта прячем то, что будет проявляться, чтобы не мигало */
 .motion-pre .hero-content,
@@ -76,34 +70,6 @@ html.lenis, html.lenis body { height: auto; }
 /* --- Шапка прячется при прокрутке вниз --- */
 .motion-on .header.mo-hide { transform: translateY(-110%); }
 
-/* --- Курсор (только мышь) --- */
-.mo-cursor, .mo-ring { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .motion-on .mo-cursor, .motion-on .mo-ring {
-    display: block; position: fixed; left: 0; top: 0; z-index: 100000;
-    pointer-events: none; border-radius: 50%;
-  }
-  .motion-on .mo-cursor {
-    width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--red);
-  }
-  .motion-on .mo-ring {
-    width: 38px; height: 38px; margin: -19px 0 0 -19px;
-    border: 1px solid rgba(255,255,255,0.45);
-    transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1),
-                margin .35s cubic-bezier(.2,.8,.2,1), background-color .35s, border-color .35s;
-    display: grid; place-items: center;
-  }
-  .motion-on .mo-ring svg { width: 18px; height: 18px; color: #fff; opacity: 0; transform: scale(.4); transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
-  .motion-on .mo-ring.is-link { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: var(--red); }
-  .motion-on .mo-ring.is-media {
-    width: 84px; height: 84px; margin: -42px 0 0 -42px;
-    background: rgba(232,32,26,0.92); border-color: transparent;
-  }
-  .motion-on .mo-ring.is-media svg { opacity: 1; transform: scale(1); }
-  .motion-on .mo-ring.is-hidden, .motion-on .mo-cursor.is-hidden { opacity: 0; }
-  .motion-on .mo-ring.on-light { border-color: rgba(0,0,0,0.35); }
-}
-
 /* --- Маски заголовков --- */
 .mo-line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .mo-line > .mo-in { display: block; will-change: transform; }
@@ -128,22 +94,6 @@ html.lenis, html.lenis body { height: auto; }
 .motion-on .hero-bg-img { will-change: transform; transform-origin: 50% 40%; }
 .motion-on .about { position: relative; z-index: 3; background: var(--bg); }
 
-/* значки hero приходят лесенкой */
-.motion-on.hero-seq .hero-after .hero-badge,
-.motion-on.hero-seq .hero-ctas > * {
-  transform: translateY(26px);   /* только сдвиг: плашки и кнопки видны с первой отрисовки */
-  transition: transform .9s cubic-bezier(.16,1,.3,1);
-}
-.motion-on.hero-seq .hero-after { opacity: 1; transform: none; }
-.motion-on.hero-seq .hero-after.show .hero-badge,
-.motion-on.hero-seq .hero-ctas.show > * { transform: none; }
-.motion-on .hero-after.show .hero-badge:nth-child(2) { transition-delay: .09s; }
-.motion-on .hero-after.show .hero-badge:nth-child(3) { transition-delay: .18s; }
-.motion-on .hero-ctas.show > *:nth-child(2) { transition-delay: .1s; }
-
-/* --- Наклон карточек за курсором --- */
-.motion-on .process-step { transform-style: preserve-3d; will-change: transform; }
-
 /* --- Линия порядка работы --- */
 .motion-on .process-steps { position: relative; }
 .mo-process-line {
@@ -158,5 +108,5 @@ html.lenis, html.lenis body { height: auto; }
 .motion-on .process-step { transition: box-shadow .5s ease; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mo-pre, .mo-cursor, .mo-ring, .mo-progress { display: none !important; }
+  .mo-pre, .mo-progress { display: none !important; }
 }

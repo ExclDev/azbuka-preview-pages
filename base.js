@@ -217,7 +217,7 @@ const floatCta    = document.querySelector('.float-cta');
 const qwWidgetEl  = document.getElementById('quickWidget');
 function qwBaseBottom() {
   const w = window.innerWidth;
-  if (w <= 480) return 80;
+  if (w <= 767) return 20;   // телефон: чат в углу на месте кнопки «наверх», её на телефоне нет (06.12.2026)
   if (w <= 768) return 140;
   return 220;
 }
@@ -262,6 +262,20 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 window.addEventListener('resize', applyFloatPosition, { passive: true });
+/* Телефон: свёрнутый чат стоит кнопкой в углу. Невидимые кнопки мессенджеров лежат под кнопкой чата и держат высоту блока,
+   поэтому свёрнутый блок сдвигается вниз на их высоту (--qw-drop, base.css), раскрытый возвращается на место (06.12.2026). */
+(function () {
+  if (!qwWidgetEl) return;
+  const toggle = qwWidgetEl.querySelector('.qw-toggle');
+  if (!toggle) return;
+  function measureDrop() {
+    if (qwWidgetEl.classList.contains('qw-expanded')) return;
+    const d = qwWidgetEl.getBoundingClientRect().bottom - toggle.getBoundingClientRect().bottom;
+    qwWidgetEl.style.setProperty('--qw-drop', Math.max(0, Math.round(d)) + 'px');
+  }
+  measureDrop();
+  window.addEventListener('resize', measureDrop, { passive: true });
+})();
 const overlay = document.getElementById('overlay');
 /* Фокус после закрытия окна возвращается на кнопку, которая его открыла.
    Кнопку запоминаем при открытии; если её уже нет на странице, фокус просто остаётся где был. */

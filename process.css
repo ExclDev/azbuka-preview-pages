@@ -104,3 +104,30 @@ html:not(.motion-on) .process-step .step-result-inline { display: block; grid-co
   .ed .process-step .ed-dot::after { width: 20px; }
   .ed .process-step .line-dash { left: -38px; }
 }
+
+/* ---------- Цифра шага вместо иконки в розовой плитке (06.12.2026, ревью award-design) ----------
+   Крупная цифра Oswald слева от заголовка. Номер шага теперь только здесь и в счётчике «5 / 8»:
+   кружки на линии стали точками без цифр, чтобы номер не повторялся трижды. */
+.process-num {
+  display: block; margin-bottom: 14px;
+  font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: .86;
+  color: #1a1a1a; font-variant-numeric: tabular-nums;
+  transition: color .4s ease;
+}
+.process-step:hover .process-num { color: var(--red); }
+@media (min-width: 761px) {
+  .ed .process-step .process-num { grid-column: 1; grid-row: 1 / 4; margin: 0; }
+}
+.ed .process.ed-steps .process-step:not(.is-on) .process-num { color: #b5b0aa; }
+.ed .process.ed-steps .process-step.is-on .process-num { color: var(--red); }
+.ed .process.ed-steps .process-step:not(.is-on) > .process-num { opacity: 1; }
+/* точка на линии: центр там же, где был центр кружка 48 px (−52 px от карточки) */
+.ed .process-step .ed-dot { font-size: 0; width: 16px; height: 16px; left: -60px; top: 44px; border-width: 2px; }
+.ed .process-step.is-on .ed-dot { transform: scale(1.25); }
+.ed .process-step .ed-dot::after { width: 44px; }
+@media (max-width: 760px) {
+  .process-num { font-size: 44px; margin-bottom: 10px; }
+  .ed .process-step .ed-dot { left: -42px; top: 41px; width: 12px; height: 12px; font-size: 0; }
+  .ed .process-step .ed-dot::after { width: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .process-num { transition: none; } }

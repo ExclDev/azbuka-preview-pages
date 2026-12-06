@@ -268,86 +268,7 @@ function toggleTech(btn) {
   }
   revealBtn.addEventListener('click', revealMap);
 })();
-let typeTimer = null;
-function typeHeroTitle(redText, whiteText) {
-  const titleEl  = document.querySelector('[data-hero-title]');
-  const badges   = document.getElementById('heroBadges');
-  const ctas     = document.getElementById('heroCtas');
-  if (!titleEl) return;
-  // Пока заголовок печатается по буквам, скринридер и роботы читали бы обрывок («Профессиональный рем»): полное название держим в aria-label
-  titleEl.setAttribute('aria-label', redText + ' ' + whiteText);
-  const sp = whiteText.indexOf(' ');
-  const word1 = sp === -1 ? whiteText : whiteText.slice(0, sp);  
-  const rest  = sp === -1 ? ''        : whiteText.slice(sp);     
-  // heroBreak (данные города): конец строки, который на телефоне идёт третьей строкой. Между частями стоит .hero-br — на компьютере пробел, на телефоне перенос
-  const brk  = (window.AZ_CITY && AZ_CITY.heroBreak) || '';
-  const brAt = brk ? rest.lastIndexOf(' ' + brk) : -1;
-  const restA = brAt > 0 ? rest.slice(0, brAt) : rest;
-  const restB = brAt > 0 ? rest.slice(brAt + 1) : '';
-  const restHtml = (a, b) => a + (brAt > 0 ? '<span class="hero-br"> </span>' + b : '');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    titleEl.innerHTML = '<em>' + redText + '</em> <span class="white-line"><span class="word-white">' +
-      word1 + '</span><span class="rest-red">' + restHtml(restA, restB) + '</span></span>';
-    if (badges) badges.classList.add('show');
-    if (ctas)   ctas.classList.add('show');
-    return;
-  }
-  if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
-  document.documentElement.classList.add('hero-seq');   // смена города после загрузки: плашки и кнопки выезжают заново
-  if (badges) badges.classList.remove('show');
-  if (ctas)   ctas.classList.remove('show');
-  titleEl.innerHTML =
-    '<em><span class="red-text"></span><span class="type-caret" id="caretRed">&nbsp;</span></em> ' +
-    '<span class="white-line">' +
-      '<span class="word-white"></span>' +
-      '<span class="rest-red"></span>' +
-      '<span class="type-caret done" id="caretWhite">&nbsp;</span>' +
-    '</span>';
-  const redEl    = titleEl.querySelector('.red-text');
-  const wordEl   = titleEl.querySelector('.word-white');
-  const restEl   = titleEl.querySelector('.rest-red');
-  const caretRed = titleEl.querySelector('#caretRed');
-  const caretWhite = titleEl.querySelector('#caretWhite');
-  const SPEED = 55; 
-  let phase = 0;    
-  let i = 0;
-  typeTimer = setInterval(() => {
-    if (phase === 0) {
-      if (i <= redText.length) {
-        redEl.textContent = redText.slice(0, i);
-        i++;
-      } else {
-        phase = 1; i = 0;
-        caretRed.classList.add('done');
-        caretWhite.classList.remove('done');
-      }
-    } else if (phase === 1) {
-      if (i <= word1.length) {
-        wordEl.textContent = word1.slice(0, i);
-        i++;
-      } else {
-        phase = 2; i = 0;
-      }
-    } else {
-      if (i <= restA.length + restB.length) {
-        restEl.innerHTML = i <= restA.length ? restA.slice(0, i) : restHtml(restA, restB.slice(0, i - restA.length));
-        i++;
-      } else {
-        clearInterval(typeTimer);
-        typeTimer = null;
-        caretWhite.classList.add('done');
-        setTimeout(() => { if (badges) badges.classList.add('show'); }, 150);
-        setTimeout(() => { if (ctas)   ctas.classList.add('show');   }, 350);
-      }
-    }
-  }, SPEED);
-}
-/* Печать заголовка и выезд плашек с кнопками: только если скрипт успел до первой отрисовки. Иначе заголовок, плашки и кнопки видны сразу. */
-if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('hero-seq');
-  typeHeroTitle('Профессиональный', AZ_CITY.heroLine2);
-}
+/* Заголовок первого экрана стоит в разметке (sections/hero.njk) с первой отрисовки. Печать по буквам убрана 06.12.2026 (ревью award-design): один язык движения на сайте. */
 (function () {
   'use strict';
   var lb        = document.getElementById('lightbox');
@@ -569,20 +490,19 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
       grid.innerHTML = '';
     });
 })();
+/* ═══ Отзывы: лента с прокруткой и привязкой к карточкам (06.12.2026, ревью award-design) ═══
+   Раньше была карусель с наклонёнными боковыми карточками и перехватом колеса мыши. Теперь обычная лента: листается пальцем,
+   трекпадом, стрелками и точками; колесо мыши прокручивает страницу. Раскрыть можно любую карточку. */
 (function () {
   var AVATAR_COLORS = { red: 'red', blue: 'blue', green: 'green', orange: 'orange' };
-  /* ═══ Данные ═══ */
   var FALLBACK_REVIEWS = window.AZ_HOME.fallbackReviews;
   var REVIEWS_FALLBACK_CONFIG = window.AZ_HOME.fallbackConfig;
-  /* ═══ Состояние стека ═══ */
-  var currentIndex       = 0;
-  var totalCards         = 0;
-  var cardEls            = [];
-  var dotEls             = [];
-  var lastNavigationTime = 0;
-  var navigationCooldown = 400;
-  var listenersAdded     = false;
-  /* ═══ Вспомогательные функции ═══ */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stackEl = document.getElementById('arStack');
+  var prevBtn = document.getElementById('arPrev');
+  var nextBtn = document.getElementById('arNext');
+  var cardEls = [], dotEls = [], current = 0;
+
   function starsSVG(n) {
     var s = '';
     for (var i = 0; i < 5; i++) {
@@ -604,80 +524,40 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
       countEl.textContent = total + ' ' + word;
     }
   }
-  /* ═══ Позиционирование карточек ═══ */
-  function getCardStyle(index) {
-    var total = totalCards;
-    var diff  = index - currentIndex;
-    if (diff >  total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    if (diff ===  0) return { x:    0, scale: 1,    opacity: 1,   z: 5, ry:   0 };
-    if (diff === -1) return { x: -270, scale: 0.85, opacity: 0.6, z: 4, ry:  -8 };
-    if (diff === -2) return { x: -450, scale: 0.72, opacity: 0.3, z: 3, ry: -14 };
-    if (diff ===  1) return { x:  270, scale: 0.85, opacity: 0.6, z: 4, ry:   8 };
-    if (diff ===  2) return { x:  450, scale: 0.72, opacity: 0.3, z: 3, ry:  14 };
-    return { x: diff > 0 ? 580 : -580, scale: 0.6, opacity: 0, z: 0, ry: 0 };
-  }
-  function isVisible(index) {
-    var total = totalCards;
-    var diff  = index - currentIndex;
-    if (diff >  total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return Math.abs(diff) <= 2;
-  }
-  function render() {
-    cardEls.forEach(function (card, index) {
-      var visible = isVisible(index);
-      card.style.display = visible ? '' : 'none';
-      if (!visible) return;
-      var s        = getCardStyle(index);
-      var isCurrent = index === currentIndex;
-      card.classList.toggle('is-current', isCurrent);
-      card.style.zIndex    = s.z;
-      card.style.transform = 'translateX(' + s.x + 'px) scale(' + s.scale + ') rotateY(' + s.ry + 'deg)';
-      card.style.opacity   = s.opacity;
+  // неразрывный пробел после коротких слов, как в тексте страниц при сборке (eleventy.config.js, transform nbsp)
+  function nbspText(t) { var re = /(^|[\s(«])([А-Яа-яЁёA-Za-z]{1,3}) (?=\S)/g; return String(t).replace(re, '$1$2 ').replace(re, '$1$2 '); }
+
+  /* текущая карточка — первая, чей левый край ближе всех к началу ленты */
+  function setCurrent(i) {
+    current = Math.max(0, Math.min(i, cardEls.length - 1));
+    /* на телефоне видны 5 точек вокруг текущей (у каждой зона нажатия 44 px, все в ряд не помещаются); is-far прячет остальные только в CSS ≤768 px */
+    var from = Math.max(0, Math.min(current - 2, dotEls.length - 5));
+    dotEls.forEach(function (d, k) {
+      d.classList.toggle('active', k === current);
+      d.classList.toggle('is-far', k < from || k > from + 4);
+      d.setAttribute('aria-selected', String(k === current));
     });
-    /* на телефоне видны 5 точек вокруг текущей (у каждой зона нажатия 44 px, все 15 в ряд не помещаются); is-far прячет остальные только в CSS ≤768 px */
-    var from = Math.max(0, Math.min(currentIndex - 2, dotEls.length - 5));
-    dotEls.forEach(function (d, i) {
-      d.classList.toggle('active', i === currentIndex);
-      d.classList.toggle('is-far', i < from || i > from + 4);
-    });
-    var cEl = document.getElementById('arCounterCurrent');
-    if (cEl) cEl.textContent = String(currentIndex + 1).padStart(2, '0');
+    var maxScroll = stackEl.scrollWidth - stackEl.clientWidth - 2;
+    if (prevBtn) prevBtn.disabled = stackEl.scrollLeft <= 2;
+    if (nextBtn) nextBtn.disabled = stackEl.scrollLeft >= maxScroll;
   }
-  function navigate(direction) {
-    var now = Date.now();
-    if (now - lastNavigationTime < navigationCooldown) return;
-    lastNavigationTime = now;
-    /* Свернуть раскрытую карточку при смене */
-    var prev = cardEls[currentIndex];
-    if (prev) {
-      prev.classList.remove('is-expanded');
-      var pt = prev.querySelector('.ar-text');
-      var pb = prev.querySelector('.ar-expand-btn');
-      if (pt && !pt.classList.contains('collapsed')) pt.classList.add('collapsed');
-      if (pb) pb.textContent = 'Раскрыть';
-    }
-    if (direction > 0) {
-      currentIndex = currentIndex === totalCards - 1 ? 0 : currentIndex + 1;
-    } else {
-      currentIndex = currentIndex === 0 ? totalCards - 1 : currentIndex - 1;
-    }
-    render();
+  function nearest() {
+    var pad = parseFloat(getComputedStyle(stackEl).scrollPaddingLeft) || 0;
+    var x = stackEl.scrollLeft + pad, best = 0, dist = Infinity;
+    cardEls.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - x); if (d < dist) { dist = d; best = k; } });
+    return best;
   }
-  /* ═══ Построение карточек ═══ */
+  function goTo(i) {
+    var c = cardEls[Math.max(0, Math.min(i, cardEls.length - 1))];
+    if (!c) return;
+    var pad = parseFloat(getComputedStyle(stackEl).scrollPaddingLeft) || 0;
+    stackEl.scrollTo({ left: c.offsetLeft - pad, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
   function renderCards(reviews) {
-    var stackEl = document.getElementById('arStack');
     if (!stackEl) return;
     stackEl.innerHTML = '';
-    cardEls      = [];
-    totalCards   = reviews.length;
-    currentIndex = 0;
-    var totEl = document.getElementById('arCounterTotal');
-    if (totEl) totEl.textContent = String(reviews.length).padStart(2, '0');
-    // неразрывный пробел после коротких слов, как в тексте страниц при сборке (eleventy.config.js, transform nbsp)
-    // два прохода: соседние короткие слова («и в доме») делят пробел, за один проход склеилось бы только первое
-    function nbspText(t) { var re = /(^|[\s(«])([А-Яа-яЁёA-Za-z]{1,3}) (?=\S)/g; return String(t).replace(re, '$1$2\u00a0').replace(re, '$1$2\u00a0'); }
+    cardEls = [];
     reviews.forEach(function (r) {
       var colorClass = 'ar-avatar--' + (AVATAR_COLORS[r.color] || 'red');
       var card = document.createElement('div');
@@ -694,7 +574,7 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
         +     '<div class="ar-stars">' + starsSVG(r.rating) + '</div>'
         +   '</div>'
         +   '<p class="ar-text collapsed">' + nbspText(r.text) + '</p>'
-        +   '<button class="ar-expand-btn">Раскрыть</button>'
+        +   '<button class="ar-expand-btn" type="button" aria-expanded="false">Раскрыть</button>'
         + '</div>';
       stackEl.appendChild(card);
       cardEls.push(card);
@@ -703,14 +583,11 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
       cardEls.forEach(function (card) {
         var text = card.querySelector('.ar-text');
         var btn  = card.querySelector('.ar-expand-btn');
-        if (text && btn && text.scrollHeight <= text.clientHeight + 2) {
-          btn.style.display = 'none';
-        }
+        if (text && btn && text.scrollHeight <= text.clientHeight + 2) btn.style.display = 'none';
       });
-      render();
+      setCurrent(0);
     });
   }
-  /* ═══ Точки-индикаторы ═══ */
   function buildDots(count) {
     var dotsEl = document.getElementById('arDots');
     if (!dotsEl) return;
@@ -719,101 +596,43 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
     for (var i = 0; i < count; i++) {
       (function (idx) {
         var d = document.createElement('button');
+        d.type = 'button';
         d.className = 'ar-dot' + (idx === 0 ? ' active' : '');
         d.setAttribute('role', 'tab');
         d.setAttribute('aria-label', 'Отзыв ' + (idx + 1));
-        d.addEventListener('click', function () {
-          if (idx !== currentIndex) { currentIndex = idx; render(); }
-        });
+        d.addEventListener('click', function () { goTo(idx); });
         dotsEl.appendChild(d);
         dotEls.push(d);
       })(i);
     }
   }
-  /* ═══ Обработчики событий ═══ */
-  function initListeners() {
-    if (listenersAdded) return;
-    listenersAdded = true;
-    var wrapEl  = document.getElementById('arStackWrap');
-    var stackEl = document.getElementById('arStack');
-    var prevBtn = document.getElementById('arPrev');
-    var nextBtn = document.getElementById('arNext');
-    /* Колесо мыши / трекпад — только над блоком */
-    if (wrapEl) {
-      wrapEl.addEventListener('wheel', function (e) {
-        var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        if (Math.abs(delta) > 30) {
-          e.preventDefault();
-          navigate(delta > 0 ? 1 : -1);
-        }
-      }, { passive: false });
-    }
-    /* Prev / Next кнопки в футере */
-    if (prevBtn) prevBtn.addEventListener('click', function () { navigate(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { navigate(1); });
-    /* Drag / Touch (делегируем на контейнер стека) */
-    var isDragging  = false;
-    var dragStartX  = 0;
-    var activeCard  = null;
-    function onDragStart(e, card) {
-      if (!card || !card.classList.contains('is-current')) return;
-      isDragging = true;
-      activeCard = card;
-      card.classList.add('dragging');
-      dragStartX = e.touches ? e.touches[0].clientX : e.clientX;
-    }
-    function onDragMove(e) {
-      if (!isDragging || !activeCard) return;
-      var cx     = e.touches ? e.touches[0].clientX : e.clientX;
-      var offset = (cx - dragStartX) * 0.5;
-      activeCard.style.transform = 'translateX(' + offset + 'px) scale(1) rotateY(0deg)';
-    }
-    function onDragEnd(e) {
-      if (!isDragging || !activeCard) return;
-      var endX   = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
-      var offset = endX - dragStartX;
-      activeCard.classList.remove('dragging');
-      isDragging = false;
-      if      (offset < -50) navigate(1);
-      else if (offset >  50) navigate(-1);
-      else                   render();
-      activeCard = null;
-    }
-    if (stackEl) {
-      stackEl.addEventListener('mousedown', function (e) {
-        onDragStart(e, e.target.closest('.ar-card'));
-      });
-      stackEl.addEventListener('touchstart', function (e) {
-        onDragStart(e, e.target.closest('.ar-card'));
-      }, { passive: true });
-    }
-    document.addEventListener('mousemove',  onDragMove);
-    document.addEventListener('touchmove',  onDragMove, { passive: true });
-    document.addEventListener('mouseup',    onDragEnd);
-    document.addEventListener('touchend',   onDragEnd);
-    /* Клавиатура */
-    if (wrapEl) {
-      wrapEl.setAttribute('tabindex', '0');
-      wrapEl.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft')  { navigate(-1); e.preventDefault(); }
-        if (e.key === 'ArrowRight') { navigate(1);  e.preventDefault(); }
-      });
-    }
-    /* Раскрыть / Свернуть текст (только для текущей карточки) */
-    if (stackEl) {
-      stackEl.addEventListener('click', function (e) {
-        if (!e.target.classList.contains('ar-expand-btn')) return;
-        var card = e.target.closest('.ar-card');
-        if (!card || !card.classList.contains('is-current')) return;
-        var btn         = e.target;
-        var text        = btn.previousElementSibling;
-        var isCollapsed = text.classList.toggle('collapsed');
-        card.classList.toggle('is-expanded', !isCollapsed);
-        btn.textContent = isCollapsed ? 'Раскрыть' : 'Свернуть';
-      });
-    }
+
+  if (stackEl) {
+    var raf = 0;
+    stackEl.addEventListener('scroll', function () {   // прокрутка самой ленты, не окна
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; setCurrent(nearest()); });
+    }, { passive: true });
+    stackEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.ar-expand-btn');
+      if (!btn) return;
+      var card = btn.closest('.ar-card');
+      var text = card.querySelector('.ar-text');
+      var isCollapsed = text.classList.toggle('collapsed');
+      card.classList.toggle('is-expanded', !isCollapsed);
+      btn.textContent = isCollapsed ? 'Раскрыть' : 'Свернуть';
+      btn.setAttribute('aria-expanded', String(!isCollapsed));
+    });
+    stackEl.setAttribute('tabindex', '0');
+    stackEl.addEventListener('keydown', function (e) {
+      if (e.target !== stackEl) return;
+      if (e.key === 'ArrowLeft')  { goTo(current - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { goTo(current + 1); e.preventDefault(); }
+    });
   }
-  /* ═══ Загрузка отзывов ═══ */
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
   function loadReviews(cityConfig) {
     var file  = cityConfig.reviewsFile  || 'reviews.json';
     var total = cityConfig.reviewsTotal;
@@ -822,10 +641,9 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
     renderMeta(total, avg);
     var linkEl = document.querySelector('.ar-2gis-link');
     if (linkEl && url) linkEl.href = url;
-    initListeners();
     function afterLoad(reviews) {
-      renderCards(reviews);
       buildDots(reviews.length);
+      renderCards(reviews);
     }
     fetch(file)
       .then(function (r) { return r.json(); })

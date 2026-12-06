@@ -9,7 +9,7 @@
 .gh .gh-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(32px, 4vw, 72px); align-items: center;
   min-height: min(900px, calc(100svh - var(--sv-top) - var(--cookie-h, 0px))); padding-bottom: clamp(24px, 4svh, 48px); }
 .gh-text { padding-top: 8px; }
-.gh-tag { margin-top: clamp(20px, 4svh, 48px); color: var(--red-text); }
+.gh-tag { margin-top: clamp(20px, 4svh, 48px); color: var(--gray); }
 .gh-h1 { margin: 6px 0 0; font: 600 clamp(40px, 5.6vw, 92px)/1.12 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 /* «Ё» не режется маской строки: тот же отступ, что у H1 услуг (service.css, --ln-pad) */
 .gh-h1 .ln { display: block; overflow: hidden; padding-top: var(--ln-pad, .18em); margin-top: calc(var(--ln-pad, .18em) * -1); }
@@ -41,7 +41,7 @@
 /* ═══ «Квартира по комнатам»: стена фото, фильтры-пилюли ═══ */
 .gl { background: var(--bg); color: #fff; padding-top: clamp(56px, 8svh, 96px); padding-bottom: 0; }
 .gl-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
-.gl .section-tag { color: var(--red-text); }
+.gl .section-tag { color: var(--gray); }
 .gl-title { font-size: clamp(32px, 4.4vw, 64px); }
 .gl .divider { margin-bottom: 0; }
 .gl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -85,7 +85,7 @@
 /* ═══ «Обход квартиры»: светлая секция, карточки как av-card главной ═══ */
 .gl-reels { background: var(--light-bg); color: var(--light-ink); padding: var(--section-pad) 0; }
 .gl-reels .section-title { color: var(--light-ink); }
-.gl-reels .section-tag { color: var(--red-ink); }
+.gl-reels .section-tag { color: var(--gray-ink); }
 .gl-rail { display: flex; gap: 18px; margin-top: 40px; padding: 4px var(--px) 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--px); scrollbar-width: thin; scrollbar-color: #ccc transparent; }
 .gl-reel { position: relative; flex: 0 0 auto; width: auto; height: min(520px, 62svh); aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg2); color: #fff; scroll-snap-align: start; cursor: pointer; text-align: left; }
 .gl-reel-l { aspect-ratio: 16 / 9; }
@@ -177,7 +177,7 @@
 
 /* ═══ Каталог портфолио /portfolio/ (layouts/catalog.njk, blocks/catalog.njk). Источник: макет brand/maket-portfolio-katalog-2026-11-17 (kt.css, вариант B) ═══ */
 .kt { position: relative; padding: var(--sv-top) 0 clamp(64px, 9svh, 120px); background: var(--bg); color: #fff; overflow: hidden; }
-.kt-head .section-tag { margin-top: clamp(20px, 4svh, 48px); color: var(--red-text); }
+.kt-head .section-tag { margin-top: clamp(20px, 4svh, 48px); color: var(--gray); }
 .kt-h1 { margin: 6px 0 0; font: 600 clamp(40px, 5.6vw, 92px)/.94 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 .kt-h1 span { display: block; }
 .kt-h1 .red { color: var(--red); }

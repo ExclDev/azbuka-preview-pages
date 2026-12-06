@@ -36,9 +36,9 @@ html.scroll-locked { overflow-y: hidden; }
 .btn-outline:hover::after { transform: translateY(0); }
 .section-tag {
   display: block; font-family: var(--font-body); font-size: 11px; font-weight: 600;
-  letter-spacing: 3px; text-transform: uppercase; color: var(--red-text); margin-bottom: 8px; text-align: left;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; text-align: left;   /* метки серые (06.12.2026) */
 }
-.sv-light .section-tag, .pk-sheet .section-tag { color: var(--red-ink); }   /* на светлой подложке: var(--red) давал 4,15:1 */
+.sv-light .section-tag, .pk-sheet .section-tag { color: var(--gray-ink); }   /* на светлой подложке 5,3:1 */
 .section-title {
   font-family: var(--font-display); font-size: var(--ed-sec); font-weight: 600; line-height: 1.1;
   text-transform: uppercase; text-align: left; text-wrap: balance;
@@ -325,8 +325,7 @@ a.sv-read.svc:hover { color: #fff; }
 
 /* ═══ Скрытые начальные состояния: только до старта service.js (html.sv-pre), потом их держит GSAP ═══ */
 /* Крошки, H1, лид, факты и кнопки первого экрана сюда не входят: они видны сразу, без ожидания GSAP (см. service.js, introOn) */
-html.sv-pre .sv-rv { opacity: 0; }
-html.sv-pre .section-title .mo-in, html.sv-pre .sv-cta h2 .ln > span { transform: translateY(105%); }
+/* .sv-rv и строки заголовков больше не прячутся до старта скрипта: их появление ведёт CSS (base.css, 06.12.2026) */
 html.sv-pre .sv-hero-photo { clip-path: inset(0 0 100% 0); }
 html.lenis, html.lenis body { height: auto; }
 html.sv-motion { scroll-behavior: auto !important; }
@@ -1016,3 +1015,25 @@ html.sv-motion { scroll-behavior: auto !important; }
 @media (max-width: 760px) {
   .ks-ctas .btn, .ph-ctas .btn, .dr-ctas .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ═══ Этапы на тёмном фоне (steps.dark, «Ремонт в новостройке», 06.12.2026) ═══
+   Цены, этапы, портфолио и готовые квартиры идут одной тёмной главой, без чередования фона через секцию. */
+.sv-steps--dark { background: var(--bg); }
+.sv-steps--dark .sv-step { border-top-color: rgba(255,255,255,.12); }
+.sv-steps--dark .sv-step-n { background: var(--bg); color: var(--red-text); }
+.sv-steps--dark .sv-step p { color: var(--gray-light); }
+.sv-steps--dark .sv-step h3 { color: #fff; }
+
+/* ═══ Закреплённые этапы крупнее (от 1101 px и 820 px высоты): лента заполняет кадр, без пустой половины экрана ═══ */
+@media (min-width: 1101px) and (min-height: 820px) {
+  html.sv-pinned .sv-steps-sec:not(.vn-hzsec):not(.vo-sec) .sv-steps { margin-top: 72px; }
+  html.sv-pinned .sv-steps-sec:not(.vn-hzsec):not(.vo-sec) .sv-step { width: 460px; padding-right: 64px; }
+  html.sv-pinned .sv-steps-sec:not(.vn-hzsec):not(.vo-sec) .sv-step-n { width: 88px; height: 88px; margin-top: -45px; font-size: 36px; }
+  html.sv-pinned .sv-steps-sec:not(.vn-hzsec):not(.vo-sec) .sv-step-fin .sv-step-n svg { width: 36px; height: 36px; }
+  html.sv-pinned .sv-steps-sec:not(.vn-hzsec):not(.vo-sec) .sv-step h3 { font-size: 36px; margin-top: 28px; }
+  html.sv-pinned .sv-steps-sec:not(.vn-hzsec):not(.vo-sec) .sv-step p { font-size: 20px; max-width: 360px; margin-top: 12px; }
+}
+/* портфолио и готовые квартиры подряд на одном фоне: без двойного отступа между ними */
+#works + .oc-sec { padding-top: 0; }
+/* после закреплённых тёмных этапов портфолио идёт без верхнего отступа: низ кадра этапов уже даёт паузу */
+html.sv-pinned .pin-spacer:has(.sv-steps--dark) + #works { padding-top: 0; }
