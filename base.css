@@ -1110,3 +1110,68 @@ a.nvx-card:hover img { transform: scale(1.04); }
     .ed-wordmark span:last-child { animation: edWm linear both; animation-timeline: --edwm; animation-range: entry 33% entry 100%; }
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Карточки готовых квартир (SEO-аудит 06.12.2026, пункт 18): главная под лентой «Наших работ»
+   и страницы услуг перед «Рядом» (partials/object-cards.njk). Тёмный фон, обложка 4:5.
+   Наведение: подъём и красная линия сверху, как у .ed-card; без размытий.
+   ═══════════════════════════════════════════════════════════════ */
+.oc-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+.oc-item { min-width: 0; }
+.oc-card {
+  position: relative; display: flex; flex-direction: column; height: 100%;
+  border-radius: var(--radius-lg); overflow: hidden; background: var(--bg2);
+  color: #fff; text-decoration: none;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+}
+.oc-card::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2;
+  background: var(--red); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.oc-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #2a2521; }
+.oc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.oc-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 20px 22px 24px; }
+.oc-k { font-size: 13px; line-height: 1.4; color: var(--red-text); font-weight: 600; letter-spacing: .02em; }
+.oc-t { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 1.12; text-transform: uppercase; }
+.oc-s { font-size: 14px; color: #CFC8C1; }
+.oc-go { margin-top: auto; padding-top: 12px; font-size: 15px; font-weight: 600; }
+.oc-go span { display: inline-block; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.oc-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) {
+  .oc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  .oc-card:hover::before { transform: scaleX(1); }
+  .oc-card:hover .oc-img img { transform: scale(1.05); }
+  .oc-card:hover .oc-go span { transform: translateX(4px); }
+}
+@media (max-width: 1100px) { .oc-list { gap: 16px; } .oc-body { padding: 16px 16px 20px; } .oc-t { font-size: 21px; } .oc-k { font-size: 12px; } }
+/* телефон: лента с прокруткой пальцем, следующая карточка видна краем */
+@media (max-width: 767px) {
+  .oc-list { display: flex; gap: 14px; margin: 28px calc(-1 * var(--px)) 0; padding: 0 var(--px) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); scrollbar-width: none; }
+  .oc-list::-webkit-scrollbar { display: none; }
+  .oc-item { flex: none; width: 74vw; max-width: 320px; scroll-snap-align: start; }
+  .oc-list[data-n="1"] .oc-item { width: 100%; max-width: 420px; }
+  .oc-t { font-size: 22px; }
+  .oc-img { aspect-ratio: 1 / 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-card, .oc-card::before, .oc-img img, .oc-go span { transition: none; }
+  .oc-card:hover { transform: none; }
+}
+/* главная: под лентой «Наших работ» */
+.ed-objs { padding-top: 56px; padding-bottom: var(--section-pad); }
+.ed-objs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.ed-objs-title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 3vw, 40px); line-height: 1.12; text-transform: uppercase; color: #fff; }
+.ed-objs-title span { color: var(--red-text); }
+/* страницы услуг: «Рядом» (светлый, без верхнего отступа под светлыми «Вопросами») после тёмных «Готовых квартир» получает отступ обратно */
+.oc-sec + .sv-sec--flush { padding-top: var(--section-pad); }
+@media (max-width: 768px) { .oc-sec + .sv-sec--flush { padding-top: var(--section-pad-mobile, var(--section-pad)); } }
+/* один объект (сейчас Новосибирск): на компьютере и планшете карточка горизонтальная, фото слева */
+@media (min-width: 768px) {
+  .oc-list[data-n="1"] { grid-template-columns: minmax(0, 820px); }
+  .oc-list[data-n="1"] .oc-card { flex-direction: row; }
+  .oc-list[data-n="1"] .oc-img { flex: 0 0 44%; aspect-ratio: 4 / 5; }
+  .oc-list[data-n="1"] .oc-body { justify-content: center; padding: 32px 36px; gap: 12px; }
+  .oc-list[data-n="1"] .oc-t { font-size: clamp(26px, 2.6vw, 36px); }
+  .oc-list[data-n="1"] .oc-go { margin-top: 12px; }
+}
