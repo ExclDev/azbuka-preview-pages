@@ -419,7 +419,6 @@ html.sv-motion { scroll-behavior: auto !important; }
 .hv-furn { color: var(--red); }
 .hv-l { color: rgba(255,255,255,.55); }   /* пройденные слои листа «Освещение» */
 .hv-light { color: var(--red-text); }
-.hv-cap { position: absolute; left: 7%; bottom: 5%; font-size: 13px; color: rgba(255,255,255,.82); }
 @media (hover: hover) { .hv-c-deck:hover { --h: 1; } }
 /* при загрузке листы раздаются по очереди; fill-mode backwards: после показа положением снова управляют переменные */
 @media (prefers-reduced-motion: no-preference) {
