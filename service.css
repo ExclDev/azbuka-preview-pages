@@ -288,6 +288,7 @@ a.sv-read.svc:hover { color: #fff; }
 .sv-cta h2 .ln > span { display: block; }
 .sv-cta p { max-width: 520px; margin: 24px 0 0; font-size: 18px; line-height: 1.55; color: var(--gray-light); }
 .sv-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 36px; }
+.sv-cta-row .btn { align-self: stretch; }   /* красная и с рамкой рядом одной высоты: у рамки +2 px, у длинной надписи вторая строка (06.12.2026) */
 .sv-cta-phone { font-family: var(--font-display); font-size: 26px; text-decoration: none; }
 /* Финальный призыв, вариант C (03.12.2026): слева крупный заголовок, справа текст с красной чертой, кнопки двумя равными колонками и крупный телефон.
    Раньше всё стояло слева, а справа было только затемнённое фото. Планшет и телефон — прежний столбик. */
@@ -992,4 +993,26 @@ html.sv-motion { scroll-behavior: auto !important; }
 /* Планшет (768–1100 px): «Листы проекта» не сдвигаются по view() (dvPin) и не прилипают, видео идёт следом обычным потоком (как «Приёмка», см. конец priemka.css) */
 @media (min-width: 768px) and (max-width: 1100px) {
   .dp-stack > #sheets { animation: none; translate: none; }
+}
+
+/* ═══ Полировка 06.12.2026: «Проект», первый экран в высоту окна ═══
+   На 1280×800 экран был 1054 px, кнопки стояли ниже края (808–860 px). Кегль H1 теперь ограничен и высотой окна (11svh),
+   веер листов считается от оставшейся высоты (--dh), лист — от высоты веера, чтобы не заходить на H1. От 1101 px, высота окна 700–1500. */
+@media (min-width: 1101px) and (min-height: 700px) and (max-height: 1500px) {
+  .hv-c { padding-bottom: 40px; }
+  .hv-c .sv-h1 { font-size: clamp(24px, min(calc((100vw - 32px) / 12.4), 11svh), 112px); }
+  .hv-c .hv-c-grid { margin-top: 12px; }
+  .hv-c-deck { --dh: min(540px, calc(100svh - 400px - var(--cookie-h, 0px))); height: var(--dh); }
+  .hv-c .hv-card { width: min(78%, 420px, calc(var(--dh) * .7)); }
+}
+/* «Проект» на телефоне: кегль H1 считался так, чтобы «квартиры в Новосибирске» влезла в одну строку, и на 375 px выходило 27,7 px,
+   мельче всех страниц услуг. До 760 px строка может переноситься, кегль как у остальных (06.12.2026) */
+@media (max-width: 760px) {
+  .hv-c .sv-h1 { font-size: clamp(30px, 9.4vw, 44px); }
+  .hv-c .sv-h1 .ln, .hv-c .sv-h1 .ln > span { white-space: normal; }
+}
+/* Кнопки первого экрана на телефоне во всю ширину на всех страницах услуг, как .sv-ctas: у «Капремонта» НСК, «Потолков»
+   и «Дизайнерского» они стояли маленькими в строку (06.12.2026). Кнопки на плашке «Электромонтажа» и «Сантехники» не трогаем: там плашка поверх ролика. */
+@media (max-width: 760px) {
+  .ks-ctas .btn, .ph-ctas .btn, .dr-ctas .btn { flex: 1 1 100%; justify-content: center; }
 }

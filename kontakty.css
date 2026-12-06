@@ -136,6 +136,7 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 .ok-kont-list dt { font: 600 13px/1.9 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--gray-ink); }
 .ok-kont-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .ok-kont-list dd a { text-underline-offset: 4px; text-decoration-color: #b9b3ad; }
+.ok-kont-list dd a[href^="mailto"] { display: inline-block; padding: 11px 0; margin: -11px 0; }   /* зона нажатия почты 44 px по высоте, строка не меняется (06.12.2026) */
 .ok-soc { display: flex; flex-wrap: wrap; gap: 8px; }
 .ok-kont-list .ok-soc a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #cfcac4; font: 600 14px/1 var(--font-body); text-decoration: none; color: var(--light-ink); transition: border-color .2s, color .2s; }
 .ok-kont-list .ok-soc a:hover { border-color: var(--red); color: var(--red-ink); }

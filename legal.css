@@ -14,7 +14,7 @@
 .lg-doc h1 {
   margin-bottom: 18px; font-family: var(--font-display); font-weight: 600; text-transform: uppercase; color: var(--white);
   font-size: clamp(24px, 6.6vw + 4px, 44px); line-height: 1.12;   /* до 44 px, как было: «КОНФИДЕНЦИАЛЬНОСТИ» на колонке 740 не переносится */
-  overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto;
+  overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual;   /* auto рвал «КОНФИДЕНЦИ-АЛЬНОСТИ», хотя слово целиком помещается и на 320 px (06.12.2026) */
 }
 .lg-doc .updated { margin-bottom: 40px; font-size: 14px; color: var(--gray); }
 

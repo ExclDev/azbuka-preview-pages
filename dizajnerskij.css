@@ -105,6 +105,8 @@ html:has(.dr[data-c="red"]) { --rs: 1; }
 .sv .dr-link:hover, .sv .dr-link:focus-visible { color: var(--sm); text-underline-offset: 10px; text-decoration-thickness: 3px; }
 .dr-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .dr-link { transition: none; } }
+.dr-link { position: relative; }
+.dr-link::before { content: ""; position: absolute; inset: -13px -4px; }   /* зона нажатия 44 px по высоте (было 18, 06.12.2026) */
 /* та же беда у «Главная» в крошках первого экрана: при наведении остаётся своего цвета и подчёркивается */
 .sv .dr-txt .sv-crumbs a:hover { color: var(--sm); text-decoration: underline; text-underline-offset: 4px; }
 /* Первый экран в высоту окна (03.12.2026): после межстрочного .98, новой длинной подводки и крупного мелкого текста факты и подпись под фото уходили за низ

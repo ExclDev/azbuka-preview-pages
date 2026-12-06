@@ -83,6 +83,8 @@ ol.sa-list li::before { content: counter(n); position: absolute; left: 0; top: 0
 .sa-src h2 { margin: 0 0 12px; font: 600 13px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
 .sa-src ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #555; }
 .sa-src a { color: #555 !important; text-decoration-color: #c9c5c0 !important; }
+.sa-src li + li { margin-top: 12px; }
+.sa-src a { padding: 10px 0; }   /* строчный отступ: зона нажатия ≈ 44 px, раскладка строки прежняя; соседние источники разведены на 12 px (06.12.2026) */
 
 /* ═══ Блок городов в конце статьи ═══ */
 .sa-city { padding: clamp(56px, 8vw, 112px) 0; background: var(--bg); color: #fff; }

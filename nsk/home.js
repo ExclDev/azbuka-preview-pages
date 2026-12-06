@@ -669,6 +669,9 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
     currentIndex = 0;
     var totEl = document.getElementById('arCounterTotal');
     if (totEl) totEl.textContent = String(reviews.length).padStart(2, '0');
+    // неразрывный пробел после коротких слов, как в тексте страниц при сборке (eleventy.config.js, transform nbsp)
+    // два прохода: соседние короткие слова («и в доме») делят пробел, за один проход склеилось бы только первое
+    function nbspText(t) { var re = /(^|[\s(«])([А-Яа-яЁёA-Za-z]{1,3}) (?=\S)/g; return String(t).replace(re, '$1$2\u00a0').replace(re, '$1$2\u00a0'); }
     reviews.forEach(function (r) {
       var colorClass = 'ar-avatar--' + (AVATAR_COLORS[r.color] || 'red');
       var card = document.createElement('div');
@@ -684,7 +687,7 @@ if (!(window.azPainted && window.azPainted()) && !window.matchMedia('(prefers-re
         +     '</div>'
         +     '<div class="ar-stars">' + starsSVG(r.rating) + '</div>'
         +   '</div>'
-        +   '<p class="ar-text collapsed">' + r.text + '</p>'
+        +   '<p class="ar-text collapsed">' + nbspText(r.text) + '</p>'
         +   '<button class="ar-expand-btn">Раскрыть</button>'
         + '</div>';
       stackEl.appendChild(card);

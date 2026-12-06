@@ -128,6 +128,10 @@
   line-gap-override: 0%;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Полировка 06.12.2026: строки заголовков выравниваются по длине, в последней строке не остаётся одно слово;
+   у абзацев браузер избегает одного слова в последней строке. Браузер без поддержки переносит как раньше. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 :root {
   --red:        #E8201A;   
   --red-dark:   #C41A15;

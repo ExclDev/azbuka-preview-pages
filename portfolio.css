@@ -160,7 +160,7 @@
 }
 /* плавающие кнопки (чат, «наверх») справа внизу: текст не уходит под них, как на остальных страницах */
 @media (max-width: 480px) {
-  .gh .sv-crumbs { font-size: 13px; gap: 6px; }
+  .gh .sv-crumbs { gap: 6px; }   /* кегль 14 px, как у крошек остальных страниц (было 13, 06.12.2026) */
   .gh .sv-crumbs li + li::before { margin-right: 6px; }
   main.sv.ob .gh-lead, main.sv.ob .gh-facts, main.sv.ob .gl-head > div, main.sv.ob .gl-reels h2 { padding-right: 56px; }
 }
@@ -211,6 +211,6 @@
   .kt-facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .kt-b-loop:nth-child(2) { margin-top: 28px; }
   .kt-b-loop:nth-child(3) { margin-top: 14px; }
-  .kt .sv-crumbs { font-size: 13px; gap: 6px; }
+  .kt .sv-crumbs { gap: 6px; }
   .kt .sv-crumbs li + li::before { margin-right: 6px; }
 }
