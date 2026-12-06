@@ -174,3 +174,13 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 @keyframes okTitle { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes okSpy { 0%, 22% { color: var(--gray); } 28%, 72% { color: #fff; } 78%, 100% { color: var(--gray); } }
 @keyframes okSpyDash { 0%, 22% { width: 8px; background: currentColor; } 28%, 72% { width: 16px; background: var(--red); } 78%, 100% { width: 8px; background: currentColor; } }
+
+/* ═══ Кадр над цитатой «Команды» (side.top, Томск, 06.12.2026) ═══
+   Заполняет пустое место правой колонки: колонка тянется до высоты фото команды, кадр берёт всё, что осталось над цитатой. */
+.ok-team-grid:has(.ok-team-side--top) { align-items: stretch; }
+.ok-team-side--top { flex: 1 1 auto; max-width: none; min-height: 220px; }
+.ok-team-side--top img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 45%; }
+@media (max-width: 960px) {
+  .ok-team-side--top { flex: none; min-height: 0; }
+  .ok-team-side--top img { position: static; height: auto; aspect-ratio: 4 / 3; }
+}
