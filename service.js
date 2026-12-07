@@ -336,10 +336,12 @@
           pIn.classList.add('is-on');
           pSize();
           ScrollTrigger.addEventListener('refreshInit', pSize);
-          gsap.fromTo(pSec, { xPercent: 100 }, {
-            xPercent: 0, ease: 'none',
+          // скругление слева гаснет в последние 15 % въезда: у левого края экрана через него просвечивали светлые этапы (07.12.2026)
+          gsap.timeline({ defaults: { ease: 'none' },
             scrollTrigger: { trigger: pIn, start: 'top top', end: function () { return '+=' + H(); }, scrub: true, invalidateOnRefresh: true }
-          });
+          })
+            .fromTo(pSec, { xPercent: 100 }, { xPercent: 0, duration: 1 }, 0)
+            .fromTo(pSec, { borderTopLeftRadius: 28, borderBottomLeftRadius: 28 }, { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, duration: .15 }, .85);
         }
         return function () {
           root.classList.remove('sv-pinned'); pinST = null;
