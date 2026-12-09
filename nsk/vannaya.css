@@ -38,7 +38,7 @@
 .xr-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .vn-hero .sv-hero-grid { align-items: stretch; }
 .vn-hero .sv-h1 { margin: 0; }
-.vn-hero .sv-h1 .ln { white-space: nowrap; }
+/* 09.12.2026: H1 «Ремонт ванной под ключ в …» (Вордстат) — вторая строка длиннее, переносится внутри .ln, nowrap снят */
 @media (max-width: 1100px) {
   .xr-stage { --r: min(118px, 24cqi); flex: none; width: 100%; min-height: 0; }   /* на узких экранах линза крупнее, под чертежом строка-пояснение */
   .xr-cap { left: 10px; top: 10px; padding: 8px 14px 8px 10px; font-size: 13px; }
