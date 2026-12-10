@@ -309,6 +309,7 @@ a.sv-read.svc:hover { color: #fff; }
 
 /* Навигация по разделам: от 1280 px, подписи при наведении и фокусе */
 .sv-toc { position: fixed; right: 12px; top: 34%; z-index: 30; display: none; flex-direction: column; align-items: flex-end; gap: 0; padding: 8px 6px; border-radius: var(--radius-md); transform: translateY(-50%); /* выше быстрого виджета справа */ transition: background .3s ease; }
+.sv-toc.is-over-foot { display: none !important; }   /* base.js: подвал под оглавлением */
 .sv-toc:hover, .sv-toc:focus-within { background: rgba(22,19,16,.86); }
 .sv-toc .tl { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: middle; opacity: 0; transition: max-width .4s var(--sv-ease), opacity .3s ease; }
 .sv-toc:hover .tl, .sv-toc:focus-within .tl { max-width: 140px; opacity: 1; }

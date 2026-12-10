@@ -238,6 +238,7 @@ function applyFloatPosition() {
   const footer = document.querySelector('.footer');
   if (!floatCta || !footer) return;
   if (!('IntersectionObserver' in window)) { applyFloatPosition(); return; }
+  const svToc = document.querySelector('.sv-toc');
   const thresholds = [];
   for (let i = 0; i <= 200; i++) thresholds.push(i / 200);
   new IntersectionObserver(function (entries) {
@@ -246,6 +247,8 @@ function applyFloatPosition() {
     if (Math.abs(h - footerOverlap) < 0.5 && (h > 0) === (footerOverlap > 0)) return;
     footerOverlap = h;
     applyFloatPosition();
+    // подвал дошёл до бокового оглавления (.sv-toc, от 1280 px): прячем его, иначе чёрточки ложатся на адрес
+    if (svToc) svToc.classList.toggle('is-over-foot', h > window.innerHeight * 0.4);
   }, { threshold: thresholds }).observe(footer);
 })();
 const siteHeader = document.querySelector('.header');

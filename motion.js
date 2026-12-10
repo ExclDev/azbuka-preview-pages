@@ -251,16 +251,8 @@
     }
   });
   var wm = $('.ed-wordmark');
-  function fitWm() {
-    if (!wm) return;
-    wm.style.fontSize = '100px';
-    var cs = getComputedStyle(wm.parentElement);
-    var avail = wm.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    wm.style.fontSize = (100 * avail / wm.scrollWidth * 0.995) + 'px';
-  }
-  fitWm();
-  window.addEventListener('resize', fitWm);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitWm(); ScrollTrigger.refresh(); });
+  /* ширину надписи держит CSS: .foot-wm — контейнер, размер шрифта в cqw (base.css) */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
   /* заливку надписи ведёт CSS по шкале view() (editorial.css); без animation-timeline — ScrollTrigger, как раньше */
   if (wm && !cssTl) {
     var wmTl = gsap.timeline({ scrollTrigger: { trigger: wm, start: 'top 98%', end: 'bottom bottom', scrub: 1 } });

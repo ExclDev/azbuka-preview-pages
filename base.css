@@ -424,7 +424,6 @@ main:focus { outline: none; }
   .form-grid { grid-template-columns: 1fr; gap: 14px; }
   .form-submit { padding: 15px; }
   .footer { padding: 40px 0 24px; }
-  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; text-wrap: balance; }
   .float-cta { bottom: calc(20px + var(--cookie-h, 0px)); right: 16px; gap: 10px; }
   .float-cta-btn, .float-scroll-up { width: 50px; height: 50px; }
 }
@@ -438,8 +437,6 @@ main:focus { outline: none; }
   .popup-box { padding: 36px 24px; }
   .popup-title { font-size: 22px; }
   .btn { padding: 12px 18px; font-size: 13px; }
-  .footer-copy { font-size: 11px; }
-  .footer-bottom { font-size: 11px; }
 }
 @media (max-width: 360px) {
   :root { --px: 14px; }
@@ -732,10 +729,6 @@ html.ck-anim { transition: --cookie-h .3s cubic-bezier(.4, 0, .2, 1), --ck .3s c
 }
 }
 .footer { background: #0A0A0A; border-top: 1px solid var(--border); padding: 36px 0 24px; }
-.footer-bottom {
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; color: var(--gray); flex-wrap: wrap; gap: 8px;
-}
 .footer-dev-credit {
   display: inline-flex;
   align-items: center;
@@ -752,10 +745,6 @@ html.ck-anim { transition: --cookie-h .3s cubic-bezier(.4, 0, .2, 1), --ck .3s c
   height: 15px;
   width: auto;
   display: block;
-}
-@media (max-width: 480px) {
-  .footer-bottom { flex-wrap: wrap; justify-content: center; }
-  .footer-dev-credit { order: 3; margin-top: 4px; }
 }
 .overlay {
   display: none;
@@ -990,9 +979,10 @@ a.nvx-card:hover img { transform: scale(1.04); }
 .mobile-menu .mm-ph { display: flex; align-items: center; justify-content: center; min-height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; font: 500 20px/1 var(--font-display); color: #fff; }
 .mm-dock .btn { width: 100%; min-height: 52px; }
 
-/* подвал колонками */
+/* подвал колонками: Ремонт, Услуги, Компания, Соцсети (два столбика), Связаться. */
+.footer { --foot-cols: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr) minmax(0, 1.5fr); }
 .footer-top.nvx-foot-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 40px;
+  display: grid; grid-template-columns: var(--foot-cols); gap: 40px 32px;
   padding-bottom: 32px; margin-bottom: 24px; border-bottom: 1px solid var(--border);
 }
 .nvx-foot-grid .nvx-fh { margin: 0 0 18px; font: 600 12px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--nvx-mute); }
@@ -1006,29 +996,25 @@ a.nvx-card:hover img { transform: scale(1.04); }
 .nvx-phone { font: 500 34px/1 var(--font-display); color: #fff; }
 .nvx-contact p { margin: 0; font: 400 15px/1.5 var(--font-body); color: var(--nvx-soft); }
 .nvx-mail { color: #fff; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
-.nvx-socials { display: flex; gap: 10px; margin-top: 4px; }
-.nvx-socials a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.06); color: #fff; transition: background .2s, transform .2s; }
-.nvx-socials a:hover { background: var(--red); color: #fff; transform: translateY(-2px); }
+.nvx-fcol-social ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 16px; }
 .nvx-max { font: 700 11px/1 var(--font-body); letter-spacing: .04em; }
 .nvx-contact .btn { align-self: flex-start; margin-top: 8px; }
-.footer-legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.footer-legal a { color: var(--gray); transition: color .2s; }
-.footer-legal a:hover { color: #fff; }
-@media (max-width: 1100px) {
-  .footer-top.nvx-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1240px) {
+  .footer-top.nvx-foot-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .nvx-foot-grid .nvx-fcol { grid-column: span 2; }
+  .nvx-foot-grid .nvx-fcol-social, .nvx-contact { grid-column: span 3; }
 }
 @media (max-width: 640px) {
-  .footer-top.nvx-foot-grid { gap: 28px 16px; }
-  .nvx-fcol-company { grid-column: 1 / -1; }
+  .footer-top.nvx-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .nvx-foot-grid .nvx-fcol { grid-column: auto; }
+  .nvx-foot-grid .nvx-fcol-company, .nvx-foot-grid .nvx-fcol-social { grid-column: 1 / -1; }
   .nvx-fcol-company ul { flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
   .nvx-contact { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--nvx-line); }
   .nvx-contact .btn { align-self: stretch; }
   .nvx-phone { font-size: 30px; }
-  .footer-legal { justify-content: center; }
 }
-@media (max-width: 768px) { .footer-bottom { align-items: center; } }
 
-:is(.nvx-top, .nvx-link, .nvx-card, .nvx-chip, .nvx-c, .mm-row, .mm-sub a, .nvx-foot-grid a, .nvx-socials a):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+:is(.nvx-top, .nvx-link, .nvx-card, .nvx-chip, .nvx-c, .mm-row, .mm-sub a, .nvx-foot-grid a):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .nvx-panel, .nvx-panel.is-open, .nvx-pane, .nvx-pane.is-on, .nvx-dim, .mm-sub, .nvx-card img,
@@ -1048,37 +1034,37 @@ a.nvx-card:hover img { transform: scale(1.04); }
 .header-phone a::before { content: ""; position: absolute; inset: -14px -4px; }
 .cookie-banner__btn { min-height: 44px; }
 
-/* ═══ Нижняя строка подвала по колонкам меню (вариант A, 03.12.2026) ═══
-   У подвала нижний отступ 0 (подпись-логотип), поэтому снизу свой отступ 32 px. Три блока (.fb-col) в той же сетке, что меню над ними: копирайт и оферта на две первые колонки, ссылки под «Компанией», город и разработчик под «Связаться».
-   Текст ярче прежнего --gray (#9A928A): #CFC8C1 на #0A0A0A — 12:1, ссылки и «Разработка сайта» тем же цветом, при наведении белые. 769–1100 px — две колонки, до 768 — столбик по центру. */
-.footer-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); gap: 8px 40px; align-items: start; justify-content: stretch; padding-bottom: 32px; font-size: 13px; line-height: 1.5; color: #CFC8C1; }
-.fb-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.fb-copy { grid-column: 1 / 3; }
-.footer-bottom .footer-legal { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
-.footer-bottom .footer-legal a, .footer-bottom .footer-dev-credit-text { color: #CFC8C1; }
-.footer-bottom .footer-legal a:hover { color: #fff; }
-.footer-bottom .footer-dev-credit-text { font-size: 13px; }
+/* ═══ Низ подвала (вариант C, 10.12.2026, brand/podval-niz-2026-12-10) ═══
+   .foot-line над надписью: копирайт, документы, город. Под надписью .foot-end: оферта и (на главной) разработчик.
+   Не помещается в одну строку (до 1360 px) — документы уходят вторым рядом; до 768 px всё столбиком по левому краю, как меню.
+   Текст #CFC8C1 на #0A0A0A — 12:1. У подвала нижний отступ 0, поэтому свой. */
+.foot-line, .foot-end { font-size: 13px; line-height: 1.5; color: #CFC8C1; }
+.foot-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.footer-legal a, .footer-dev-credit-text { color: #CFC8C1; font-size: inherit; }
+.footer-legal a { transition: color .2s; }
+.footer-legal a:hover { color: #fff; }
+.foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 12px 0 28px; }
+.footer-top.nvx-foot-grid { margin-bottom: 20px; }
 /* мышь: строки плотно, без зоны 44 px (она нужна только на тач-экранах) */
-@media (pointer: fine) { .footer-bottom .footer-legal a, .footer-bottom .footer-dev-credit { min-height: 0; } }
-@media (max-width: 1100px) {
-  .footer-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
-  .fb-copy { grid-column: 1 / -1; }
-}
+@media (pointer: fine) { .footer-legal a, .footer-dev-credit { min-height: 0; } }
+@media (max-width: 1360px) { .footer-legal { order: 3; flex-basis: 100%; } }
 @media (max-width: 768px) {
-  .footer-bottom { grid-template-columns: minmax(0, 1fr); row-gap: 12px; text-align: center; }
-  .fb-col, .fb-copy { grid-column: 1; align-items: center; }
-  .footer-bottom .footer-legal { gap: 0; }
+  .foot-line, .foot-end { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .footer-legal { order: 0; flex-direction: column; gap: 0; }
 }
-@media (max-width: 480px) { .footer-bottom { font-size: 12px; } .footer-dev-credit { order: 0; margin-top: 0; } }
+@media (max-width: 480px) { .foot-line, .foot-end { font-size: 12px; } }
 
 /* ═══ Подвал: надпись «Азбука Ремонта» во всю ширину ═══
    Одна копия для всех страниц (05.12.2026; раньше одинаковые правила лежали в editorial.css, service.css и legal.css). Класс ed стоит у <html> в base.njk.
    Заливка по шкале самой надписи: основная часть «entry 2svh → entry 66 %», хвост «Ремонта» «entry 33 % → entry 100 %», белая проходит раньше красной.
    Без animation-timeline заливку ведут motion.js (главная) и service.js (страницы услуг) через --wm / --wm2; без них и при prefers-reduced-motion надпись залита целиком (--wm 0 %). */
 .ed .footer { overflow: clip; }   /* clip, не hidden: hidden делает подвал контейнером прокрутки, и view() надписи считался бы внутри него */
+.foot-wm { container-type: inline-size; }
 .ed-wordmark {
   display: inline-block; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-  font-size: 12vw; line-height: 1; white-space: nowrap; margin: clamp(8px, 2vw, 40px) 0 0;
+  font-size: 12.8vw; font-size: 13.52cqw;   /* ширина надписи = ширина колонок; vw — для браузеров без cqw */
+  line-height: 1; white-space: nowrap; margin: clamp(24px, 2.4vw, 48px) 0 0 -.02em;
   padding-bottom: .16em;      /* заливка background-clip: text занимает высоту строки: без отступа хвост «У» остаётся без заливки */
   color: transparent; -webkit-text-stroke: 1px var(--border);
   background: linear-gradient(90deg, var(--white) 0 50%, transparent 50% 100%) no-repeat;
