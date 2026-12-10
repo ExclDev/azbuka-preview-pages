@@ -787,7 +787,7 @@ html.sv-motion { scroll-behavior: auto !important; }
     .vn-hzsec--ov .vn-panel[data-dir="rtl"] { border-radius: 28px 0 0 28px; animation-name: vnOvR; }
     .vn-hzsec--ov .vn-panel[data-dir="ltr"] { border-radius: 0 28px 28px 0; animation-name: vnOvL; }
     .vn-hzsec--ov .vn-panel[data-dir="ltr"]::before { left: auto; right: -36px; background: linear-gradient(to right, rgba(0,0,0,.16), transparent); }
-    .vn-hzsec--ov .vn-panel:nth-child(1) { background: #ffffff; animation-range: contain 0% contain 28%; }
+    .vn-hzsec--ov .vn-panel:nth-child(1) { background: #f5f5f7; animation-range: contain 0% contain 28%; }
     .vn-hzsec--ov .vn-panel:nth-child(2) { background: #f5f5f7; animation-range: contain 45% contain 73%; }
   }
 }

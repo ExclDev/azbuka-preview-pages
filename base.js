@@ -492,6 +492,23 @@ window.AZ_LEAD = (function () {
       }
     } catch (e) { /* метрика не должна ломать отправку */ }
   }
+  window.azGoal = reachGoal;
+
+  /* Цели на нажатия по контактам (10.12.2026): одна на канал, где бы ссылка ни стояла. Такие же идентификаторы нужно завести в Метрике (тип «JavaScript-событие»). */
+  const CONTACT_GOALS = [
+    [/^tel:/i, 'click_phone'],
+    [/^mailto:/i, 'click_email'],
+    [/^https?:\/\/t\.me\//i, 'click_telegram'],
+    [/^https?:\/\/max\.ru\//i, 'click_max'],
+    [/^https?:\/\/(www\.)?vk\.(com|ru)\//i, 'click_vk'],
+    [/^https?:\/\/([\w-]+\.)?yandex\.ru\/maps/i, 'click_route'],
+  ];
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const hit = CONTACT_GOALS.find(([re]) => re.test(a.getAttribute('href')));
+    if (hit) reachGoal(hit[1]);
+  }, true);
 
   async function send(formEl, payload, onSuccess, goal) {
     const btn = formEl.querySelector('[type="submit"]');

@@ -193,7 +193,7 @@
   .ed .ar-reviews-title, .ed #contacts-title, .ed #tech-title {
     font-size: clamp(32px, 9.5vw, 54px);                               /* 24–36 × 1.5 */
   }
-  .ed .sale-title { font-size: clamp(32px, 9.5vw, 54px); }
+  .ed .sale-title { font-size: clamp(24px, 8.4vw, 54px); }   /* 10.12.2026: при 9.5vw «дизайн-проект» не помещался в строку с отступом 56 px, маска срезала «т» */
   .ed .consult-form-title { font-size: clamp(30px, 9vw, 44px); }
   .ed .process-step-title { font-size: 20px; }
 }

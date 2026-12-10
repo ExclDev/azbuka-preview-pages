@@ -69,7 +69,13 @@
   .ed .contacts-inner { grid-template-columns: minmax(0, 1fr); }
 }
 .ed .contacts-item > div { min-width: 0; }
+/* 10.12.2026: телефон и почта на телефоне в одну строку. Поля секции как у остальных (в home.css общее правило 60 px стоит после медиазапросов и перебивало их),
+   у ссылок нет запаса 56 px под плавающие кнопки: справа уже стоит стрелка. Перенос остаётся только на самых узких экранах. */
 @media (max-width: 760px) {
+  .ed .contacts-info { padding: 48px var(--px); }
+  .ed .contacts-item.ct-link .contacts-item-value { padding-right: 0; }
+}
+@media (max-width: 340px) {
   .ed .contacts-item-value a { white-space: normal; overflow-wrap: anywhere; }
 }
 /* при prefers-reduced-motion иконки контактов не прорисовываются: остаются целыми */

@@ -1,8 +1,6 @@
 /* «О компании и контакты» (/kontakty/): карта и поздняя загрузка кадров первого экрана. Движение — CSS (kontakty.css), скрипта на прокрутке для него нет.
    Кадры 2 и 3 карточки первого экрана (img[data-ok-src], декоративные) получают src при первой прокрутке, касании или нажатии клавиши: до этого грузится только портрет (LCP).
-   Карта Яндекса: iframe без src, адрес лежит в data-map-src. Грузится, когда блок подходит к экрану (за 300 px), а не при открытии страницы.
-   Щит «Нажмите, чтобы двигать карту» лежит поверх: пока на него не нажали, карта не перехватывает прокрутку и масштаб колесом.
-   Без IntersectionObserver карта грузится сразу. */
+   Карта: в разметке картинка, Яндекс Карта (адрес в data-map-src) встаёт на её место по нажатию. До нажатия Яндексу ничего не уходит и его рекламы на странице нет (10.12.2026). */
 (function () {
   'use strict';
 
@@ -15,31 +13,16 @@
 
   var box = document.querySelector('[data-ok-map]');
   if (!box) return;
-  var frame = box.querySelector('iframe');
-  var shield = box.querySelector('.ok-shield');
+  var btn = box.querySelector('.ok-shield');
   var src = box.getAttribute('data-map-src');
-
-  var loaded = false;
-  function load() {
-    if (loaded || !frame || !src) return;
-    loaded = true;
+  if (!btn || !src) return;
+  btn.addEventListener('click', function () {
+    var img = box.querySelector('img');
+    var frame = document.createElement('iframe');
+    frame.title = img ? img.alt : 'Карта';
     frame.src = src;
-  }
-
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
-    }, { rootMargin: '300px 0px' });
-    io.observe(box);
-  } else {
-    load();
-  }
-
-  if (shield) {
-    shield.addEventListener('click', function () {
-      load();                 // нажали раньше, чем карта дошла до экрана: грузим сейчас
-      shield.hidden = true;
-      if (frame) frame.focus({ preventScroll: true });
-    });
-  }
+    box.replaceChildren(frame);
+    frame.focus({ preventScroll: true });
+    if (window.azGoal) window.azGoal('map_open');
+  });
 })();

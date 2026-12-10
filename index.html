@@ -71,15 +71,15 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-cyrillic-400.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="base.css?v=5e5159c790" />
+<link rel="stylesheet" href="base.css?v=3edece1ab4" />
 <link rel="stylesheet" href="motion.css?v=da2cc825ab" />
-<link rel="stylesheet" href="editorial.css?v=7fb1873806" />
+<link rel="stylesheet" href="editorial.css?v=d7016202a7" />
 <link rel="stylesheet" href="consult.css?v=9cf6f16edb" />
 <link rel="stylesheet" href="process.css?v=71d2ccff0b" />
-<link rel="stylesheet" href="cares.css?v=bf7b603b00" />
+<link rel="stylesheet" href="cares.css?v=5e312890fb" />
 <link rel="stylesheet" href="tech.css?v=e6aadde254" />
 <link rel="stylesheet" href="sale.css?v=3c26e5832a" />
-<link rel="stylesheet" href="contacts.css?v=28f1342fba" />
+<link rel="stylesheet" href="contacts.css?v=29fba49700" />
 <link rel="stylesheet" href="hero.css?v=6ab4777c13" />
 <link rel="stylesheet" href="home.css?v=b7be0535f9" />
 <!-- Яндекс.Метрика: грузится только после согласия (кнопка «Принять» в баннере cookie) -->
@@ -614,7 +614,7 @@
             b.type = 'button';
             b.className = 'ed-card';
             b.setAttribute('aria-label', 'Открыть фото ' + (idx + 1) + ' из ' + list.length);
-            b.innerHTML = '<img src="' + p.src + '" alt="' + (p.title || 'Пример ремонта — Азбука Ремонта') + '" loading="lazy" width="480" height="360" />';
+            b.innerHTML = '<img src="' + p.src + '" srcset="' + p.src.replace('.webp', '-w640.webp') + ' 640w, ' + p.src + ' 950w" sizes="(max-width: 860px) 300px, 540px" alt="' + (p.title || 'Пример ремонта — Азбука Ремонта') + '" loading="lazy" width="480" height="360" />';
             (function (i) {
               b.addEventListener('click', function () { if (window.openPortfolioModal) window.openPortfolioModal(i); });
             })(idx);
@@ -1140,7 +1140,7 @@
 /* Город этого сайта: объект нужен base.js (заявки, сообщение об ошибке) и home.js (заголовок первого экрана) */
 window.AZ_CITY = {"key":"tomsk","name":"Томск","phone":"8 (3822) 97-99-49","phoneHref":"tel:+73822979949","heroLine2":"ремонт квартир в Томске","heroBreak":"в Томске"};
 </script>
-<script src="base.js?v=2ec5837c7c"></script>
+<script src="base.js?v=4a809ed114"></script>
 <script>
 /* Данные города для home.js: настройки отзывов и запасные отзывы на случай, если reviews*.json не загрузится */
 window.AZ_HOME = {
@@ -1202,7 +1202,7 @@ fallbackConfig: { total: 19, avg: 4.9, url: 'https://2gis.ru/tomsk/firm/70000001
   ]
 };
 </script>
-<script src="home.js?v=f601b578c3"></script>
+<script src="home.js?v=c66c812e6f"></script>
 <script src="vendor/gsap.min.js?v=2d26f4c060"></script>
 <script src="vendor/ScrollTrigger.min.js?v=489bcf6d9c"></script>
 <script src="vendor/lenis.min.js?v=44dcd10f2a"></script>
@@ -1213,6 +1213,6 @@ fallbackConfig: { total: 19, avg: 4.9, url: 'https://2gis.ru/tomsk/firm/70000001
 <script src="tech.js?v=e28428c295"></script>
 <script src="sale.js?v=b17f9fe555"></script>
 <script src="contacts.js?v=5ef3a6f5b8"></script>
-<script src="hero.js?v=8198de7617"></script>
+<script src="hero.js?v=81caa81cf3"></script>
 </body>
 </html>

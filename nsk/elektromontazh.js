@@ -12,10 +12,18 @@
     var figs = [].slice.call(body.querySelectorAll('.ca-view figure')), thumbs = [].slice.call(body.querySelectorAll('.ca-t')),
         cap = body.querySelector('.ca-cap'), capB = cap.querySelector('b'), capS = cap.querySelector('span'), n = figs.length, cur = 0, timer = 0;
     var texts = figs.map(function (f) { return f.querySelector('img').getAttribute('alt'); });
+    function load(f) {
+      var im = f.querySelector('img'), src = im.getAttribute('data-src'); if (!src) return;
+      var th = thumbs[figs.indexOf(f)].querySelector('img');
+      im.removeAttribute('data-src'); im.loading = 'eager';
+      f.style.background = 'url("' + (th.currentSrc || th.src) + '") center / cover';
+      im.src = src;
+    }
     function show(i, focus) {
       if (i < 0 || i >= n) return;
       if (i !== cur) {
         var o = figs[cur], nw = figs[i];
+        load(nw);
         clearTimeout(timer);
         figs.forEach(function (f) { if (f !== o && f !== nw) { f.classList.remove('is-on', 'is-top'); f.setAttribute('aria-hidden', 'true'); } });
         o.classList.remove('is-top'); o.setAttribute('aria-hidden', 'true');
@@ -34,11 +42,12 @@
         else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(Math.max(0, i - 1), true); }
       });
     });
-    /* крупные кадры подгружаются заранее, чтобы при первом нажатии не было вспышки пустого фона */
-    if ('IntersectionObserver' in window) {
-      var io0 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { figs.forEach(function (f) { f.querySelector('img').loading = 'eager'; }); io0.disconnect(); } }, { rootMargin: '600px 0px' });
-      io0.observe(body);
-    }
+    /* Крупные кадры, кроме первого, лежат в data-src: кадр грузится, когда к его миниатюре подвели мышь или фокус, либо по нажатию
+       (10.12.2026: раньше грузились все сразу, около 1 МБ). Пока кадр не пришёл, под ним видна его миниатюра, пустого фона нет. */
+    thumbs.forEach(function (t, i) {
+      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') load(figs[i]); });
+      t.addEventListener('focus', function () { load(figs[i]); });
+    });
   }
   initSheet();
 

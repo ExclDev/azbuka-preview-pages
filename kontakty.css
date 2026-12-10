@@ -147,7 +147,12 @@ body { timeline-scope: --t-team, --t-how, --t-kont; }
 .ok-legal { margin: 0; font-size: 14px; color: var(--gray-ink); }
 .ok-map { position: relative; min-height: 520px; border-radius: 20px; overflow: hidden; background: #e7e5e1; }
 .ok-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-/* щит поверх карты: пока на него не нажали, карта не перехватывает прокрутку и масштаб колесом */
+.ok-map picture, .ok-map img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* острие булавки стоит в центре картинки: там офис */
+.ok-pin-mark { position: absolute; left: 50%; top: 50%; translate: -50% -100%; line-height: 0; }
+.ok-osm { position: absolute; z-index: 2; left: 14px; top: 14px; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,.85); font: 400 12px/1.3 var(--font-body); color: #5c564e; }
+.ok-osm:hover { color: var(--red-ink); }
+/* кнопка на всю картинку: по нажатию на её место встаёт Яндекс Карта */
 .ok-shield { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; }
 .ok-shield span { position: absolute; left: 14px; bottom: 14px;   /* слева: справа плавают кнопки «наверх» и чата */ padding: 12px 16px; border-radius: 999px; background: var(--bg); font: 600 13px/1 var(--font-body); color: #fff; }
 .ok-shield:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }

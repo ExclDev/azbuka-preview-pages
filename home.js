@@ -415,7 +415,7 @@ function toggleTech(btn) {
         btn.type      = 'button';
         btn.className = 'portfolio-modal-thumb' + (idx === current ? ' is-active' : '');
         btn.setAttribute('aria-label', 'Перейти к фото ' + (idx + 1));
-        btn.innerHTML = '<img src="' + photo.src + '" alt="' + (photo.title || DEFAULT_ALT) + '" width="950" height="1267" loading="lazy" />';  // все фото портфолио 950×1267
+        btn.innerHTML = '<img src="' + photo.src.replace('.webp', '-w360.webp') + '" alt="' + (photo.title || DEFAULT_ALT) + '" width="360" height="480" loading="lazy" />';  // все фото портфолио 950×1267
         btn.addEventListener('click', function () { showPhoto(idx); });
         thumbsEl.appendChild(btn);
       })(offset);

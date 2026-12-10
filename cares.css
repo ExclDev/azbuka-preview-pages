@@ -43,7 +43,7 @@
 .care-t::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2px; background: var(--red); transform-origin: left center; transform: scaleX(var(--k)); display: none; }
 .care-n { grid-column: 2; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--gray); }
 .chip { grid-column: 3; grid-row: 1; align-self: center; display: inline-grid; font: 600 11px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
-.chip > span { grid-area: 1 / 1; padding: 7px 10px; border-radius: 999px; transition: opacity .35s var(--c-ease), transform .45s var(--c-ease); white-space: nowrap; }
+.chip > span { grid-area: 1 / 1; padding: 7px 10px; border-radius: 999px; transition: opacity .35s var(--c-ease), transform .45s var(--c-ease); white-space: nowrap; text-align: center; }
 .chip .you { border: 1px solid var(--c-line2); color: var(--gray); }
 .chip .we { background: var(--red); color: var(--white); opacity: 0; transform: translateY(6px) scale(.9); }
 .care.is-taken .chip .you { opacity: 0; transform: translateY(-6px); }
@@ -109,9 +109,9 @@
 
 /* ── Живой блок на телефоне и планшете: один список, строка становится «нашей» у линии чтения ── */
 .cares.is-live .care { --k: 0; }
-.cares.is-live .care .m-proof { opacity: 0; max-height: 0; margin-block: 0; overflow: hidden; transition: opacity .5s var(--c-ease), max-height .6s var(--c-ease), margin .6s var(--c-ease); }
-.cares.is-live .care.is-taken .m-proof { opacity: 1; max-height: 9em; margin: 10px 0 2px; }
-.cares.is-live .care.is-taken .m-card { max-height: 24em; }   /* карточка длиннее отзыва */
+/* 10.12.2026: место под отзыв занято сразу, меняется только яркость. Раньше он раскрывался по высоте, и страница под ним дёргалась (CLS 0,17). */
+.cares.is-live .care .m-proof { opacity: .4; transition: opacity .5s var(--c-ease); }
+.cares.is-live .care.is-taken .m-proof { opacity: 1; }
 .cares.is-live .care[data-yours] .chip .you { border-color: var(--c-line2); color: var(--gray); }
 .cares.is-live.is-done .care[data-yours] .chip .you { border-color: var(--gray-light); color: var(--white); }
 .cares.is-live .cares-bar {

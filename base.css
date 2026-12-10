@@ -190,6 +190,7 @@ main:focus { outline: none; }
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;   /* 10.12.2026: у кнопок на всю ширину надпись по центру, у обычных ничего не меняется */
   gap: 10px;
   padding: 14px 28px;
   border-radius: var(--radius-sm);
