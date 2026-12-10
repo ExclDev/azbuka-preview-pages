@@ -1047,12 +1047,13 @@ a.nvx-card:hover img { transform: scale(1.04); }
 .footer-legal a:hover { color: #fff; }
 .foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 12px 0 28px; }
 .footer-top.nvx-foot-grid { margin-bottom: 20px; }
-/* мышь: строки плотно, без зоны 44 px (она нужна только на тач-экранах) */
-@media (pointer: fine) { .footer-legal a, .footer-dev-credit { min-height: 0; } }
+/* Мышь: строка остаётся низкой, а зона нажатия 44 px: поля ссылки наружу съедает отрицательный отступ (10.12.2026) */
+@media (pointer: fine) { .footer-legal a, .footer-dev-credit { min-height: 0; padding-block: 12px; margin-block: -12px; } }
 @media (max-width: 1360px) { .footer-legal { order: 3; flex-basis: 100%; } }
 @media (max-width: 768px) {
   .foot-line, .foot-end { flex-direction: column; align-items: flex-start; gap: 8px; }
   .footer-legal { order: 0; flex-direction: column; gap: 0; }
+  .footer-legal a { min-height: 44px; padding-block: 0; margin-block: 0; }   /* столбиком: зоны встык, не внахлёст */
 }
 @media (max-width: 480px) { .foot-line, .foot-end { font-size: 12px; } }
 
@@ -1062,6 +1063,8 @@ a.nvx-card:hover img { transform: scale(1.04); }
    Без animation-timeline заливку ведут motion.js (главная) и service.js (страницы услуг) через --wm / --wm2; без них и при prefers-reduced-motion надпись залита целиком (--wm 0 %). */
 .ed .footer { overflow: clip; }   /* clip, не hidden: hidden делает подвал контейнером прокрутки, и view() надписи считался бы внутри него */
 .foot-wm { container-type: inline-size; }
+/* Декоративная надпись не ловит нажатия: её строки выше букв и прозрачным краем ложились на ссылки документов, нажималось около 30 % их площади (10.12.2026) */
+.foot-wm { pointer-events: none; }
 .ed-wordmark {
   display: inline-block; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
   font-size: 12.8vw; font-size: 13.52cqw;   /* ширина надписи = ширина колонок; vw — для браузеров без cqw */
