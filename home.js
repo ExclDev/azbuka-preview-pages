@@ -271,61 +271,6 @@ function toggleTech(btn) {
 /* Заголовок первого экрана стоит в разметке (sections/hero.njk) с первой отрисовки. Печать по буквам убрана 06.12.2026 (ревью award-design): один язык движения на сайте. */
 (function () {
   'use strict';
-  var lb        = document.getElementById('lightbox');
-  var lbImg     = document.getElementById('lightboxImg');
-  var lbTitle   = document.getElementById('lightboxTitle');
-  var lbSub     = document.getElementById('lightboxSub');
-  var lbCounter = document.getElementById('lightboxCounter');
-  var lbClose   = document.getElementById('lightboxClose');
-  var lbPrev    = document.getElementById('lightboxPrev');
-  var lbNext    = document.getElementById('lightboxNext');
-  if (!lb || !lbImg) { console.warn('Lightbox: элементы не найдены'); return; }
-  var photos  = Array.from(document.querySelectorAll('.consult-photo[data-caption]'));
-  var current = 0;
-  function showPhoto(idx) {
-    current = ((idx % photos.length) + photos.length) % photos.length;
-    var el  = photos[current];
-    var img = el.querySelector('img');
-    lbImg.src                 = img.src;
-    lbImg.alt                 = img.alt;
-    lbTitle.textContent       = el.dataset.caption || '';
-    lbSub.textContent         = el.dataset.sub     || '';
-    lbCounter.textContent     = (current + 1) + ' / ' + photos.length;
-    lbPrev.style.display      = photos.length > 1 ? '' : 'none';
-    lbNext.style.display      = photos.length > 1 ? '' : 'none';
-  }
-  function closeLightbox() {
-    lb.classList.remove('open');
-    document.documentElement.classList.remove('scroll-locked');
-  }
-  window.openLightbox = function (el) {
-    var idx = photos.indexOf(el);
-    showPhoto(idx >= 0 ? idx : 0);
-    lb.classList.add('open');
-    document.documentElement.classList.add('scroll-locked');
-    lbClose.focus();
-  };
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click',  function () { showPhoto(current - 1); });
-  lbNext.addEventListener('click',  function () { showPhoto(current + 1); });
-  lb.addEventListener('click',      function (e) { if (e.target === lb) closeLightbox(); });
-  document.addEventListener('keydown', function (e) {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape')     closeLightbox();
-    if (e.key === 'ArrowLeft')  showPhoto(current - 1);
-    if (e.key === 'ArrowRight') showPhoto(current + 1);
-  });
-  var touchX = null;
-  lb.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend',   function (e) {
-    if (touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) { dx < 0 ? showPhoto(current + 1) : showPhoto(current - 1); }
-    touchX = null;
-  }, { passive: true });
-})();
-(function () {
-  'use strict';
   var JSON_URL   = 'images/portfolio/portfolio.json';
   var grid       = document.getElementById('portfolioPreviewGrid');
   var modal      = document.getElementById('portfolioModal');

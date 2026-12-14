@@ -716,11 +716,11 @@ document.querySelectorAll('.anim').forEach(el => animObserver.observe(el));
 })();
 
 /* ═══ Бесконечные анимации идут только пока элемент на экране ═══
-   Свечение и блик кнопок, плашка акции, подсказка у карты, плашка «Рентгена», рамка карточки цены.
+   Свечение и блик кнопок, плашка акции, подсказка у карты, плашка «Рентгена».
    Класс .is-live ставит IntersectionObserver; анимации в css висят на этом классе (и только при prefers-reduced-motion: no-preference).
    Без IntersectionObserver показываем всё как раньше, но сразу. */
 (function () {
-  var els = document.querySelectorAll('.btn-cta, .sale-badge, .map-reveal-btn, .xr-cap, .sv-frame .sale-right');
+  var els = document.querySelectorAll('.btn-cta, .sale-badge, .map-reveal-btn, .xr-cap');
   if (!els.length) return;
   if (!('IntersectionObserver' in window)) {
     Array.prototype.forEach.call(els, function (el) { el.classList.add('is-live'); });
@@ -730,10 +730,6 @@ document.querySelectorAll('.anim').forEach(el => animObserver.observe(el));
     entries.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
   }, { rootMargin: '60px 0px' });
   Array.prototype.forEach.call(els, function (el) { io.observe(el); });
-  /* карточка цены получает класс .sv-frame позже (sale.js): подхватываем её, когда он появится */
-  window.addEventListener('load', function () {
-    Array.prototype.forEach.call(document.querySelectorAll('.sv-frame .sale-right'), function (el) { io.observe(el); });
-  });
 })();
 
 /* «Частые вопросы»: открыт только один вопрос (03.12.2026). Группу задаёт name="faq" у details (faq.njk);
@@ -753,13 +749,16 @@ document.querySelectorAll('.anim').forEach(el => animObserver.observe(el));
    Ролик на «Приёмке» стоит в прилипшей секции, и «Обход» наезжает на него сверху: видео остаётся в окне, только закрыто,
    поэтому IntersectionObserver этого не замечает и звук продолжал играть. Здесь видимость проверяется по точкам самого плеера:
    9 точек сеткой, если меньше трёх видны и не закрыты другим элементом (секцией, шапкой) или ушли за край окна — пауза.
-   Сам ролик обратно не запускается: человек вернётся и нажмёт «играть». Проверка только пока ролик играет, раз в кадр. */
+   Сам ролик обратно не запускается: человек вернётся и нажмёт «играть». Проверка только пока ролик играет, раз в кадр.
+   v.__azHold (время, мс): до него проверки нет — плеер в это время сам едет в экран после нажатия на главу (azChapters, onPick). */
 window.azPauseHidden = function (v, box) {
   if (!v || !box) return;
   var raf = 0;
   function check() {
     raf = 0;
     if (v.paused || document.fullscreenElement || document.webkitFullscreenElement) return;
+    var wait = (v.__azHold || 0) - Date.now();
+    if (wait > 0) { setTimeout(kick, wait + 20); return; }
     var r = box.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, seen = 0;
     [.25, .5, .75].forEach(function (fx) {
       [.2, .5, .8].forEach(function (fy) {
@@ -775,4 +774,58 @@ window.azPauseHidden = function (v, box) {
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', kick);
   v.addEventListener('playing', kick);
+};
+
+/* ═══ Ролик с главами: «Видео» на «Приёмке» и «Ванной» (priemka.js), «Чертёж и что по нему построили» на «Проекте» (dvideo.js) ═══
+   Общий плеер, раньше был двумя одинаковыми копиями (объединён 14.12.2026). preload="none": пока посетитель не нажал, ролик не качается.
+   Запуск любым способом (кнопка, глава, контролы плеера) скрывает кнопку и включает обычные контролы. Запуск всегда со звуком:
+   вызывается из клика, поэтому браузер разрешает. Перемотка по главе при preload="none" возможна только после loadedmetadata,
+   иначе currentTime запишется в видео без длительности и ролик стартует с нуля. Для перемотки нужны Range-запросы (Accept-Ranges).
+   o: video, btn (кнопка «Смотреть со звуком»), items (кнопки глав с data-t, секунды), box (что проверять на видимость для паузы),
+   onPick (необязательно: что сделать после нажатия на главу; вернёт true, если плеер поехал в экран: пауза за кадром ждёт 1,2 с). */
+window.azChapters = function (o) {
+  var v = o.video, btn = o.btn, items = o.items || [];
+  if (!v) return;
+  var pending = null;                       // секунда, на которую перемотать, когда придут метаданные
+
+  function started() { v.controls = true; if (btn) btn.hidden = true; }
+  function play() {
+    var r = v.play();
+    // запуск мог не разрешиться (политика браузера): возвращаем кнопку, чтобы нажать ещё раз
+    if (r && r.catch) r.catch(function () { if (v.paused && btn) { btn.hidden = false; v.controls = false; } });
+  }
+  function applyPending() {
+    if (pending == null) return;
+    var t = pending; pending = null;
+    try { v.currentTime = t; } catch (e) { /* перемотка не удалась: ролик пойдёт с начала */ }
+  }
+  function go(t) {
+    started();
+    if (t == null) { play(); return; }
+    if (v.readyState >= 1) { pending = null; v.currentTime = t; play(); return; }
+    pending = t;
+    v.addEventListener('loadedmetadata', applyPending, { once: true });
+    play();                                  // запускает загрузку; перемотка сработает на loadedmetadata
+  }
+  // текущая глава подсвечена, только пока ролик играет
+  function mark() {
+    var cur = -1;
+    items.forEach(function (b, i) { if (v.currentTime >= +b.dataset.t) cur = i; });
+    items.forEach(function (b, i) {
+      var on = i === cur && !v.paused && !v.ended;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  if (btn) btn.addEventListener('click', function () { go(null); });
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (o.onPick && o.onPick()) v.__azHold = Date.now() + 1200;
+      go(+b.dataset.t);
+    });
+  });
+  v.addEventListener('play', started);      // запуск из контролов плеера или с клавиатуры
+  ['timeupdate', 'pause', 'ended', 'seeked', 'playing'].forEach(function (n) { v.addEventListener(n, mark); });
+  window.azPauseHidden(v, o.box || v);       // ролик закрыт другой секцией или ушёл с экрана: пауза, звук не играет за кадром
 };

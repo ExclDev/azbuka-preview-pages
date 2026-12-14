@@ -86,10 +86,9 @@ html:has(.dr[data-c="red"]) { --rs: 1; }
 .header-right .btn.btn-red { background: color-mix(in srgb, var(--bg3) calc(var(--rs) * 100%), var(--red)); color: #fff; box-shadow: 0 6px 20px rgba(232, 32, 26, calc(.35 * (1 - var(--rs)))); }
 .header-right .btn.btn-red:hover { background: color-mix(in srgb, var(--bg2) calc(var(--rs) * 100%), var(--red-dark)); }
 .header-logo { border-radius: 12px; background: rgba(40, 35, 30, var(--rs)); box-shadow: 0 0 0 6px rgba(40, 35, 30, var(--rs)); }
-/* кнопка чата и плавающая кнопка */
-.qw-toggle, .float-cta-btn { --qa: color-mix(in srgb, #3a342d calc(var(--rs) * 100%), #FF3B30); --qb: color-mix(in srgb, var(--bg3) calc(var(--rs) * 100%), var(--red)); --qc: color-mix(in srgb, #14110e calc(var(--rs) * 100%), #8A0E0A); }
+/* кнопка чата */
+.qw-toggle { --qa: color-mix(in srgb, #3a342d calc(var(--rs) * 100%), #FF3B30); --qb: color-mix(in srgb, var(--bg3) calc(var(--rs) * 100%), var(--red)); --qc: color-mix(in srgb, #14110e calc(var(--rs) * 100%), #8A0E0A); }
 .qw-toggle { background: linear-gradient(135deg, var(--qa) 0%, var(--qb) 55%, var(--qc) 100%); background-size: 160% 160%; background-position: 0% 50%; box-shadow: 0 12px 32px rgba(232, 32, 26, calc(.35 * (1 - var(--rs)))), 0 12px 32px rgba(0, 0, 0, calc(.35 * var(--rs))); }
-.float-cta-btn { background: var(--qb); }
 @media (prefers-reduced-motion: reduce) { html { transition: none; } }
 
 /* ═══ Первый экран: мелкий текст читается на красном (03.12.2026, вариант A, скриншоты brand/dizajnerskij-nsk-hero-tekst-varianty-2026-12-03) ═══

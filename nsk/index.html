@@ -71,17 +71,17 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-cyrillic-400.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="base.css?v=c056e3b2b9" />
-<link rel="stylesheet" href="motion.css?v=da2cc825ab" />
-<link rel="stylesheet" href="editorial.css?v=d7016202a7" />
+<link rel="stylesheet" href="base.css?v=fc4c145829" />
+<link rel="stylesheet" href="motion.css?v=c5a55e3cd4" />
+<link rel="stylesheet" href="editorial.css?v=1bc1c1987d" />
 <link rel="stylesheet" href="consult.css?v=9cf6f16edb" />
-<link rel="stylesheet" href="process.css?v=71d2ccff0b" />
+<link rel="stylesheet" href="process.css?v=b70d0f391e" />
 <link rel="stylesheet" href="cares.css?v=5e312890fb" />
 <link rel="stylesheet" href="tech.css?v=6815942ade" />
-<link rel="stylesheet" href="sale.css?v=3c26e5832a" />
+<link rel="stylesheet" href="sale.css?v=36cbd48ae2" />
 <link rel="stylesheet" href="contacts.css?v=29fba49700" />
 <link rel="stylesheet" href="hero.css?v=6ab4777c13" />
-<link rel="stylesheet" href="home.css?v=e07a26ee1b" />
+<link rel="stylesheet" href="home.css?v=6eb3c0f4af" />
 </head>
 <body class="city-bar-visible"><a class="skip-link" href="#main">Перейти к содержанию</a>
 <div class="city-bar" id="cityBar" role="navigation" aria-label="Выбор города">
@@ -559,8 +559,6 @@
     fetch('images/portfolio/portfolio.json')
       .then(function (r) { return r.json(); })
       .then(function (list) {
-        var cnt = document.querySelector('.ed-works-count');
-        if (cnt) cnt.textContent = '· ' + list.length + ' фото';
         /* 14 разных помещений без повторов: кухни, ванные, спальни, гостиные, прихожая.
            Набор свой у каждого города (worksPick в данных города), чтобы ленты на двух сайтах не совпадали. */
         var pick = [[6,27,16,26,8,42,21],[34,14,4,39,36,23,17]];
@@ -1031,31 +1029,6 @@
     <p class="popup-success-call" id="popupSuccessCall">Если удобнее, позвоните сами: <a href="tel:+79231410154">8 (923) 141-01-54</a></p>
   </div>
 </div>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-    </svg>
-  </button>
-  <button class="lightbox-arrow lightbox-arrow-prev" id="lightboxPrev" aria-label="Предыдущее фото">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <polyline points="15 18 9 12 15 6"/>
-    </svg>
-  </button>
-  <div class="lightbox-inner">
-    <img class="lightbox-img" id="lightboxImg" src="" alt="Фотография выполненного ремонта — Азбука Ремонта" />
-    <div class="lightbox-caption">
-      <p class="lightbox-caption-title" id="lightboxTitle"></p>
-      <p class="lightbox-caption-sub"   id="lightboxSub"></p>
-    </div>
-  </div>
-  <button class="lightbox-arrow lightbox-arrow-next" id="lightboxNext" aria-label="Следующее фото">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <polyline points="9 18 15 12 9 6"/>
-    </svg>
-  </button>
-  <div class="lightbox-counter" id="lightboxCounter"></div>
-</div>
 <div class="av-lightbox" id="avLightbox" role="dialog" aria-modal="true" aria-label="Просмотр видео">
   <button class="av-lightbox-close" id="avLightboxClose" aria-label="Закрыть">&times;</button>
   <video class="av-lightbox-video" id="avLightboxVideo" controls playsinline></video>
@@ -1092,7 +1065,7 @@
 /* Город этого сайта: объект нужен base.js (заявки, сообщение об ошибке) и home.js (заголовок первого экрана) */
 window.AZ_CITY = {"key":"novosibirsk","name":"Новосибирск","phone":"8 (923) 141-01-54","phoneHref":"tel:+79231410154","heroLine2":"ремонт квартир в Новосибирске","heroBreak":"в Новосибирске"};
 </script>
-<script src="base.js?v=c033c31df6"></script>
+<script src="base.js?v=f08dd9547a"></script>
 <script>
 /* Данные города для home.js: настройки отзывов и запасные отзывы на случай, если reviews*.json не загрузится */
 window.AZ_HOME = {
@@ -1134,13 +1107,13 @@ fallbackConfig: { total: 27, avg: 5.0, url: 'https://2gis.ru/novosibirsk/geo/700
   ]
 };
 </script>
-<script src="home.js?v=c66c812e6f"></script>
+<script src="home.js?v=f7f4ba4727"></script>
 <script src="vendor/gsap.min.js?v=2d26f4c060"></script>
 <script src="vendor/ScrollTrigger.min.js?v=489bcf6d9c"></script>
 <script src="vendor/lenis.min.js?v=44dcd10f2a"></script>
-<script src="motion.js?v=c605a46910"></script>
+<script src="motion.js?v=28f88bdb48"></script>
 <script src="consult.js?v=95ff978d3c"></script>
-<script src="process.js?v=b82b3e8a7c"></script>
+<script src="process.js?v=d8a3fa4220"></script>
 <script src="cares.js?v=140490beab"></script>
 <script src="tech.js?v=e28428c295"></script>
 <script src="sale.js?v=b17f9fe555"></script>

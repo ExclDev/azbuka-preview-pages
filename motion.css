@@ -14,44 +14,6 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Появление блоков (.anim, текст «О компании») с 06.12.2026 ведёт CSS по view-timeline (base.css), GSAP его не трогает */
 
-/* до старта скрипта прячем то, что будет проявляться, чтобы не мигало */
-.motion-pre .hero-content,
-.motion-pre .hero-bg-img { visibility: hidden; }
-
-/* --- Прелоадер --- */
-.mo-pre {
-  position: fixed; inset: 0; z-index: 99999;
-  pointer-events: none;
-}
-.mo-pre__panel {
-  position: absolute; left: 0; right: 0; height: 50.5%;
-  background: #100d0b;
-}
-.mo-pre__panel--t { top: 0; }
-.mo-pre__panel--b { bottom: 0; }
-.mo-pre__logo {
-  position: absolute; left: 50%; top: 50%;
-  width: 150px; transform: translate(-50%, -50%);
-  opacity: 0;
-}
-.mo-pre__logo img { width: 100%; height: auto; display: block; }
-.mo-pre__bar {
-  position: absolute; left: 50%; top: calc(50% + 44px);
-  width: 150px; height: 2px; margin-left: -75px;
-  background: rgba(255,255,255,0.08); overflow: hidden;
-}
-.mo-pre__bar i {
-  position: absolute; inset: 0; background: var(--red);
-  transform: scaleX(0); transform-origin: left center;
-}
-.mo-pre__num {
-  position: absolute; right: clamp(16px, 3vw, 48px); bottom: clamp(12px, 3vw, 40px);
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(64px, 12vw, 180px); line-height: .8;
-  color: rgba(255,255,255,0.06); letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
 /* --- Полоса прогресса прокрутки --- */
 .mo-progress {
   position: fixed; left: 0; top: 0; z-index: 1002;
@@ -73,7 +35,6 @@ html.lenis, html.lenis body { height: auto; }
 /* --- Маски заголовков --- */
 .mo-line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .mo-line > .mo-in { display: block; will-change: transform; }
-.mo-inline-center .mo-line { text-align: inherit; }
 
 /* --- Разделитель (две красные черты) --- */
 .motion-on .divider span { transform-origin: left center; }
@@ -87,7 +48,6 @@ html.lenis, html.lenis body { height: auto; }
 /* --- Картинки: обёртка для параллакса внутри маски --- */
 .motion-on .about-img, .motion-on .tech-img { overflow: visible; }
 .motion-on .tech-img { overflow: hidden; }
-.mo-clip { will-change: clip-path; }
 
 /* --- Hero: «уходящий» экран --- */
 .motion-on .hero { will-change: clip-path; }
@@ -96,17 +56,8 @@ html.lenis, html.lenis body { height: auto; }
 
 /* --- Линия порядка работы --- */
 .motion-on .process-steps { position: relative; }
-.mo-process-line {
-  position: absolute; left: 0; top: -22px; height: 2px; width: 100%;
-  background: rgba(0,0,0,0.08); pointer-events: none;
-}
-.mo-process-line i {
-  position: absolute; inset: 0; background: var(--red);
-  transform: scaleX(0); transform-origin: left center;
-}
-.motion-on .process-step.mo-lit { box-shadow: inset 0 3px 0 var(--red); }
 .motion-on .process-step { transition: box-shadow .5s ease; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mo-pre, .mo-progress { display: none !important; }
+  .mo-progress { display: none !important; }
 }

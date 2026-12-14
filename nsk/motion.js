@@ -9,7 +9,6 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var pre = document.getElementById('moPre');
 
   /* Строки заголовков секций: маска .mo-line > .mo-in. Появление строк ведёт CSS (view-timeline), поэтому разметку
      ставим сразу, даже без GSAP и при reduced-motion (там CSS просто ничего не анимирует). */
@@ -20,21 +19,12 @@
     }).join('');
   });
 
-  function bail() {
-    clearTimeout(window.__moFailsafe);
-    root.classList.remove('motion-pre');
-    if (pre) pre.remove();
-  }
-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !window.gsap || !window.ScrollTrigger) {
-    bail(); return;
-  }
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
 
   /* Прогресс и надпись в подвале: где есть animation-timeline, их ведёт CSS (motion.css, editorial.css),
      где нет (Safari до 26, Firefox) — ScrollTrigger, как раньше. */
   var cssTl = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
-  clearTimeout(window.__moFailsafe);
   gsap.registerPlugin(ScrollTrigger);
   root.classList.add('motion-on');
 
@@ -87,8 +77,6 @@
      --------------------------------------------------------- */
   var hero = $('.hero');
   var heroBg = $('.hero-bg-img');
-  root.classList.remove('motion-pre');
-  if (pre) pre.remove();
 
   /* --- Первый экран при прокрутке: уходит назад, «О компании» наезжает --- */
   var mm = gsap.matchMedia();

@@ -964,8 +964,8 @@ html.sv-motion { scroll-behavior: auto !important; }
    абзацы финального блока и его вторая кнопка, цитаты отзывов, «Протечка», «Лист проекта», список работ. Всем им справа оставлен отступ, как у блоков выше (строки кончаются левее кнопок). */
 @media (max-width: 480px) {
   main.sv .sv-lead, main.sv .vI-note, main.sv .vt-trust-f, main.sv .sv-faq p, main.sv .sv-cta p, main.sv .sv-cta-row,
-  main.sv .dr-lead, main.sv .vz-sub, main.sv .vz-act p, main.sv .vz-q p, main.sv .vz-frame figcaption, main.sv .vz-cap,
-  main.sv .lk-steps li, main.sv .wk-list li > span, main.sv .dv-card, main.sv .pv-sub, main.sv .dv-sub { padding-right: 56px; }
+  main.sv .dr-lead, main.sv .vz-sub, main.sv .vz-act p, main.sv .vz-q p, main.sv .vz-frame figcaption,
+  main.sv .lk-steps li, main.sv .wk-list li > span, main.sv .dv-card, main.sv .pv-sub { padding-right: 56px; }
   main.sv .sv-rev > p { padding-right: 28px; }
   main.sv .vt-stage p, main.sv .vz-q footer { padding-right: 56px; }
   main.sv .vt-skip { margin-right: 56px; }

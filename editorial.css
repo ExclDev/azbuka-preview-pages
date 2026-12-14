@@ -135,9 +135,7 @@
   .ed .process-step {
     display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 28px;
   }
-  .ed .process-step .process-icon { grid-column: 1; grid-row: 1 / 4; margin: 0; }
-  .ed .process-step-title, .ed .process-step-text, .ed .process-step-badge { grid-column: 2; }
-  .ed .process-step-badge { justify-self: start; }
+  .ed .process-step-title, .ed .process-step-text { grid-column: 2; }
 }
 .ed .process-step-title { font-size: var(--ed-step); line-height: 1.1; }
 /* активный шаг = hover-состояние ProcessStep из системы */
@@ -146,8 +144,6 @@
 .ed .process.ed-steps .process-step.is-on { box-shadow: 0 20px 48px rgba(0,0,0,0.13); }  /* shadow-light-card-hover */
 .ed .process.ed-steps .process-step.is-on::after { transform: scaleX(1); }
 .ed .process.ed-steps .process-step.is-on::before { color: rgba(232,32,26,0.08); }
-.ed .process.ed-steps .process-step.is-on .process-icon { background: var(--red); border-color: var(--red); transform: rotate(-6deg) scale(1.05); }
-.ed .process.ed-steps .process-step.is-on .process-icon svg { color: #fff; }
 .ed .process.ed-steps .process-step.is-on .process-step-title { color: var(--red); }
 
 .ed-counter, .ed-ticks { display: none; }
@@ -209,7 +205,6 @@
   perspective: 1000px; transform-style: preserve-3d;
 }
 .ed-works-head { position: relative; z-index: 5; padding-top: var(--section-pad); padding-bottom: 48px; }
-.ed-works-count { opacity: .7; }
 .ed-rig { position: relative; z-index: 1; transform-origin: 50% 0; will-change: transform, opacity; }
 .ed-row { display: flex; gap: 2.5rem; margin-bottom: 2.5rem; will-change: transform; }
 .ed-row.r1, .ed-row.r3 { flex-direction: row-reverse; margin-left: -6rem; }

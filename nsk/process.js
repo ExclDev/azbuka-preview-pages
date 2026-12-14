@@ -29,14 +29,6 @@
     inline.className = 'step-result-inline';
     inline.textContent = 'На руках: ' + st.getAttribute('data-result');
     st.appendChild(inline);
-    /* шаг по необходимости: пунктирный отрезок линии */
-    if (st.querySelector('.process-step-badge')) {
-      st.classList.add('is-optional');
-      var dash = document.createElement('i');
-      dash.className = 'line-dash';
-      dash.setAttribute('aria-hidden', 'true');
-      st.appendChild(dash);
-    }
   });
 
   /* Г: финиш таймлайна — тексты уже есть на сайте (плашка и кнопка первого экрана) */
