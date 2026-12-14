@@ -1034,25 +1034,35 @@ body.city-bar-visible .hero { padding-top: calc(var(--city-bar-h, 36px) + var(--
 }
 .ar-stack::-webkit-scrollbar { display: none; }
 .ar-stack:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+/* Точки отзывов (14.12.2026, Lighthouse target-size): кнопка сама по себе зона нажатия (24 px с мышью, 44 px на телефоне),
+   видимая точка рисуется ::after внутри неё. Отрицательные поля сверху и снизу держат прежнюю высоту ряда. */
 .ar-dots {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
 }
 .ar-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -8px 0;
+  display: grid;
+  place-items: center;
   border: none;
   padding: 0;
   cursor: pointer;
-  position: relative;
-  background: rgba(255,255,255,0.15);
-  transition: height .3s ease, width .3s ease, border-radius .3s ease, background .3s ease;
+  background: none;
 }
-.ar-dot:hover { background: rgba(232,32,26,0.5); }
-.ar-dot.active {
+.ar-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: width .3s ease, border-radius .3s ease, background .3s ease;
+}
+.ar-dot:hover::after { background: rgba(232,32,26,0.5); }
+.ar-dot.active::after {
   width: 24px;
   border-radius: 4px;
   background: var(--red);
@@ -1240,19 +1250,15 @@ a.nvx-chip:hover { border-color: var(--red); background: rgba(232,32,26,.08); }
 }
 
 /* ═══ Зоны нажатия 44×44 px (тач-экраны), видимый размер не меняется: псевдоэлемент ::before с отрицательным inset ═══ */
-.ar-dot::before, .ar-expand-btn::before, .ar-2gis-link::before { content: ""; position: absolute; }
+.ar-expand-btn::before, .ar-2gis-link::before { content: ""; position: absolute; }
 .ar-expand-btn::before { inset: -16px -6px; }          /* 12 px текст: зона 44 по высоте, по ширине не меньше 44 (см. min-width ниже) */
 .ar-expand-btn { min-width: 32px; }
 .ar-2gis-link::before { inset: -12px -4px; }
 .ar-btn { position: relative; }
 .ar-btn::before { content: ""; position: absolute; inset: -3px; }         /* 40 с рамкой, ::before от внутренней рамки (38): -2 давало 42 px, -3 даёт 44 */
 @media (max-width: 768px) {
-  .ar-dots { gap: 36px; }                                /* зоны по 44 px встык, не перекрываются */
-  .ar-dot::before { inset: -18px; }
+  .ar-dot { width: 44px; height: 44px; margin: -18px 0; }   /* зоны по 44 px встык, шаг точек прежний */
   .ar-dot.is-far { display: none; }
-}
-@media (min-width: 769px) {
-  .ar-dot::before { inset: -18px -4px; }                  /* мышь: зона выше, но соседние точки (шаг 16 px) не перекрываются */
 }
 
 /* Плавающие кнопки на телефоне (16.11.2026): строки не уходят под виджет и «наверх» (x ≈ 309–367 при 375 px), как на страницах услуг */

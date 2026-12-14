@@ -42,6 +42,9 @@
   /* Г: финиш таймлайна — тексты уже есть на сайте (плашка и кнопка первого экрана) */
   var fin = document.createElement('div');
   fin.className = 'pv-finish';
+  /* 14.12.2026 (Lighthouse aria-required-children): финиш лежит внутри role="list" ради сетки и линии, поэтому сам становится пунктом списка,
+     иначе кнопка «Получить смету» оказывается прямым потомком списка */
+  fin.setAttribute('role', 'listitem');
   fin.innerHTML =
     '<span class="pv-fin-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
     '<p>Предварительная смета <span>за 24 часа</span></p>' +

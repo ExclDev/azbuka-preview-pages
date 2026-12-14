@@ -30,8 +30,10 @@
 }
 .tx-list .tx-chk path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .7s cubic-bezier(.65,0,.35,1); }
 .tx-list .tech-features li.tx-on .tx-chk path { stroke-dashoffset: 0; }
-.tx-list .tech-features li { opacity: .35; transform: translateX(-10px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
-.tx-list .tech-features li.tx-on { opacity: 1; transform: none; }
+/* 14.12.2026 (Lighthouse color-contrast): строка до «зажигания» больше не бледнеет — с прозрачностью .35 серый текст давал 1,8:1 на #1f1b17,
+   а для 4,5:1 серому нужна полная непрозрачность (5,6:1). Зажигание показывают галочка и сдвиг строки. */
+.tx-list .tech-features li { transform: translateX(-10px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tx-list .tech-features li.tx-on { transform: none; }
 
 /* В. Плашка «Мы не работаем без…»: линия прорисовывается, знак «!» привлекает внимание */
 .tech-alert { position: relative; }
