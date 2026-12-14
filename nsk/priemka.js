@@ -131,6 +131,7 @@
     chs.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.t); }); });
     v.addEventListener('play', started);      // запуск из контролов плеера или с клавиатуры
     ['timeupdate', 'pause', 'ended', 'seeked', 'playing'].forEach(function (n) { v.addEventListener(n, mark); });
+    if (window.azPauseHidden) window.azPauseHidden(v, v.closest('.pv-player') || v);   // «Обход» наехал или секция ушла: пауза, звук не играет за кадром
   })();
 
   /* ═══ 2–3. Движение при прокрутке (GSAP) ═══ */

@@ -748,3 +748,31 @@ document.querySelectorAll('.anim').forEach(el => animObserver.observe(el));
     }, true);
   });
 })();
+
+/* ═══ Пауза ролика со звуком, когда его не видно (14.12.2026) ═══
+   Ролик на «Приёмке» стоит в прилипшей секции, и «Обход» наезжает на него сверху: видео остаётся в окне, только закрыто,
+   поэтому IntersectionObserver этого не замечает и звук продолжал играть. Здесь видимость проверяется по точкам самого плеера:
+   9 точек сеткой, если меньше трёх видны и не закрыты другим элементом (секцией, шапкой) или ушли за край окна — пауза.
+   Сам ролик обратно не запускается: человек вернётся и нажмёт «играть». Проверка только пока ролик играет, раз в кадр. */
+window.azPauseHidden = function (v, box) {
+  if (!v || !box) return;
+  var raf = 0;
+  function check() {
+    raf = 0;
+    if (v.paused || document.fullscreenElement || document.webkitFullscreenElement) return;
+    var r = box.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, seen = 0;
+    [.25, .5, .75].forEach(function (fx) {
+      [.2, .5, .8].forEach(function (fy) {
+        var x = r.left + r.width * fx, y = r.top + r.height * fy;
+        if (x < 0 || y < 0 || x >= W || y >= H) return;
+        var el = document.elementFromPoint(x, y);
+        if (el && box.contains(el)) seen++;
+      });
+    });
+    if (seen < 3) v.pause();
+  }
+  function kick() { if (!raf && !v.paused) raf = requestAnimationFrame(check); }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  v.addEventListener('playing', kick);
+};

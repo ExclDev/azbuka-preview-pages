@@ -52,5 +52,6 @@
     });
     v.addEventListener('play', started);      // запуск из контролов плеера или с клавиатуры
     ['timeupdate', 'pause', 'ended', 'seeked'].forEach(function (e) { v.addEventListener(e, mark); });
+    if (window.azPauseHidden) window.azPauseHidden(v, v.parentElement);   // ролик ушёл с экрана: пауза, звук не играет за кадром (14.12.2026)
   });
 })();
